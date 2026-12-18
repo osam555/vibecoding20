@@ -24,6 +24,16 @@ export function loadDoc<T extends { order?: number }>(dir: string, slug: string)
   return loadCollection<T>(dir).find((d) => d.slug === slug);
 }
 
+export type RepoDoc = {
+  title: string;
+  summary: string;
+  category: string;
+  date: string;
+  tags?: string[];
+  repoUrl?: string;
+  order?: number;
+  minutes?: number;
+};
 export type Skill = { title: string; summary: string; category: string; order?: number; minutes?: number };
 export type Tip = { title: string; category: string; order?: number };
 export type Idea = {

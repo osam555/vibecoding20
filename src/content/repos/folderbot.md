@@ -1,8 +1,11 @@
 ---
 title: 폴더봇(Folder Bot) — 폴더마다 Claude Code 봇 붙이기
 summary: 맥 폴더마다 Claude Code 에이전트를 붙이고 맥북·아이폰에서 원격으로 시키는 원격 IDE. 설치·원격 접속·스킬 플러그인과 검역 해제·전체 디스크 접근의 위험까지 정리
-category: 워크플로
+category: 에이전트 도구
 order: 21
+date: "2026-12-19"
+tags: ["Folder Bot","폴더봇","Claude Code","원격 IDE"]
+repoUrl: https://github.com/dave-jin/folderbot
 minutes: 15
 ---
 

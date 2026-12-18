@@ -1,8 +1,11 @@
 ---
 title: 오픈봇(OpenBot) — 에이전트 팀 관리 앱 사용법과 적용 대상
 summary: Codex·Claude Code·Grok 등 CLI 에이전트를 내 컴퓨터에서 팀으로 부리는 관제 앱. 설치·사용법·비용·권한 위험과 언제 쓸 만한지 정리
-category: 워크플로
+category: 에이전트 도구
 order: 20
+date: "2026-12-19"
+tags: ["OpenBot","에이전트 관리","Claude Code","Codex"]
+repoUrl: https://github.com/openbot-hub/openbot
 minutes: 8
 ---
 
