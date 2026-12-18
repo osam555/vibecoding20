@@ -16,21 +16,43 @@ export type RepoIndexItem = {
   date?: string;
   tags?: string[];
   minutes?: number;
+  topic?: string;
   searchText: string;
 };
 
 export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categories: string[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("전체");
+  const [tag, setTag] = useState("전체");
+  const [topic, setTopic] = useState("전체");
+
+  const tags = useMemo(
+    () => [...new Set(items.flatMap((item) => item.tags ?? []))].sort((a, b) => a.localeCompare(b, "ko")),
+    [items],
+  );
+  const topics = useMemo(
+    () => [...new Set(items.map((item) => item.topic).filter(Boolean) as string[])],
+    [items],
+  );
+  const countBy = (pick: (item: RepoIndexItem) => string[]) => {
+    const counts = new Map<string, number>();
+    for (const item of items) for (const key of pick(item)) counts.set(key, (counts.get(key) ?? 0) + 1);
+    return counts;
+  };
+  const categoryCounts = countBy((item) => [item.category]);
+  const tagCounts = countBy((item) => item.tags ?? []);
+  const topicCounts = countBy((item) => (item.topic ? [item.topic] : []));
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
       if (category !== "전체" && item.category !== category) return false;
+      if (tag !== "전체" && !(item.tags ?? []).includes(tag)) return false;
+      if (topic !== "전체" && item.topic !== topic) return false;
       if (!q) return true;
       return item.searchText.toLowerCase().includes(q);
     });
-  }, [items, query, category]);
+  }, [items, query, category, tag, topic]);
 
   return (
     <div>
@@ -51,22 +73,47 @@ export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categ
             className="w-full rounded-xl border border-line bg-background px-4 py-3 text-base outline-none transition placeholder:text-muted focus:border-accent"
           />
         </label>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {["전체", ...categories].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${
-                category === cat
-                  ? "bg-accent text-white"
-                  : "bg-accent-soft text-accent hover:opacity-80"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="mt-5 space-y-4">
+          <ClassificationGroup
+            label="카테고리별"
+            values={categories}
+            selected={category}
+            counts={categoryCounts}
+            total={items.length}
+            onSelect={setCategory}
+          />
+          <ClassificationGroup
+            label="주제별"
+            values={topics}
+            selected={topic}
+            counts={topicCounts}
+            total={items.length}
+            onSelect={setTopic}
+          />
+          <ClassificationGroup
+            label="태그별"
+            values={tags}
+            selected={tag}
+            counts={tagCounts}
+            total={items.length}
+            onSelect={setTag}
+            prefix="#"
+          />
         </div>
+        {(query || category !== "전체" || tag !== "전체" || topic !== "전체") && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setCategory("전체");
+              setTag("전체");
+              setTopic("전체");
+            }}
+            className="mt-4 text-sm font-bold text-accent hover:underline"
+          >
+            검색·분류 초기화
+          </button>
+        )}
       </section>
 
       {filtered.length === 0 ? (
@@ -132,7 +179,7 @@ export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categ
                             <button
                               key={tag}
                               type="button"
-                              onClick={() => setQuery(tag)}
+                              onClick={() => setTag(tag)}
                               className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent"
                             >
                               #{tag}
@@ -148,6 +195,47 @@ export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categ
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+function ClassificationGroup({
+  label,
+  values,
+  selected,
+  counts,
+  total,
+  onSelect,
+  prefix = "",
+}: {
+  label: string;
+  values: string[];
+  selected: string;
+  counts: Map<string, number>;
+  total: number;
+  onSelect: (value: string) => void;
+  prefix?: string;
+}) {
+  return (
+    <div>
+      <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-muted">{label}</h3>
+      <div className="flex flex-wrap gap-2">
+        {["전체", ...values].map((value) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => onSelect(value)}
+            className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${
+              selected === value
+                ? "bg-accent text-white"
+                : "bg-accent-soft text-accent hover:opacity-80"
+            }`}
+          >
+            {value === "전체" ? value : `${prefix}${value}`}{" "}
+            <span className="opacity-70">{value === "전체" ? total : counts.get(value) ?? 0}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
