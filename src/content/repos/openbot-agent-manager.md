@@ -4,7 +4,7 @@ summary: Codex·Claude Code·Grok 등 CLI 에이전트를 내 컴퓨터에서 �
 category: 에이전트 도구
 order: 20
 date: "2026-12-19"
-tags: ["OpenBot","에이전트 관리","Claude Code","Codex"]
+tags: ["오픈봇","에이전트 관리","Claude Code","Codex"]
 repoUrl: https://github.com/openbot-hub/openbot
 minutes: 8
 ---
