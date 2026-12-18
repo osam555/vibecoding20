@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dynamic = [
     ...COURSES.map((c) => `/lectures/${c.slug}`),
     ...COURSES.flatMap((c) => getAllLessons(c.slug).map((l) => `/lectures/${c.slug}/${l.slug}`)),
-    ...(["basics", "skills", "ideas"] as const).flatMap((dir) => loadCollection(dir).map((d) => `/${dir}/${d.slug}`)),
+    ...(["basics", "skills", "ideas", "repos"] as const).flatMap((dir) => loadCollection(dir).map((d) => `/${dir}/${d.slug}`)),
   ];
   return [...fixed, ...dynamic]
     .filter((p) => !GATED_PATHS.includes(p))
