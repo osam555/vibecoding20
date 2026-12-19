@@ -4,7 +4,7 @@ summary: 맥 폴더마다 Claude Code 에이전트를 붙이고 맥북·아이�
 category: 에이전트 도구
 order: 21
 date: "2026-12-19"
-tags: ["Folder Bot","폴더봇","Claude Code","원격 IDE"]
+tags: ["폴더봇","Claude Code","원격 IDE"]
 repoUrl: https://github.com/dave-jin/folderbot
 minutes: 15
 ---

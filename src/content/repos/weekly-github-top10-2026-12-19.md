@@ -4,7 +4,7 @@ summary: 이번 주 스타가 많이 늘어난 저장소 중 바이브코딩·AI
 category: 주간 Top 10
 order: 19
 date: "2026-12-19"
-tags: ["GitHub Top 10","주간","AI 에이전트","바이브코딩","개발 도구"]
+tags: ["주간","AI 에이전트","바이브코딩","개발 도구"]
 minutes: 6
 ---
 
