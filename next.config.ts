@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "24hrs-site.vercel.app", pathname: "/images/**" },
       { protocol: "https", hostname: "www.punolchi.com", pathname: "/gallery/**" },
       { protocol: "https", hostname: "pmi-korea-leader-club.vercel.app", pathname: "/products/**" },
+      { protocol: "https", hostname: "uforia-plus-renewal.vercel.app", pathname: "/og-light-v2.jpg" },
       { protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/makeupforl.firebasestorage.app/o/**" },
     ],
   },
@@ -50,6 +51,16 @@ const nextConfig: NextConfig = {
       {
         source: "/repos/:path*",
         destination: "/github/:path*",
+        permanent: true,
+      },
+      {
+        source: "/cases",
+        destination: "/homepage",
+        permanent: true,
+      },
+      {
+        source: "/cases/:path*",
+        destination: "/homepage/:path*",
         permanent: true,
       },
     ];

@@ -23,7 +23,7 @@ export default function CasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
+        <Link href="/homepage" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>기능성 워킹화 브랜드 홈페이지</span>
       </nav>
