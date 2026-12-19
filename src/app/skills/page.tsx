@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { loadCollection, SKILL_CATEGORIES, type Skill } from "@/lib/content";
 import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
+import MotionSkillThumb from "@/components/MotionSkillThumb";
 
 export const metadata: Metadata = {
   title: "모션 그래픽 스킬",
@@ -14,8 +15,6 @@ const TABS = [
   { key: "other", label: "기타 스킬", href: "/skills?tab=other" },
 ] as const;
 
-// 스킬별 썸네일은 팩 실제 쇼케이스 화면을 스킬마다 다른 위치로 보여준다
-const THUMB_POSITIONS = ["50% 50%", "50% 15%", "50% 85%", "15% 50%", "85% 50%", "20% 20%", "80% 80%", "80% 20%", "20% 80%"];
 
 export default async function SkillsPage({
   searchParams,
@@ -132,24 +131,17 @@ export default async function SkillsPage({
                       npx skills add iart-ai/{pack.slug}
                     </code>
                   </p>
-                  <p className="mt-2 text-xs text-muted">썸네일은 iArt 실제 쇼케이스 화면입니다.</p>
+                  <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면이고, 스킬 썸네일은 각 스킬 내용을 반영한 대표 화면입니다.</p>
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {pack.skills.map((s, i) => (
+                {pack.skills.map((s) => (
                   <article
                     key={`${pack.slug}-${s.name}`}
                     className="overflow-hidden rounded-xl border border-line bg-card"
                   >
-                    <div className="relative aspect-video w-full overflow-hidden">
-                      <Image
-                        src={`https://raw.githubusercontent.com/iart-ai/${pack.slug}/main/showcase.gif`}
-                        alt={`${s.name} 실제 화면`}
-                        fill
-                        sizes="(min-width: 640px) 400px, 100vw"
-                        className="scale-110 object-cover"
-                        style={{ objectPosition: THUMB_POSITIONS[i % THUMB_POSITIONS.length] }}
-                      />
+                    <div className="aspect-video w-full overflow-hidden">
+                      <MotionSkillThumb packSlug={pack.slug} packTitle={pack.title} name={s.name} />
                     </div>
                     <div className="p-5">
                       <h3 className="font-mono text-[15px] font-bold">{s.name}</h3>
