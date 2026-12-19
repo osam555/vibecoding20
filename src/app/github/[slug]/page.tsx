@@ -7,7 +7,9 @@ import { Markdown } from "@/components/Markdown";
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return loadCollection<RepoDoc>("repos").map((doc) => ({ slug: doc.slug }));
+  return loadCollection<RepoDoc>("repos")
+    .filter((doc) => doc.category !== "GitHub Top 100")
+    .map((doc) => ({ slug: doc.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -16,14 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return doc ? { title: doc.title, description: doc.summary } : {};
 }
 
-export default async function RepoDocPage({ params }: { params: Promise<Params> }) {
+export default async function GithubDocPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const doc = loadDoc<RepoDoc>("repos", slug);
-  if (!doc) notFound();
+  if (!doc || doc.category === "GitHub Top 100") notFound();
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/repos" className="hover:text-foreground">← Repo</Link>
+        <Link href="/github" className="hover:text-foreground">← GitHub</Link>
         <span className="mx-2">·</span>
         <span>{doc.category}</span>
       </nav>
