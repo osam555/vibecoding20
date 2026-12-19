@@ -24,15 +24,26 @@ export default function CasesPage() {
             href={`/cases/${c.slug}`}
             className="group overflow-hidden rounded-xl border border-line bg-card transition hover:border-accent hover:shadow-sm"
           >
-            <div className="relative aspect-[1200/630] w-full bg-accent-soft">
-              <Image src={c.cover} alt={c.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+            <div className="relative flex aspect-[1200/630] w-full items-center justify-center bg-accent-soft p-6 text-center">
+              {c.cover ? (
+                <Image src={c.cover} alt={c.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+              ) : (
+                <span className="text-lg font-black leading-snug text-accent break-keep">{c.title}</span>
+              )}
             </div>
             <div className="p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-accent">{c.client}</p>
               <h3 className="mt-1.5 font-bold leading-snug group-hover:text-accent">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{c.summary}</p>
+              {(c.date || c.category) && (
+                <p className="mt-2 text-xs text-muted">
+                  {c.category}
+                  {c.category && c.date ? " · " : ""}
+                  {c.date ? `업로드 ${c.date}` : ""}
+                </p>
+              )}
               <p className="mt-3 flex flex-wrap gap-1.5">
-                {c.stack.map((s) => (
+                {[...(c.tags ?? []), ...c.stack].map((s) => (
                   <span key={s} className="rounded-md bg-accent-soft px-2 py-0.5 text-xs text-accent">{s}</span>
                 ))}
               </p>
