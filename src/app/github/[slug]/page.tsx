@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type RepoDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
+import { WeeklyBookmarkList, type WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
 
 type Params = { slug: string };
 
@@ -22,6 +23,12 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
   const { slug } = await params;
   const doc = loadDoc<RepoDoc>("repos", slug);
   if (!doc || doc.category === "GitHub Top 100") notFound();
+  const weeklyItems: WeeklyRepoItem[] =
+    doc.category === "주간 Top 10"
+      ? [...doc.content.matchAll(/\[([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\)\s*\|\s*([^|]+)\|/g)].map(
+          (match) => ({ name: match[1], url: match[2], summary: match[3].trim(), date: doc.date }),
+        )
+      : [];
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
@@ -54,6 +61,11 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
           )}
         </div>
       </header>
+      {weeklyItems.length > 0 && (
+        <div className="mt-8 rounded-2xl border border-line bg-card p-5">
+          <WeeklyBookmarkList items={weeklyItems} />
+        </div>
+      )}
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>
       </div>
