@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 업로드 v1 — 유튜브 쇼츠 게시·예약·기록</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{--bg:#0f1115;--card:#171b22;--line:#262d38;--txt:#eef1f6;--sub:#9aa7b8;--acc:#4cc2ff;--good:#35c759;--bad:#ff6961;--warn:#ffb340}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+  h1{font-size:28px;margin:0 0 6px} h1 .v{color:var(--acc);font-size:16px}
+  .sub{color:var(--sub);font-size:14px;line-height:1.6}
+  main{max-width:1080px;margin:auto;padding:16px 20px 60px;display:grid;gap:16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  h2{font-size:17px;margin:0 0 4px} .hint{color:var(--sub);font-size:13px;margin:0 0 14px;line-height:1.65}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select,textarea{background:#0d1016;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:15px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+  textarea{line-height:1.6;resize:vertical}
+  .grow{flex:1;min-width:180px}
+  button{background:var(--acc);color:#04263b;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  button.ghost{background:#232a36;color:var(--txt);font-weight:600}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:active{transform:scale(.98)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+  .wide{grid-column:1/-1}
+  label{font-size:12px;color:var(--sub);display:grid;gap:5px}
+  .status{font-size:14px;line-height:1.6;background:#0d1016;border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-all}
+  .ok{color:var(--good)} .err{color:var(--bad)} .warn{color:var(--warn)}
+  video{width:180px;max-height:320px;border-radius:12px;background:#000;display:none}
+  .checks{display:grid;gap:8px;font-size:14px}
+  .checks label{display:flex;gap:9px;align-items:flex-start;color:var(--txt);font-size:14px;line-height:1.5}
+  .checks input{width:auto;margin-top:3px;transform:scale(1.25)}
+  .bar{height:12px;background:#0d1016;border:1px solid var(--line);border-radius:99px;overflow:hidden;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+  .list{display:grid;gap:8px}
+  .item{background:#0d1016;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
+  .item .t{font-weight:700}
+  .item .meta{color:var(--sub);font-size:13px}
+  .item a{color:var(--acc)}
+  .del{background:none;color:var(--bad);padding:4px 6px;font-size:13px}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;color:var(--sub);margin-left:6px}
+  footer{max-width:1080px;margin:auto;padding:0 20px 40px;color:var(--sub);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 자동 업로드 <span class="v">v1 · 4번 프로그램</span></h1>
+  <p class="sub">3번 릴팩에서 만든 완성 영상을 유튜브에 게시·예약하고, 게시 기록을 남깁니다.<br>
+  업로드는 본인 계정 권한이 필요해 <b>API 키만으로는 안 되고</b>, 구글 클라우드에서 만든 OAuth 클라이언트 ID로 본인 채널에 로그인하는 방식입니다. 키와 기록은 이 브라우저에만 저장됩니다.</p>
+</header>
+<main>
+
+  <section>
+    <h2>0. API 입력 · 채널 로그인</h2>
+    <p class="hint">준비 순서: ① <b>console.cloud.google.com</b>에서 프로젝트 생성 → ② YouTube Data API v3 사용 설정 → ③ OAuth 동의 화면 설정 → ④ 사용자 인증 정보에서 <b>웹 애플리케이션</b> 클라이언트 ID 발급 → ⑤ 승인된 자바스크립트 원본에 이 페이지 주소(예: https://vibecoding20.vercel.app) 추가.<br>
+    클라이언트 ID는 이 브라우저에만 저장됩니다. 로그인 토큰은 저장하지 않고, 새로고침하면 다시 로그인합니다.<br>
+    <span class="warn">주의: 구글 심사를 받지 않은 앱으로 올린 영상은 비공개로 고정될 수 있습니다. 공개 게시가 막히면 유튜브 스튜디오에서 공개로 바꾸거나, API 심사(audit)를 신청해야 합니다. 업로드 1건은 할당량 약 1,600단위, 기본 하루 10,000단위라 하루 약 6건이 한계입니다.</span></p>
+    <div class="grid">
+      <label class="wide">OAuth 클라이언트 ID<input id="client_id" placeholder="예: 1234567890-xxxx.apps.googleusercontent.com" autocomplete="off"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="saveClientId()">클라이언트 ID 저장</button>
+      <button id="login_btn" onclick="login()">구글 로그인 (내 채널)</button>
+      <button class="ghost" onclick="logout()">로그아웃</button>
+      <button class="ghost" onclick="checkChannel()">내 채널 확인</button>
+    </div>
+    <div class="status" id="auth_status" style="margin-top:12px">아직 로그인하지 않았습니다. 로그인 없이도 아래 게시 패키지 복사는 쓸 수 있습니다.</div>
+  </section>
+
+  <section>
+    <h2>1. 한 줄 지시 (선택)</h2>
+    <p class="hint">휴대폰 메모처럼 한 줄로 적으면 제목·공개 상태·예약 시간을 아래 폼에 채웁니다. 예: <b>제목: 60대도 들리는 영어 / 내일 저녁 9시 예약 / 비공개로 올려줘</b></p>
+    <div class="row">
+      <input id="command" class="grow" placeholder="한 줄 지시 입력">
+      <button onclick="applyCommand()">폼에 채우기</button>
+    </div>
+    <div class="status" id="command_status" style="margin-top:10px;display:none"></div>
+  </section>
+
+  <section>
+    <h2>2. 영상과 게시 정보</h2>
+    <p class="hint">3번 릴팩에서 내려받은 완성 영상 파일을 고르세요. 파일은 브라우저에서 유튜브로 직접 전송되고, 이 사이트 서버를 거치지 않습니다.</p>
+    <div class="row" style="align-items:flex-start">
+      <video id="preview" controls playsinline></video>
+      <div class="grow" style="display:grid;gap:8px">
+        <label>영상 파일<input id="video_file" type="file" accept="video/*" onchange="filePicked()"></label>
+        <div class="status" id="file_info">파일을 고르면 이름·크기·길이가 표시됩니다. 쇼츠는 3분 이하 세로 영상이 기준입니다.</div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label class="wide">제목 (100자 이내)<input id="title" maxlength="100" placeholder="예: 60대 영포자도 30일 만에 영어 귀가 뚫린다 #쇼츠"></label>
+      <label class="wide">설명<textarea id="description" rows="5" placeholder="영상 설명, 신청 링크, 해시태그"></textarea></label>
+      <label>태그 (쉼표 구분)<input id="tags" placeholder="영어듣기, 속청, 쇼츠"></label>
+      <label>공개 상태
+        <select id="privacy">
+          <option value="private">비공개 (먼저 올리고 확인)</option>
+          <option value="unlisted">일부 공개</option>
+          <option value="public">공개</option>
+        </select>
+      </label>
+      <label>예약 게시 (선택 · 비공개로 올라감)<input id="publish_at" type="datetime-local"></label>
+      <label>카테고리
+        <select id="category">
+          <option value="27">교육</option>
+          <option value="22">인물·블로그</option>
+          <option value="24">엔터테인먼트</option>
+          <option value="26">노하우·스타일</option>
+          <option value="28">과학기술</option>
+        </select>
+      </label>
+      <label>아동용 여부
+        <select id="kids">
+          <option value="false">아동용 아님</option>
+          <option value="true">아동용</option>
+        </select>
+      </label>
+      <label>언어
+        <select id="language">
+          <option value="ko">한국어</option>
+          <option value="ja">일본어</option>
+          <option value="en">영어</option>
+        </select>
+      </label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" onclick="saveDraft()">게시안 저장 (큐에 넣기)</button>
+      <button class="ghost" onclick="copyPackage()">게시 패키지 복사</button>
+      <button class="ghost" onclick="window.open('https://studio.youtube.com','_blank')">유튜브 스튜디오 열기</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 게시 전 검수 (전부 체크해야 업로드 가능)</h2>
+    <p class="hint">자동화는 속도를 올리는 도구이고, 게시 판단은 사람이 합니다.</p>
+    <div class="checks">
+      <label><input type="checkbox" class="chk" onchange="gate()"> 원본 영상 사용 권한·저작권을 확인했다 (해설·더빙을 더해도 공정 사용이 보장되지 않음)</label>
+      <label><input type="checkbox" class="chk" onchange="gate()"> 대본 속 효능·수치·의료 정보를 사실 확인했다</label>
+      <label><input type="checkbox" class="chk" onchange="gate()"> 제목·자막·음성을 처음부터 끝까지 재생해 확인했다</label>
+      <label><input type="checkbox" class="chk" onchange="gate()"> 같은 영상을 반복 업로드하는 것이 아니다 (재사용 콘텐츠 정책)</label>
+      <label><input type="checkbox" class="chk" onchange="gate()"> 공개 상태와 예약 시간을 확인했다</label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="upload_btn" onclick="upload()" disabled>유튜브에 업로드</button>
+      <span class="hint" style="margin:0" id="gate_hint">로그인 + 파일 선택 + 검수 체크가 끝나면 활성화됩니다.</span>
+    </div>
+    <div class="bar" id="bar" style="margin-top:12px"><i id="bar_fill"></i></div>
+    <div class="status" id="upload_status" style="margin-top:12px;display:none"></div>
+  </section>
+
+  <section>
+    <h2>4. 게시 큐 · 기록</h2>
+    <p class="hint">게시안은 이 브라우저에 저장됩니다. 영상 파일 자체는 저장되지 않으므로, 큐에서 불러온 뒤 파일은 다시 골라야 합니다.</p>
+    <div class="row" style="margin-bottom:12px">
+      <button class="ghost" onclick="downloadCsv()">기록 CSV 내려받기</button>
+      <button class="ghost" onclick="clearDone()">완료 기록 지우기</button>
+    </div>
+    <div class="list" id="queue"></div>
+  </section>
+
+</main>
+<footer>
+  쇼츠 자동화 4개 프로그램 중 4번(자동 업로드·원격 지시) v1입니다. 공식 YouTube Data API 업로드만 사용하고, 앱 화면 자동 조작은 하지 않습니다.<br>
+  다계정·반복 업로드는 플랫폼 정책 리스크가 있어 이 도구는 1개 계정 게시와 기록에 집중합니다. 수익은 보장되지 않습니다.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let accessToken = null, tokenClient = null, currentFile = null;
+const LS = { cid:'autoup_client_id', queue:'autoup_queue_v1', form:'autoup_form_v1' };
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(id,msg,cls){const el=$(id);el.style.display='block';el.innerHTML=msg;el.className='status '+(cls||'')}
+
+// ---------- 0. API 입력 · 로그인 ----------
+function saveClientId(){
+  const v=$('client_id').value.trim();
+  if(!v){setStatus('auth_status','클라이언트 ID를 입력하세요.','err');return}
+  localStorage.setItem(LS.cid,v);
+  setStatus('auth_status','클라이언트 ID를 이 브라우저에 저장했습니다. 이제 구글 로그인을 누르세요.','ok');
+}
+function login(){
+  const cid=($('client_id').value.trim()||localStorage.getItem(LS.cid)||'');
+  if(!cid){setStatus('auth_status','먼저 OAuth 클라이언트 ID를 입력·저장하세요.','err');return}
+  if(!window.google||!google.accounts||!google.accounts.oauth2){
+    setStatus('auth_status','구글 로그인 스크립트를 아직 불러오지 못했습니다. 잠시 뒤 다시 누르세요.','err');return}
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:cid,
+    scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
+    callback:(resp)=>{
+      if(resp.error){setStatus('auth_status','로그인 실패: '+esc(resp.error),'err');return}
+      accessToken=resp.access_token;
+      setStatus('auth_status','로그인 완료. 토큰은 이 탭 메모리에만 있고 저장되지 않습니다. 내 채널 확인을 눌러 보세요.','ok');
+      gate();
+    }
+  });
+  tokenClient.requestAccessToken({prompt: accessToken?'':'consent'});
+}
+function logout(){
+  if(accessToken&&window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(accessToken,()=>{});
+  accessToken=null; gate();
+  setStatus('auth_status','로그아웃했습니다.','');
+}
+async function checkChannel(){
+  if(!accessToken){setStatus('auth_status','먼저 로그인하세요.','err');return}
+  try{
+    const r=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true',
+      {headers:{Authorization:'Bearer '+accessToken}});
+    const j=await r.json();
+    if(!r.ok) throw new Error((j.error&&j.error.message)||r.status);
+    const ch=j.items&&j.items[0];
+    if(!ch) throw new Error('이 계정에 유튜브 채널이 없습니다.');
+    setStatus('auth_status','채널: <b>'+esc(ch.snippet.title)+'</b> · 구독자 '+
+      Number(ch.statistics.subscriberCount||0).toLocaleString()+'명 · 영상 '+
+      Number(ch.statistics.videoCount||0).toLocaleString()+'개','ok');
+  }catch(e){setStatus('auth_status','채널 확인 실패: '+esc(e.message),'err')}
+}
+
+// ---------- 1. 한 줄 지시 ----------
+function applyCommand(){
+  const raw=$('command').value.trim();
+  if(!raw){setStatus('command_status','지시를 입력하세요.','err');return}
+  const done=[];
+  const tm=raw.match(/제목\s*[:：]\s*([^/]+)/);
+  if(tm){$('title').value=tm[1].trim().slice(0,100);done.push('제목')}
+  if(/비공개/.test(raw)){$('privacy').value='private';done.push('비공개')}
+  else if(/일부\s*공개/.test(raw)){$('privacy').value='unlisted';done.push('일부 공개')}
+  else if(/공개로|공개\s*게시/.test(raw)){$('privacy').value='public';done.push('공개')}
+  const now=new Date(); let when=null;
+  const hm=raw.match(/(오전|오후|저녁|밤|아침)?\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/);
+  if(hm){
+    let h=parseInt(hm[2],10); const ap=hm[1]||'';
+    if((ap==='오후'||ap==='저녁'||ap==='밤')&&h<12)h+=12;
+    if(ap==='오전'&&h===12)h=0;
+    when=new Date(now); when.setHours(h,parseInt(hm[3]||'0',10),0,0);
+    if(/내일/.test(raw))when.setDate(when.getDate()+1);
+    else if(when<=now)when.setDate(when.getDate()+1);
+  }
+  if(when&&/예약/.test(raw)){
+    const pad=n=>String(n).padStart(2,'0');
+    $('publish_at').value=when.getFullYear()+'-'+pad(when.getMonth()+1)+'-'+pad(when.getDate())+'T'+pad(when.getHours())+':'+pad(when.getMinutes());
+    done.push('예약 '+when.toLocaleString('ko-KR'));
+  }
+  if(/일본/.test(raw)){$('language').value='ja';done.push('일본어')}
+  saveForm();
+  setStatus('command_status',done.length?('채웠습니다: '+done.join(' · ')+'\n파일 선택과 검수 체크는 직접 해야 합니다.'):'알아듣지 못했습니다. 제목: … / 내일 저녁 9시 예약 / 비공개 형식으로 적어 보세요.',done.length?'ok':'err');
+}
+
+// ---------- 2. 파일 · 폼 ----------
+function filePicked(){
+  const f=$('video_file').files[0]; currentFile=f||null;
+  if(!f){$('preview').style.display='none';gate();return}
+  const url=URL.createObjectURL(f); const v=$('preview');
+  v.src=url; v.style.display='block';
+  v.onloadedmetadata=()=>{
+    const sec=Math.round(v.duration||0);
+    const vert=v.videoHeight>v.videoWidth;
+    setStatus('file_info',esc(f.name)+' · '+(f.size/1048576).toFixed(1)+'MB · '+sec+'초 · '+
+      v.videoWidth+'×'+v.videoHeight+(vert?' (세로)':' (가로 — 쇼츠는 세로 권장)')+
+      (sec>180?'\n<span class="warn">3분이 넘어 쇼츠가 아닌 일반 영상으로 올라갑니다.</span>':''),'');
+  };
+  if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'').slice(0,100);
+  gate();
+}
+function formData(){
+  return {title:$('title').value.trim(),description:$('description').value,tags:$('tags').value,
+    privacy:$('privacy').value,publishAt:$('publish_at').value,category:$('category').value,
+    kids:$('kids').value,language:$('language').value};
+}
+function saveForm(){localStorage.setItem(LS.form,JSON.stringify(formData()))}
+function loadForm(){
+  try{const d=JSON.parse(localStorage.getItem(LS.form)||'null');if(!d)return;
+    $('title').value=d.title||'';$('description').value=d.description||'';$('tags').value=d.tags||'';
+    $('privacy').value=d.privacy||'private';$('publish_at').value=d.publishAt||'';
+    $('category').value=d.category||'27';$('kids').value=d.kids||'false';$('language').value=d.language||'ko';
+  }catch(e){}
+}
+['title','description','tags','privacy','publish_at','category','kids','language']
+  .forEach(id=>document.addEventListener('change',e=>{if(e.target.id===id)saveForm()}));
+
+function copyPackage(){
+  const d=formData();
+  const txt='제목: '+d.title+'\n\n설명:\n'+d.description+'\n\n태그: '+d.tags+
+    '\n공개 상태: '+d.privacy+(d.publishAt?'\n예약: '+d.publishAt:'');
+  navigator.clipboard.writeText(txt).then(
+    ()=>setStatus('upload_status','게시 패키지를 복사했습니다. 유튜브 스튜디오에 붙여넣어 수동 게시할 수 있습니다.','ok'),
+    ()=>setStatus('upload_status','복사에 실패했습니다. 브라우저 권한을 확인하세요.','err'));
+}
+
+// ---------- 3. 검수 게이트 · 업로드 ----------
+function gate(){
+  const checks=[...document.querySelectorAll('.chk')];
+  const allChecked=checks.every(c=>c.checked);
+  const ready=!!accessToken&&!!currentFile&&allChecked&&$('title').value.trim().length>0;
+  $('upload_btn').disabled=!ready;
+  $('gate_hint').textContent=ready?'업로드할 수 있습니다.':
+    [!accessToken?'로그인 필요':null,!currentFile?'파일 선택 필요':null,
+     !$('title').value.trim()?'제목 필요':null,!allChecked?'검수 체크 '+checks.filter(c=>c.checked).length+'/'+checks.length:null]
+     .filter(Boolean).join(' · ');
+}
+document.addEventListener('input',e=>{if(e.target.id==='title')gate()});
+
+async function upload(){
+  const d=formData();
+  if(!accessToken||!currentFile)return;
+  const btn=$('upload_btn'); btn.disabled=true;
+  const bar=$('bar'),fill=$('bar_fill'); bar.style.display='block'; fill.style.width='0%';
+  try{
+    const status={privacyStatus:d.publishAt?'private':d.privacy,selfDeclaredMadeForKids:d.kids==='true'};
+    if(d.publishAt)status.publishAt=new Date(d.publishAt).toISOString();
+    const meta={snippet:{title:d.title,description:d.description,
+      tags:d.tags.split(',').map(s=>s.trim()).filter(Boolean),
+      categoryId:d.category,defaultLanguage:d.language,defaultAudioLanguage:d.language},status};
+    setStatus('upload_status','업로드 세션을 여는 중…','');
+    const init=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json',
+        'X-Upload-Content-Type':currentFile.type||'video/*','X-Upload-Content-Length':String(currentFile.size)},
+      body:JSON.stringify(meta)});
+    if(!init.ok){const j=await init.json().catch(()=>({}));
+      throw new Error('세션 실패('+init.status+'): '+((j.error&&j.error.message)||'할당량·권한·심사 상태를 확인하세요'))}
+    const sessionUrl=init.headers.get('Location');
+    if(!sessionUrl)throw new Error('업로드 세션 주소를 받지 못했습니다.');
+    const result=await new Promise((resolve,reject)=>{
+      const xhr=new XMLHttpRequest();
+      xhr.open('PUT',sessionUrl);
+      xhr.setRequestHeader('Content-Type',currentFile.type||'video/*');
+      xhr.upload.onprogress=e=>{
+        if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);
+          fill.style.width=p+'%';setStatus('upload_status','업로드 중… '+p+'%','')}};
+      xhr.onload=()=>{
+        let j={};try{j=JSON.parse(xhr.responseText)}catch(e){}
+        if(xhr.status>=200&&xhr.status<300&&j.id)resolve(j);
+        else reject(new Error('업로드 실패('+xhr.status+'): '+((j.error&&j.error.message)||xhr.responseText.slice(0,200))))};
+      xhr.onerror=()=>reject(new Error('네트워크 오류로 업로드가 끊겼습니다. 다시 시도하세요.'));
+      xhr.send(currentFile);
+    });
+    fill.style.width='100%';
+    const link='https://youtu.be/'+result.id;
+    setStatus('upload_status','업로드 완료: <a href="'+link+'" target="_blank" rel="noopener" style="color:var(--acc)">'+link+'</a>'+
+      (d.publishAt?'\n예약 게시: '+new Date(d.publishAt).toLocaleString('ko-KR'):'')+
+      '\n처리(인코딩)가 끝나야 재생됩니다. 비공개로 고정됐으면 스튜디오에서 공개로 바꾸세요.','ok');
+    addRecord({...d,state:'완료',videoId:result.id,link,at:new Date().toISOString()});
+  }catch(e){
+    setStatus('upload_status',esc(e.message),'err');
+    addRecord({...d,state:'실패',error:e.message,at:new Date().toISOString()});
+  }finally{gate()}
+}
+
+// ---------- 4. 큐 · 기록 ----------
+function loadQueue(){try{return JSON.parse(localStorage.getItem(LS.queue)||'[]')}catch(e){return[]}}
+function storeQueue(q){localStorage.setItem(LS.queue,JSON.stringify(q));renderQueue()}
+function saveDraft(){
+  const d=formData();
+  if(!d.title){setStatus('upload_status','제목을 먼저 입력하세요.','err');return}
+  const q=loadQueue(); q.unshift({...d,state:'게시안',at:new Date().toISOString()}); storeQueue(q);
+  setStatus('upload_status','게시안을 큐에 저장했습니다. 파일은 다시 골라야 합니다.','ok');
+}
+function addRecord(rec){const q=loadQueue();q.unshift(rec);storeQueue(q)}
+function loadItem(i){
+  const it=loadQueue()[i]; if(!it)return;
+  $('title').value=it.title||'';$('description').value=it.description||'';$('tags').value=it.tags||'';
+  $('privacy').value=it.privacy||'private';$('publish_at').value=it.publishAt||'';
+  $('category').value=it.category||'27';$('kids').value=it.kids||'false';$('language').value=it.language||'ko';
+  saveForm();gate();window.scrollTo({top:0,behavior:'smooth'});
+  setStatus('upload_status','게시안을 불러왔습니다. 영상 파일을 다시 고르고 검수 체크를 하세요.','');
+}
+function delItem(i){const q=loadQueue();q.splice(i,1);storeQueue(q)}
+function clearDone(){storeQueue(loadQueue().filter(it=>it.state==='게시안'))}
+function renderQueue(){
+  const q=loadQueue(); const el=$('queue');
+  if(!q.length){el.innerHTML='<div class="item"><span class="meta">아직 게시안·기록이 없습니다.</span></div>';return}
+  el.innerHTML=q.map((it,i)=>
+    '<div class="item"><span class="t">'+esc(it.title||'(제목 없음)')+'</span>'+
+    '<span class="badge">'+esc(it.state)+'</span><span class="badge">'+esc(it.privacy||'')+'</span>'+
+    (it.publishAt?'<span class="badge">예약 '+esc(it.publishAt.replace('T',' '))+'</span>':'')+
+    '<div class="meta">'+esc(new Date(it.at).toLocaleString('ko-KR'))+
+    (it.link?' · <a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.link)+'</a>':'')+
+    (it.error?' · <span class="err">'+esc(it.error)+'</span>':'')+'</div>'+
+    '<div class="row" style="margin-top:6px"><button class="ghost" onclick="loadItem('+i+')">불러오기</button>'+
+    '<button class="del" onclick="delItem('+i+')">삭제</button></div></div>').join('');
+}
+function downloadCsv(){
+  const q=loadQueue();
+  const rows=[['상태','제목','공개상태','예약','링크','시각','오류'],
+    ...q.map(it=>[it.state,it.title,it.privacy,it.publishAt||'',it.link||'',it.at,it.error||''])];
+  const csv='﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='자동업로드-기록.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ---------- 초기화 ----------
+$('client_id').value=localStorage.getItem(LS.cid)||'';
+loadForm(); renderQueue(); gate();
+</script>
+</body>
+</html>
