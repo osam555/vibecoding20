@@ -4,7 +4,7 @@ summary: 에이전트 관리·감독 8개, 코딩 에이전트·AI IDE 9개, 스
 category: GitHub Top 100
 order: 21
 date: "2026-12-19"
-tags: ["GitHub Top 100","에이전트 관리","코딩 에이전트","스킬"]
+tags: ["에이전트 관리","코딩 에이전트","스킬"]
 minutes: 10
 ---
 
