@@ -8,7 +8,7 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
-  track?: "pickle-muse" | "vibe";
+  track?: "pickle-muse" | "vibe" | "video";
   uploadedAt?: string;
   ogImage?: string;
   relatedSkills?: readonly string[];
@@ -19,7 +19,7 @@ export const COURSES: Course[] = [
   {
     slug: "shorts-automation-plan",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "video",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "쇼츠 자동화 4개 프로그램 기획",
     tagline: "쇼츠 헌터부터 자동 업로드까지, 순서대로 만드는 자동화 프로그램 기획서",
@@ -75,7 +75,7 @@ export const COURSES: Course[] = [
   {
     slug: "overseas-shorts-automation",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "video",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "해외 쇼츠 재가공 자동화",
     tagline: "검증된 해외 짧은 영상 소재를 한국 쇼츠·일본 쇼츠·인스타 캐러셀로 재가공하기",
@@ -237,7 +237,7 @@ export const COURSES: Course[] = [
   {
     slug: "topic-shorts",
     uploadedAt: "2026-10-20",
-    track: "vibe",
+    track: "video",
     ogImage: "https://i.ytimg.com/vi/oCRQP5S-900/maxresdefault.jpg",
     title: "모션그래픽으로 주제에 맞는 쇼츠 만들기",
     tagline: "22가지 톤에서 스타일을 고르고, 영상 스킬로 쇼츠 한 편을 끝까지",
@@ -426,6 +426,7 @@ export const COURSES: Course[] = [
   {
     slug: "shorts",
     uploadedAt: "2026-09-20",
+    track: "video",
     title: "쇼츠 자동화",
     tagline: "건축물 이름 하나로 대본·영상·더빙(Typecast·ElevenLabs)·합성까지, 한 달 4편",
     description:
@@ -458,6 +459,7 @@ export const COURSES: Course[] = [
   {
     slug: "video-automation",
     uploadedAt: "2026-09-25",
+    track: "video",
     title: "영상 자동화",
     tagline: "클레이 애니 롱폼 2~3분 + 쇼츠 45초 + 썸네일 3종, 주제 하나로",
     description:
@@ -660,6 +662,7 @@ export const COURSES: Course[] = [
   {
     slug: "book-shorts-promo",
     uploadedAt: "2026-10-06",
+    track: "video",
     title: "책 발간 후 쇼츠 홍보 자동화",
     tagline: "책 원고에서 한 문장을 뽑아 쇼츠로 만들고, 요일마다 루틴으로 내보내기",
     description:
