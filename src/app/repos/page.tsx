@@ -15,6 +15,17 @@ export default function ReposPage() {
     (cat, index, all) => all.indexOf(cat) === index,
   );
 
+  const topicByDocCategory: Record<string, string> = {
+    "에이전트 도구": "에이전트 관리",
+    "주간 Top 10": "주간 Top 10",
+    "GitHub Top 100": "GitHub Top 100",
+  };
+  const topicByDocSlug: Record<string, string> = {
+    "github-top100-agents": "에이전트 관리",
+    "github-top100-context": "컨텍스트·메모리",
+    "github-top100-media": "미디어·자동화",
+    "github-top100-web": "웹 개발",
+  };
   const topicByCategory: Record<string, string> = {
     "기본 스택": "웹 개발",
     "화면·디자인": "디자인",
@@ -32,7 +43,7 @@ export default function ReposPage() {
       date: doc.date,
       tags: doc.tags,
       minutes: doc.minutes,
-      topic: "에이전트 관리",
+      topic: topicByDocSlug[doc.slug] ?? topicByDocCategory[doc.category] ?? doc.category,
       searchText: [doc.title, doc.summary, doc.category, doc.date, ...(doc.tags ?? []), doc.content].join(" "),
     })),
     ...REPOS.map((repo) => ({

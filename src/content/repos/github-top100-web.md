@@ -4,7 +4,7 @@ summary: 웹 개발 기본 스택·UI 11개, 품질·테스트·배포 7개, 학
 category: GitHub Top 100
 order: 24
 date: "2026-12-19"
-tags: ["GitHub Top 100","웹 개발","테스트","학습 자료"]
+tags: ["웹 개발","테스트","학습 자료"]
 minutes: 10
 ---
 
