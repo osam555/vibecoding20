@@ -49,6 +49,30 @@ export const CASES: CaseItem[] = [
     url: "https://pmi-korea-leader-club.vercel.app/",
   },
   {
+    slug: "makeupforl",
+    title: "메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵",
+    client: "혼주 전문 메이크업샵 · makeupforl.co.kr",
+    summary:
+      "메이크업 25년, 1만 명의 얼굴을 내세우는 혼주 전문 메이크업샵 홈페이지. 1:1 사전 컨설팅, 100문100답, 고객후기와 전화 상담으로 구성했습니다.",
+    stack: ["Next.js", "홈페이지"],
+    date: "2026-12-19",
+    category: "사업자 홈페이지",
+    tags: ["홈페이지", "예약", "상담"],
+    url: "https://makeupforl.co.kr/",
+  },
+  {
+    slug: "k-feat",
+    title: "K-FEAT 한국푸드표현예술치료협회 — 회원 화면 시안",
+    client: "한국푸드표현예술치료협회 · k-feat.kr",
+    summary:
+      "한국푸드표현예술치료협회(K-FEAT)의 회원 화면 시안 사이트. 협회 회원용 화면 구성을 먼저 보여 주는 단계입니다.",
+    stack: ["홈페이지", "시안"],
+    date: "2026-12-19",
+    category: "협회 홈페이지",
+    tags: ["홈페이지", "회원", "시안"],
+    url: "https://k-feat.kr/",
+  },
+  {
     slug: "youngliving",
     title: "영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + SNS 카드뉴스",
     client: "시니어 오일 사업자 · youngliving.page",
