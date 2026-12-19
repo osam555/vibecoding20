@@ -24,6 +24,9 @@ part: 4부 · 운영
 - 계정 정책과 제휴 표시 의무는 자동화 전에 확인합니다.
 - 세팅 파일과 기준 문구를 계속 다듬는 것이 품질 관리입니다.
 
+
+<div class="tip-box"><div class="tip-box-title">✅ 이 강에서 해야 할 일</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>STEP 1.</strong> 업로드 자동화를 켜기 전, 사람이 확인할 항목 목록을 적는다 (35:00)</li><li><strong>STEP 2.</strong> 릴스와 캐러셀을 업로드까지 자동으로 이어 본다</li><li><strong>STEP 3.</strong> 확장할 언어·채널을 하나 정한다 — 예: 일본어 게시물 (38:10)</li><li><strong>STEP 4.</strong> 세팅 파일과 기준 문구를 다듬을 주간 점검 시간을 정한다</li></ol></div>
+
 ## 오늘의 체크리스트
 
 - [ ] 업로드 전 사람이 확인할 항목을 적었다

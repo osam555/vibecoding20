@@ -31,6 +31,9 @@ part: 1부 · 이해
 
 영상 앞부분(00:00~05:38)에서는 시계 하나로 사무실 전체를 돌리는 모습과 롱폼 자동화 성과를 먼저 보여 줍니다. 수익 수치는 발표자 사례로만 참고하세요.
 
+
+<div class="tip-box"><div class="tip-box-title">✅ 이 강에서 해야 할 일</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>STEP 1.</strong> 원본 영상을 처음부터 07:30까지 본다 — 자동화 전체 그림 잡기</li><li><strong>STEP 2.</strong> 릴스(쿠팡 파트너스)와 캐러셀(조회수 수익) 중 내 방향 하나를 고른다</li><li><strong>STEP 3.</strong> 뮤즈가 챗봇과 다른 점을 한 줄로 적어 둔다</li></ol></div>
+
 ## 오늘의 체크리스트
 
 - [ ] 뮤즈가 챗봇과 무엇이 다른지 한 줄로 말할 수 있다

@@ -33,6 +33,9 @@ updated: '2026-12-19'
 - 쿠팡 파트너스 계정(릴스 수익 구조를 따라 할 경우)
 - 캔바 계정(캐러셀 제작)
 
+
+<div class="tip-box"><div class="tip-box-title">✅ 전체 단계 한눈에</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>STEP 1.</strong> <strong>1강</strong> 영상 보고 수익 구조 고르기</li><li><strong>STEP 2.</strong> <strong>2강</strong> 뮤즈 가입 → 잘되는 계정 기준 세우기 → 인스타 연결</li><li><strong>STEP 3.</strong> <strong>3강</strong> 릴스 만들기 → 성우 고르기 → 세팅 파일 적용 → 캐러셀 완성</li><li><strong>STEP 4.</strong> <strong>4강</strong> 업로드 자동화 → 확인 항목 정하기 → 언어·채널 확장</li></ol></div>
+
 ## 주의
 
 - 영상 속 수익 사례는 발표자 개인 사례이며, 같은 결과가 보장되지 않습니다.

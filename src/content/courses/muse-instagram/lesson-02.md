@@ -19,6 +19,9 @@ part: 2부 · 준비
 - 소재는 감이 아니라 **잘되는 계정의 기준**에서 가져옵니다. 기준 문구를 정해 두면 매번 같은 품질로 찾을 수 있습니다.
 - 계정 연결까지 끝나면 이후 제작·업로드는 지시 한 문장으로 이어집니다.
 
+
+<div class="tip-box"><div class="tip-box-title">✅ 이 강에서 해야 할 일</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>STEP 1.</strong> 뮤즈에 가입하고 비서 이름을 정한다 (영상 10:31)</li><li><strong>STEP 2.</strong> 잘되는 인스타 계정을 AI로 찾는다 — 기준 문구를 내 주제로 바꿔 저장 (14:30)</li><li><strong>STEP 3.</strong> 인스타그램 계정을 만들고 뮤즈에 연결한다 (18:02)</li><li><strong>STEP 4.</strong> 연결이 됐는지 테스트 지시 한 문장으로 확인한다</li></ol></div>
+
 ## 오늘의 체크리스트
 
 - [ ] 뮤즈 가입과 인스타 계정 연결을 마쳤다
