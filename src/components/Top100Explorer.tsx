@@ -62,10 +62,24 @@ export function Top100Explorer() {
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [bookmarkOnly, setBookmarkOnly] = useState(false);
   const [notice, setNotice] = useState("");
-  const [expanded, setExpanded] = useState<string[]>([]);
+  // 1단계 상세는 기본 펼침, 접은 항목만 기록한다. 2단계 진짜 상세는 기본 접힘.
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const [deepOpen, setDeepOpen] = useState<string[]>([]);
+  const [defaultExpand, setDefaultExpand] = useState(true);
+
+  const toggleDefaultExpand = () => {
+    setDefaultExpand((prev) => {
+      const next = !prev;
+      setCollapsed(next ? [] : TOP100.map((item) => item.name));
+      if (!next) setDeepOpen([]);
+      return next;
+    });
+  };
 
   const toggleExpanded = (name: string) =>
-    setExpanded((prev) => (prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name]));
+    setCollapsed((prev) => (prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name]));
+  const toggleDeep = (name: string) =>
+    setDeepOpen((prev) => (prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name]));
 
   useEffect(() => {
     try {
@@ -135,7 +149,7 @@ export function Top100Explorer() {
       if (bookmarkOnly && !bookmarks.includes(item.name)) return false;
       if (category !== "전체" && item.category !== category) return false;
       if (!q) return true;
-      return [item.name, item.category, item.what, item.usage, item.detail.install, item.detail.features, item.detail.howto, item.detail.field].join(" ").toLowerCase().includes(q);
+      return [item.name, item.category, item.what, item.usage, item.detail.install, item.detail.features, item.detail.howto, item.detail.field, ...(item.deep?.highlights ?? []), item.deep?.requirements ?? "", ...(item.deep?.workflow ?? []), item.deep?.bestFor ?? "", item.deep?.cautions ?? "", item.deep?.license ?? ""].join(" ").toLowerCase().includes(q);
     });
     if (sort === "stars-desc") rows.sort((a, b) => b.stars - a.stars);
     if (sort === "stars-asc") rows.sort((a, b) => a.stars - b.stars);
@@ -210,6 +224,20 @@ export function Top100Explorer() {
           >
             이 페이지 공유
           </button>
+          <button
+            type="button"
+            onClick={() => setCollapsed([])}
+            className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
+          >
+            1단계 상세 모두 펼치기
+          </button>
+          <button
+            type="button"
+            onClick={() => setCollapsed(TOP100.map((item) => item.name))}
+            className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
+          >
+            1단계 상세 모두 접기
+          </button>
           {(query || category !== "전체" || bookmarkOnly) && (
             <button
               type="button"
@@ -230,9 +258,29 @@ export function Top100Explorer() {
           )}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          목록은 요약입니다. 항목의 「상세내용 보기」를 누르면 설치 방법·주요 기능·사용법·분야별 특징이 열립니다. 북마크는 이 브라우저에 저장됩니다.
+          1단계 상세(설치 방법·주요 기능·사용법·분야별 특징)는 기본으로 펼쳐져 있습니다. 「2단계 진짜 상세 열기」를 누르면 핵심 기능 목록·요구 사항·사용 흐름·적합한 경우·주의점·라이선스가 나옵니다. 북마크는 이 브라우저에 저장됩니다.
         </p>
       </section>
+
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card px-5 py-3">
+        <div>
+          <p className="text-sm font-black">기본펼침</p>
+          <p className="text-xs text-muted">켜면 1단계 상세를 모두 펼치고, 끄면 요약만 보여줍니다.</p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={defaultExpand}
+          aria-label="기본펼침"
+          onClick={toggleDefaultExpand}
+          className={`relative h-8 w-16 shrink-0 rounded-full transition ${defaultExpand ? "bg-accent" : "bg-line"}`}
+        >
+          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${defaultExpand ? "left-9" : "left-1"}`} />
+          <span className={`absolute inset-y-0 flex items-center text-xs font-black ${defaultExpand ? "left-2 text-white" : "right-2 text-muted"}`}>
+            {defaultExpand ? "ON" : "OFF"}
+          </span>
+        </button>
+      </div>
 
       {filtered.length === 0 ? (
         <p className="rounded-xl border border-line bg-card p-6 text-muted">
@@ -272,10 +320,10 @@ export function Top100Explorer() {
                   <button
                     type="button"
                     onClick={() => toggleExpanded(item.name)}
-                    aria-expanded={expanded.includes(item.name)}
+                    aria-expanded={!collapsed.includes(item.name)}
                     className="rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white transition hover:opacity-80"
                   >
-                    {expanded.includes(item.name) ? "상세내용 접기" : "상세내용 보기 (설치·사용법)"}
+                    {!collapsed.includes(item.name) ? "1단계 상세 접기" : "1단계 상세 펼치기 (설치·사용법)"}
                   </button>
                   <button
                     type="button"
@@ -295,7 +343,7 @@ export function Top100Explorer() {
                     공유
                   </button>
                 </div>
-                {expanded.includes(item.name) && (
+                {!collapsed.includes(item.name) && (
                   <div className="mt-4 space-y-3 border-t border-line pt-4">
                     {(
                       [
@@ -314,6 +362,55 @@ export function Top100Explorer() {
                         </p>
                       </div>
                     ))}
+                    {item.deep && (
+                      <div className="rounded-xl border border-line bg-background p-4">
+                        <button
+                          type="button"
+                          onClick={() => toggleDeep(item.name)}
+                          aria-expanded={deepOpen.includes(item.name)}
+                          className="rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white transition hover:opacity-80"
+                        >
+                          {deepOpen.includes(item.name) ? "2단계 진짜 상세 접기" : "2단계 진짜 상세 열기"}
+                        </button>
+                        {deepOpen.includes(item.name) && (
+                          <div className="mt-4 space-y-4">
+                            <div>
+                              <h3 className="text-sm font-black">핵심 기능</h3>
+                              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                                {item.deep.highlights.map((text) => (
+                                  <li key={text}><UsageText text={text} /></li>
+                                ))}
+                              </ul>
+                            </div>
+                            {(
+                              [
+                                ["설치 요구 사항·예시", item.deep.requirements],
+                                ["적합한 경우", item.deep.bestFor],
+                                ["주의점", item.deep.cautions],
+                                ["라이선스", item.deep.license],
+                              ] as const
+                            ).map(([label, text]) => (
+                              <div key={label} className="flex items-start gap-2">
+                                <span className="mt-0.5 w-28 shrink-0 rounded bg-accent px-1.5 py-0.5 text-center text-xs font-black text-white">{label}</span>
+                                <p className="text-sm leading-relaxed"><UsageText text={text} /></p>
+                              </div>
+                            ))}
+                            <div>
+                              <h3 className="text-sm font-black">사용 흐름</h3>
+                              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed">
+                                {item.deep.workflow.map((text) => (
+                                  <li key={text}><UsageText text={text} /></li>
+                                ))}
+                              </ol>
+                            </div>
+                            <p className="text-xs text-muted">
+                              확인 상태: {item.deep.confidence} · 출처:{" "}
+                              <a href={item.deep.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-accent hover:underline">README·공식 문서</a>
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
                     <p className="text-xs text-muted">
                       자세한 설정은{" "}
                       <a href={item.url} target="_blank" rel="noopener noreferrer" className="font-bold text-accent hover:underline">
