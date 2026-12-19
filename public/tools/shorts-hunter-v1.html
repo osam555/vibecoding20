@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>쇼츠 헌터 v1 — 소재 후보 찾기</title>
+<title>쇼츠 헌터 v1.1 — 소재 후보 찾기</title>
 <style>
   :root{--bg:#0f1115;--card:#171b22;--line:#262d38;--txt:#eef1f6;--sub:#9aa7b8;--acc:#ffb020;--good:#35c759;--mid:#ffd60a;--bad:#8e8e93}
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--txt)}
@@ -42,21 +42,45 @@
 </head>
 <body>
 <header>
-  <h1>🎯 쇼츠 헌터 <span class="v">v1 · 1번 프로그램</span></h1>
+  <h1>🎯 쇼츠 헌터 <span class="v">v1.1 · 1번 프로그램 · API 자동 수집</span></h1>
   <p class="sub">구독자는 적지만 조회수가 높은 해외 쇼츠를 찾아 소재 후보로 저장합니다.<br>
-  핵심 점수는 <b>조회수 ÷ 구독자</b> 비율입니다. 비율이 높을수록 "소재 자체가 터진" 영상입니다.</p>
+  핵심 점수는 <b>조회수 ÷ 구독자</b> 비율입니다. 비율이 높을수록 "소재 자체가 터진" 영상입니다.<br>
+  YouTube API 키를 넣으면 검색·조회수·구독자 수집을 자동으로 합니다. 키가 없어도 수동 입력으로 쓸 수 있습니다.</p>
 </header>
 <main>
   <section>
+    <h2>0. API 키 입력 (선택 · 자동 수집용)</h2>
+    <p class="hint">YouTube Data API v3 키를 넣으면 아래 검색이 자동 수집으로 바뀝니다. 키는 <b>이 브라우저에만</b> 저장되고, 유튜브 API 호출에만 쓰입니다. 공용 컴퓨터에서는 저장하지 마세요.<br>
+    키 발급: Google Cloud Console → 프로젝트 만들기 → YouTube Data API v3 사용 설정 → 사용자 인증 정보 → API 키 만들기. 검색 1회에 할당량 약 100단위가 쓰입니다(기본 하루 10,000단위).</p>
+    <div class="row">
+      <input id="api_key" class="grow" type="password" placeholder="YouTube Data API 키 붙여넣기" autocomplete="off">
+      <button onclick="saveApiKey()">키 저장</button>
+      <button class="ghost" onclick="toggleKeyView()">보기</button>
+      <button class="ghost" onclick="deleteApiKey()">키 삭제</button>
+    </div>
+    <p class="hint" id="api_status" style="margin:10px 0 0"></p>
+  </section>
+
+  <section>
     <h2>1. 소재 검색</h2>
-    <p class="hint">검색어를 넣고 언어 버튼을 누르면 유튜브 쇼츠 검색이 새 탭으로 열립니다. 마음에 드는 영상을 찾으면 아래 2번에 후보로 저장하세요.</p>
+    <p class="hint">키가 있으면 <b>API 자동 수집</b>으로 조회수·구독자·점수까지 한 번에 가져옵니다. 키가 없으면 언어 버튼으로 유튜브 검색이 새 탭으로 열립니다.</p>
     <div class="row">
       <input id="q" class="grow" placeholder="검색어 (예: 고양이, 주방 꿀템, cat, 猫)">
-      <button onclick="search('ko')">한국어 검색</button>
+      <select id="api_lang">
+        <option value="en">영어권</option>
+        <option value="ja">일본어권</option>
+        <option value="ko">한국어</option>
+      </select>
+      <button onclick="apiSearch()">API 자동 수집</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" onclick="search('ko')">유튜브에서 한국어 검색</button>
       <button class="ghost" onclick="search('en')">영어권</button>
       <button class="ghost" onclick="search('ja')">일본어권</button>
+      <span id="api_msg" class="sub" style="align-self:center"></span>
     </div>
     <div class="chips" id="cats"></div>
+    <div id="api_results" style="margin-top:14px"></div>
   </section>
 
   <section>
@@ -97,6 +121,7 @@
 </footer>
 <script>
 const KEY='shorts-hunter-v1';
+const API_KEY_STORE='shorts-hunter-yt-api-key';
 const CATS=[['동물','cat shorts','猫 ショート'],['테크','gadget shorts','ガジェット ショート'],['쇼핑·꿀템','amazon finds shorts','便利グッズ ショート'],['요리','cooking hack shorts','料理 ショート'],['건강','health tip shorts','健康 ショート'],['여행','travel hack shorts','旅行 ショート'],['유머','funny shorts','面白い ショート']];
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -157,6 +182,74 @@ function copyForScript(){
     .map((i,n)=>`${n+1}. ${i.title}\n   링크: ${i.url}\n   채널: ${i.channel} / 구독자 ${fmt(i.subs)} / 조회수 ${fmt(i.views)} / 비율 ${ratio(i).toFixed(1)}배`).join('\n');
   navigator.clipboard.writeText(text).then(()=>alert('상위 5개 후보를 복사했습니다. 2번 대본 프로그램에 붙여넣을 수 있습니다.'));
 }
+/* ---- API 키 (브라우저에만 저장) ---- */
+function apiKey(){return localStorage.getItem(API_KEY_STORE)||'';}
+function refreshApiStatus(){
+  $('api_status').textContent=apiKey()?'✅ 키가 이 브라우저에 저장돼 있습니다. API 자동 수집을 쓸 수 있습니다.':'키가 없습니다. 수동 입력 모드로 동작합니다.';
+}
+function saveApiKey(){
+  const k=$('api_key').value.trim();
+  if(!k){alert('API 키를 먼저 붙여넣어 주세요.');return;}
+  localStorage.setItem(API_KEY_STORE,k);$('api_key').value='';refreshApiStatus();
+  alert('키를 이 브라우저에만 저장했습니다.');
+}
+function deleteApiKey(){localStorage.removeItem(API_KEY_STORE);$('api_key').value='';refreshApiStatus();}
+function toggleKeyView(){const i=$('api_key');i.type=i.type==='password'?'text':'password';}
+
+/* ---- YouTube Data API 자동 수집 ---- */
+let apiResults=[];
+async function ytFetch(path,params){
+  const url='https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...params,key:apiKey()});
+  const res=await fetch(url);
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error((data.error&&data.error.message)||('HTTP '+res.status));
+  return data;
+}
+async function apiSearch(){
+  const q=$('q').value.trim();
+  if(!apiKey()){alert('먼저 위 0번에서 YouTube API 키를 저장해 주세요.\n키가 없으면 유튜브 검색 버튼으로 수동으로 찾을 수 있습니다.');return;}
+  if(!q){alert('검색어를 먼저 넣어주세요.');return;}
+  const lang=$('api_lang').value;
+  const suffix={ko:' 쇼츠',en:' shorts',ja:' ショート'}[lang];
+  const region={ko:'KR',en:'US',ja:'JP'}[lang];
+  $('api_msg').textContent='수집 중…';
+  try{
+    const s=await ytFetch('search',{part:'snippet',type:'video',videoDuration:'short',order:'viewCount',maxResults:20,q:q+suffix,relevanceLanguage:lang,regionCode:region});
+    const ids=(s.items||[]).map(i=>i.id.videoId).filter(Boolean);
+    if(!ids.length){$('api_msg').textContent='결과가 없습니다. 검색어를 바꿔 보세요.';$('api_results').innerHTML='';return;}
+    const v=await ytFetch('videos',{part:'snippet,statistics',id:ids.join(',')});
+    const chIds=[...new Set((v.items||[]).map(i=>i.snippet.channelId))];
+    const c=await ytFetch('channels',{part:'statistics',id:chIds.join(',')});
+    const subs={};(c.items||[]).forEach(ch=>{subs[ch.id]=ch.statistics.hiddenSubscriberCount?0:+ch.statistics.subscriberCount||0;});
+    apiResults=(v.items||[]).map(i=>({
+      url:'https://www.youtube.com/shorts/'+i.id,
+      title:i.snippet.title,channel:i.snippet.channelTitle,
+      cat:$('f_cat').value,subs:subs[i.snippet.channelId]||0,
+      views:+i.statistics.viewCount||0,date:(i.snippet.publishedAt||'').slice(0,10),memo:'API 수집'
+    })).sort((a,b)=>ratio(b)-ratio(a));
+    $('api_msg').textContent=`${apiResults.length}개 수집 완료. 점수 높은 순입니다.`;
+    renderApiResults();
+  }catch(e){
+    $('api_msg').textContent='';
+    alert('API 수집 실패: '+e.message+'\n키가 맞는지, YouTube Data API v3가 켜져 있는지, 할당량이 남았는지 확인해 주세요.');
+  }
+}
+function renderApiResults(){
+  if(!apiResults.length){$('api_results').innerHTML='';return;}
+  $('api_results').innerHTML='<table><tr><th>점수</th><th>제목</th><th>채널</th><th>구독자 → 조회수</th><th></th></tr>'+
+    apiResults.map((it,n)=>{const r=ratio(it),g=grade(r),saved=items.some(i=>i.url===it.url);
+      return `<tr><td><span class="score">${r?r.toFixed(1)+'배':'-'}</span><br><span class="tag ${g[1]}">${it.subs?g[0]:'구독자 비공개'}</span></td>
+      <td><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><br><span style="color:var(--sub);font-size:12px">${it.date}</span></td>
+      <td>${esc(it.channel)}</td><td>${fmt(it.subs)} → ${fmt(it.views)}</td>
+      <td>${saved?'<span class="tag t-good">저장됨</span>':`<button class="ghost" onclick="addFromApi(${n})">후보 저장</button>`}</td></tr>`;}).join('')+'</table>';
+}
+function addFromApi(n){
+  const it=apiResults[n];
+  if(items.some(i=>i.url===it.url)){alert('이미 저장된 영상입니다.');return;}
+  items.push({...it,saved:new Date().toISOString().slice(0,10)});
+  save();renderApiResults();
+}
+refreshApiStatus();
 render();
 </script>
 </body>
