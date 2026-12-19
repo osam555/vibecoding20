@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "구축 사례 · 메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵",
   description: "혼주 메이크업을 중심으로 웨딩·가족·기업행사·화보까지 안내하는 메이크업포엘 홈페이지. 1:1 사전 컨설팅, 100문100답, 고객후기.",
+  openGraph: {
+    images: [{ url: "https://firebasestorage.googleapis.com/v0/b/makeupforl.firebasestorage.app/o/site%2Fmain-vis.jpg?alt=media&token=2b94a52a-ca14-424f-b7b3-ad06b3cfadb2", width: 1200, height: 630, alt: "메이크업포엘 혼주 메이크업" }],
+  },
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {
@@ -24,7 +28,7 @@ export default function CasePage() {
         <span>혼주 전문 메이크업샵 홈페이지</span>
       </nav>
       <header className="mt-6 border-b border-line pb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 업로드 2026-12-19</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 구축 2025-12-05</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted break-keep">메이크업 25년, 1만 명의 얼굴을 내세우는 혼주 전문 메이크업샵 홈페이지입니다. 메이크업 전 1:1 사전 컨설팅으로 시작하고, 100% 예약제로 진행한다고 안내합니다.</p>
         <p className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -36,6 +40,15 @@ export default function CasePage() {
           </Link>
         </p>
       </header>
+
+      <figure className="mt-8 overflow-hidden rounded-xl border border-line bg-card">
+        <div className="relative aspect-[1200/630] w-full">
+          <Image src="https://firebasestorage.googleapis.com/v0/b/makeupforl.firebasestorage.app/o/site%2Fmain-vis.jpg?alt=media&token=2b94a52a-ca14-424f-b7b3-ad06b3cfadb2" alt="메이크업포엘 혼주 메이크업" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+        </div>
+        <figcaption className="px-4 py-3 text-sm text-muted">
+          메이크업포엘 혼주 메이크업 · 구축 2025-12-05 (Vercel 프로젝트 생성일 기준)
+        </figcaption>
+      </figure>
 
       <H2 num="①">무엇을 담았나</H2>
       <div className="prose-lesson mt-4 space-y-4 leading-relaxed break-keep">
