@@ -7,15 +7,22 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "강좌",
-  description: "피클·뮤즈 에이전트 수익화 강좌와 바이브 코딩 강좌",
+  description: "피클·뮤즈 에이전트 수익화, 바이브 코딩, 영상 제작 자동화 강좌",
 };
 
 const PICKLE_MUSE_ORDER = [
   "pickle-ai-assistant",
   "muse-instagram",
-  "overseas-shorts-automation",
   "claude-skills-prompt",
+] as const;
+
+const VIDEO_ORDER = [
+  "topic-shorts",
+  "overseas-shorts-automation",
   "shorts-automation-plan",
+  "shorts",
+  "video-automation",
+  "book-shorts-promo",
 ] as const;
 
 const TABS = [
@@ -29,7 +36,13 @@ const TABS = [
     id: "vibe",
     label: "바이브 코딩",
     description:
-      "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '쇼츠·네이버 블로그·SNS' 세 강좌 중 내 채널에 맞는 것부터.",
+      "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '네이버 블로그·SNS' 강좌 중 내 채널에 맞는 것부터.",
+  },
+  {
+    id: "video",
+    label: "영상 제작 자동화",
+    description:
+      "쇼츠·롱폼 영상을 소재 찾기부터 대본·음성·편집·업로드까지 자동화하는 강좌입니다. 모션그래픽 쇼츠, 해외 쇼츠 재가공, 쇼츠·영상 자동화 파이프라인을 한곳에 모았습니다.",
   },
 ] as const;
 
@@ -41,17 +54,29 @@ export default async function LecturesPage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const { tab } = await searchParams;
-  const activeTab: TabId = tab === "vibe" ? "vibe" : "pickle-muse";
+  const activeTab: TabId =
+    tab === "vibe" ? "vibe" : tab === "video" ? "video" : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
   const pickleMuseCourses = PICKLE_MUSE_ORDER.map((slug) =>
     COURSES.find((c) => c.slug === slug),
   ).filter((c) => c !== undefined);
-  const vibeCourses = COURSES.filter((c) => c.track !== "pickle-muse");
-  const courses = activeTab === "pickle-muse" ? pickleMuseCourses : vibeCourses;
+  const videoCourses = VIDEO_ORDER.map((slug) =>
+    COURSES.find((c) => c.slug === slug),
+  ).filter((c) => c !== undefined);
+  const vibeCourses = COURSES.filter(
+    (c) => c.track !== "pickle-muse" && c.track !== "video",
+  );
+  const courses =
+    activeTab === "pickle-muse"
+      ? pickleMuseCourses
+      : activeTab === "video"
+        ? videoCourses
+        : vibeCourses;
   const counts: Record<TabId, number> = {
     "pickle-muse": pickleMuseCourses.length,
     vibe: vibeCourses.length,
+    video: videoCourses.length,
   };
 
   return (
