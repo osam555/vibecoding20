@@ -33,10 +33,10 @@ STEP 2에서 만들던 **같은 대화**에 이어서 아래 문장을 보내요
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 5-1</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋';1500})})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-지금 만든 홈페이지를 내 GitHub 계정에 새 저장소로 올려줘.
-· 저장소 이름: [예: my-homepage]
-· 누구나 볼 수 있는 공개(Public) 저장소로 만들어줘.
-· 다 올리면 저장소 주소(github.com 주소)를 알려줘.
+지금 만든 홈페이지를 내 GitHub 계정에 새 저장소로 올려줘.  
+· 저장소 이름: [예: my-homepage]  
+· 누구나 볼 수 있는 공개(Public) 저장소로 만들어줘.  
+· 다 올리면 저장소 주소(github.com 주소)를 알려줘.  
 
 </div>
 </div>

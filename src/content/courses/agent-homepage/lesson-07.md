@@ -28,8 +28,8 @@ part: 4부 · 고치고 막히면
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 7-1</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋';1500})})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 홈페이지를 이렇게 고쳐줘: [바꿀 내용 — 예: 메뉴에 "신메뉴 말차 라떼 5,500원" 한 줄 추가]
-고친 다음, 같은 GitHub 저장소에 다시 올려줘. 나머지는 그대로 둬.
+내 홈페이지를 이렇게 고쳐줘: [바꿀 내용 — 예: 메뉴에 "신메뉴 말차 라떼 5,500원" 한 줄 추가]  
+고친 다음, 같은 GitHub 저장소에 다시 올려줘. 나머지는 그대로 둬.  
 
 </div>
 </div>

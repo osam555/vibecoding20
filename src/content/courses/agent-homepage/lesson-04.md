@@ -30,9 +30,9 @@ STEP 1에서 만든 완성형 프롬프트를 아래 틀의 `[ ]` 자리에 그�
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 4-1</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋';1500})})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-아래는 내 홈페이지 설계도야. 이 내용 그대로 한 페이지 홈페이지를 만들어줘.
-나는 코딩을 모르는 왕초보야. 쉬운 말로 설명해 주고, 다 만들면 어떤 파일을 만들었는지와 화면을 볼 수 있는 방법을 알려줘.
-[여기에 STEP 1에서 완성한 프롬프트를 붙여넣기]
+아래는 내 홈페이지 설계도야. 이 내용 그대로 한 페이지 홈페이지를 만들어줘.  
+나는 코딩을 모르는 왕초보야. 쉬운 말로 설명해 주고, 다 만들면 어떤 파일을 만들었는지와 화면을 볼 수 있는 방법을 알려줘.  
+[여기에 STEP 1에서 완성한 프롬프트를 붙여넣기]  
 
 </div>
 </div>
@@ -54,12 +54,12 @@ STEP 1에서 만든 완성형 프롬프트를 아래 틀의 `[ ]` 자리에 그�
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 4-2</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋';1500})})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-· "맨 위 제목을 두 배로 크게 해줘. 나머지는 그대로 둬."
-· "배경색을 좀 더 따뜻하게 바꿔줘. 베이지랑 갈색 계열로."
-· "글씨가 너무 작아요. 본문을 폰에서 읽기 편하게 조금만 키워줘."
-· "대표 메뉴를 맨 위 소개 바로 아래로 옮겨줘. 다른 부분은 건드리지 마."
-· "맨 아래 연락처는 전화번호 대신 이메일만 남겨줘."
-· "방금 바꾼 게 마음에 안 들어요. 바꾸기 전으로 되돌려줘."
+· "맨 위 제목을 두 배로 크게 해줘. 나머지는 그대로 둬."  
+· "배경색을 좀 더 따뜻하게 바꿔줘. 베이지랑 갈색 계열로."  
+· "글씨가 너무 작아요. 본문을 폰에서 읽기 편하게 조금만 키워줘."  
+· "대표 메뉴를 맨 위 소개 바로 아래로 옮겨줘. 다른 부분은 건드리지 마."  
+· "맨 아래 연락처는 전화번호 대신 이메일만 남겨줘."  
+· "방금 바꾼 게 마음에 안 들어요. 바꾸기 전으로 되돌려줘."  
 
 </div>
 </div>
