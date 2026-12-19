@@ -237,7 +237,7 @@ export const COURSES: Course[] = [
   {
     slug: "topic-shorts",
     uploadedAt: "2026-10-20",
-    track: "pickle-muse",
+    track: "vibe",
     ogImage: "https://i.ytimg.com/vi/oCRQP5S-900/maxresdefault.jpg",
     title: "모션그래픽으로 주제에 맞는 쇼츠 만들기",
     tagline: "22가지 톤에서 스타일을 고르고, 영상 스킬로 쇼츠 한 편을 끝까지",
