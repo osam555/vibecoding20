@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 const PICKLE_MUSE_ORDER = [
   "pickle-ai-assistant",
   "muse-instagram",
+  "overseas-shorts-automation",
+  "shorts-automation-plan",
   "claude-skills-prompt",
   "agent-homepage",
 ] as const;
 
 const VIDEO_ORDER = [
   "topic-shorts",
-  "overseas-shorts-automation",
-  "shorts-automation-plan",
   "shorts",
   "video-automation",
   "book-shorts-promo",
@@ -43,7 +43,7 @@ const TABS = [
     id: "video",
     label: "영상 제작 자동화",
     description:
-      "쇼츠·롱폼 영상을 소재 찾기부터 대본·음성·편집·업로드까지 자동화하는 강좌입니다. 모션그래픽 쇼츠, 해외 쇼츠 재가공, 쇼츠·영상 자동화 파이프라인을 한곳에 모았습니다.",
+      "쇼츠·롱폼 영상을 소재 찾기부터 대본·음성·편집·업로드까지 자동화하는 강좌입니다. 모션그래픽 쇼츠와 쇼츠·영상 자동화 파이프라인을 한곳에 모았습니다.",
   },
 ] as const;
 
