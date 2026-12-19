@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>릴팩형 자동 제작 v1 — 링크·파일·소재로 쇼츠·캐러셀 제작</title>
+<style>
+  :root{--bg:#0f1115;--card:#171b22;--line:#262d38;--txt:#eef1f6;--sub:#9aa7b8;--acc:#ffb454;--good:#35c759}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+  h1{font-size:28px;margin:0 0 6px} h1 .v{color:var(--acc);font-size:16px}
+  .sub{color:var(--sub);font-size:14px;line-height:1.6}
+  main{max-width:1080px;margin:auto;padding:16px 20px 60px;display:grid;gap:16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  h2{font-size:17px;margin:0 0 4px} .hint{color:var(--sub);font-size:13px;margin:0 0 14px;line-height:1.6}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select,textarea{background:#0d1016;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:15px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+  textarea{line-height:1.6;resize:vertical}
+  .grow{flex:1;min-width:180px}
+  button{background:var(--acc);color:#2e1a00;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  button.ghost{background:#232a36;color:var(--txt);font-weight:600}
+  button:disabled{opacity:.5;cursor:wait}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+  .wide{grid-column:1/-1}
+  label{font-size:12px;color:var(--sub);display:grid;gap:5px}
+  .stage{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px}
+  @media(max-width:760px){.stage{grid-template-columns:1fr}}
+  canvas#preview{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;border:1px solid var(--line)}
+  #plan{white-space:pre-wrap;line-height:1.7;font-size:14px;background:#0d1016;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:140px;max-height:420px;overflow:auto}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .cards figure{margin:0}.cards canvas{width:100%;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line)}
+  .cards figcaption{font-size:12px;color:var(--sub);margin-top:5px;text-align:center}
+  footer{max-width:1080px;margin:auto;padding:0 20px 40px;color:var(--sub);font-size:12px;line-height:1.7}
+  progress{width:100%;height:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 릴팩형 자동 제작 <span class="v">v1 · 3번 프로그램</span></h1>
+  <p class="sub">소재·대본을 넣으면 장면·자막·제목을 자동 구성해 한국 쇼츠, 일본 쇼츠, 인스타 캐러셀을 브라우저에서 바로 만듭니다.<br>
+  영상 파일이 있으면 그 위에 자막·제목을 얹어 렌더링하고, 없으면 배경+자막 영상으로 만듭니다.</p>
+</header>
+<main>
+  <section>
+    <h2>0. API 키 입력 (선택 · 제작안 자동 생성용)</h2>
+    <p class="hint">키는 <b>이 브라우저에만</b> 저장되고, 선택한 AI 회사의 API 호출에만 쓰입니다. 공용 컴퓨터에서는 저장하지 마세요.<br>
+    키가 없으면 프롬프트 복사로 제작안을 받아 아래에 붙여넣거나, 장면을 직접 적어 만들 수 있습니다.</p>
+    <div class="grid">
+      <label>제공자
+        <select id="provider" onchange="providerChanged()">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </label>
+      <label>모델 (바꿀 수 있음)<input id="model" placeholder="모델 이름"></label>
+      <label class="wide">API 키<input id="api_key" type="password" placeholder="API 키 붙여넣기" autocomplete="off"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="saveApiKey()">키 저장</button>
+      <button class="ghost" onclick="toggleKeyView()">보기</button>
+      <button class="ghost" onclick="deleteApiKey()">키 삭제</button>
+      <span id="api_status" class="sub"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. 소재 입력</h2>
+    <p class="hint">2번 대본 작성 결과를 붙여넣거나, 소재만 적어도 됩니다. 영상 링크는 기록용입니다 — 남의 영상을 자동으로 내려받지는 않습니다. 쓸 영상은 파일로 올려주세요(권리 확인은 본인 몫).</p>
+    <div class="grid">
+      <label>장르
+        <select id="f_genre"><option>동물</option><option>테크</option><option>쇼핑·꿀템</option><option>요리</option><option>건강</option><option>여행</option><option>유머</option><option>기타</option></select>
+      </label>
+      <label>길이
+        <select id="f_len"><option value="30">30초</option><option value="45" selected>45초</option><option value="60">60초</option></select>
+      </label>
+      <label>톤
+        <select id="f_tone"><option>밝고 하이텐션</option><option>귀엽고 친근하게</option><option>차분하고 신뢰감 있게</option><option>놀람·반전 강조</option></select>
+      </label>
+      <label>자막 색
+        <select id="f_color"><option value="#ffffff">흰색</option><option value="#ffe45e">노랑</option><option value="#7ef0c1">민트</option></select>
+      </label>
+      <label class="wide">제목 후보 / 소재 한 줄<input id="f_title" placeholder="예: 이 주방 꿀템 왜 이제 알았지"></label>
+      <label class="wide">영상 링크 (기록용, 선택)<input id="f_url" placeholder="https://www.youtube.com/shorts/..."></label>
+      <label class="wide">대본 또는 소재 설명<textarea id="f_script" rows="8" placeholder="2번 대본 작성 결과를 붙여넣거나, 소재를 설명하세요. 예: 접이식 도마가 물빠짐까지 되는 장면, 가격 9,900원..."></textarea></label>
+      <label>원본 영상 파일 (선택)<input id="f_video" type="file" accept="video/*"></label>
+      <label>음성 파일 (선택, 영상에 합침)<input id="f_audio" type="file" accept="audio/*"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="btn_plan" onclick="generatePlan()">🤖 제작안 자동 생성 (한국+일본+캐러셀)</button>
+      <button class="ghost" onclick="copyPrompt()">프롬프트 복사</button>
+      <button class="ghost" onclick="samplePlan()">예시 제작안 넣기</button>
+      <span id="gen_msg" class="sub"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 제작안 확인·수정 (검수)</h2>
+    <p class="hint">장면마다 <b>초 | 한국어 자막 | 일본어 자막</b> 형식입니다. 직접 고칠 수 있습니다. 위·아래 제목도 여기서 바꿉니다.</p>
+    <div class="grid">
+      <label>위 제목<input id="p_top" placeholder="예: 왜 이제 알았지?"></label>
+      <label>아래 제목<input id="p_bottom" placeholder="예: 접이식 도마의 반전"></label>
+      <label>일본어 위 제목<input id="p_top_ja" placeholder="例：なぜ今まで知らなかった？"></label>
+      <label>일본어 아래 제목<input id="p_bottom_ja" placeholder="例：折りたたみまな板の秘密"></label>
+      <label class="wide">장면 목록<textarea id="p_scenes" rows="7" placeholder="3 | 첫 2초 훅 자막 | 日本語字幕&#10;5 | 전개 자막 | 日本語字幕"></textarea></label>
+      <label class="wide">캐러셀 카드 (한 줄에 한 장, 제목|설명)<textarea id="p_cards" rows="6" placeholder="표지 제목|한 줄 설명&#10;카드2 제목|설명"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" onclick="saveProject()">프로젝트 저장 (브라우저)</button>
+      <button class="ghost" onclick="loadProject()">저장 불러오기</button>
+      <span id="save_msg" class="sub"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 미리보기·렌더링</h2>
+    <p class="hint">미리보기 재생으로 자막 타이밍을 확인하고, 렌더링하면 영상 파일(webm)로 내려받습니다. 렌더링은 장면 총 길이만큼 실시간으로 진행됩니다. 음성 파일이 있으면 함께 합쳐집니다. 나레이션 미리듣기는 브라우저 음성으로 읽어줍니다(파일에는 안 들어감).</p>
+    <div class="stage">
+      <div>
+        <canvas id="preview" width="540" height="960"></canvas>
+        <progress id="prog" value="0" max="100" style="margin-top:8px"></progress>
+      </div>
+      <div>
+        <div class="row">
+          <button onclick="playPreview('ko')">▶ 한국판 미리보기</button>
+          <button onclick="playPreview('ja')">▶ 일본판 미리보기</button>
+          <button class="ghost" onclick="stopAll()">■ 정지</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btn_render_ko" onclick="render('ko')">🎬 한국 쇼츠 렌더링·내려받기</button>
+          <button id="btn_render_ja" onclick="render('ja')">🎬 일본 쇼츠 렌더링·내려받기</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost" onclick="speakNarration('ko')">🔊 한국어 나레이션 듣기</button>
+          <button class="ghost" onclick="speakNarration('ja')">🔊 일본어 나레이션 듣기</button>
+        </div>
+        <p class="hint" id="render_msg" style="margin-top:12px"></p>
+        <div id="plan">제작안을 만들면 여기에 요약이 표시됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 인스타 캐러셀 (4:5)</h2>
+    <p class="hint">캐러셀 카드 문구로 표지 포함 카드를 만들어 PNG로 내려받습니다.</p>
+    <div class="row" style="margin-bottom:12px">
+      <button onclick="makeCards()">🖼 캐러셀 카드 만들기</button>
+      <button class="ghost" onclick="downloadCards()">카드 전체 내려받기</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<footer>
+  쇼츠 자동화 4개 프로그램 중 3번(릴팩형 자동 제작) 첫 버전입니다. 다음 순서: 4 자동 업로드·원격 지시.<br>
+  한계: 링크만으로 남의 영상을 내려받지 않습니다. 영상 분석·편집점 자동 선정과 AI 음성 파일 생성은 아직 없습니다. 저작권·사실 확인·게시 판단은 사람이 합니다.
+</footer>
+<video id="srcVideo" playsinline muted loop style="display:none"></video>
+<script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SETTINGS_KEY='reelpack-settings-v1';
+const PROJECT_KEY='reelpack-project-v1';
+const DEFAULT_MODELS={openai:'gpt-4o-mini',anthropic:'claude-sonnet-4-5',gemini:'gemini-2.5-flash'};
+let settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');
+let playing=false, rafId=null, startAt=0, curLang='ko', recorder=null;
+
+/* ---- API 키 (브라우저에만 저장) ---- */
+function providerChanged(){$('model').value=(settings.models&&settings.models[$('provider').value])||DEFAULT_MODELS[$('provider').value];$('api_key').value='';refreshApiStatus();}
+function refreshApiStatus(){$('api_status').textContent=(settings.keys&&settings.keys[$('provider').value])?'✅ 이 제공자의 키가 이 브라우저에 저장돼 있습니다.':'저장된 키가 없습니다. 프롬프트 복사·직접 입력으로 쓸 수 있습니다.';}
+function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}
+function saveApiKey(){const p=$('provider').value,k=$('api_key').value.trim();if(!k){alert('API 키를 먼저 붙여넣어 주세요.');return;}
+  settings.keys=settings.keys||{};settings.keys[p]=k;settings.models=settings.models||{};settings.models[p]=$('model').value.trim()||DEFAULT_MODELS[p];
+  settings.provider=p;saveSettings();$('api_key').value='';refreshApiStatus();alert('키를 이 브라우저에만 저장했습니다.');}
+function deleteApiKey(){if(settings.keys)delete settings.keys[$('provider').value];saveSettings();$('api_key').value='';refreshApiStatus();}
+function toggleKeyView(){const i=$('api_key');i.type=i.type==='password'?'text':'password';}
+function currentKey(){return (settings.keys&&settings.keys[$('provider').value])||'';}
+function currentModel(){return $('model').value.trim()||DEFAULT_MODELS[$('provider').value];}
+
+/* ---- 제작안 프롬프트·생성 ---- */
+function buildPrompt(){
+  return `너는 쇼츠 자동 제작 프로그램의 제작안 작성자다. 아래 소재로 한국 쇼츠·일본 쇼츠·인스타 캐러셀 제작안을 만든다.
+원칙: 원본을 베끼지 말고 해설·새 관점으로 재구성. 첫 장면 2~3초 강한 훅. 자막은 한 줄씩 짧게. 효능·가격 등 확인 안 된 주장은 단정하지 않는다.
+장르: ${$('f_genre').value} / 총 길이: ${$('f_len').value}초 / 톤: ${$('f_tone').value}
+[제목·소재] ${$('f_title').value.trim()||'(없음)'}
+[링크] ${$('f_url').value.trim()||'(없음)'}
+[대본·소재 설명]
+${$('f_script').value.trim()||'(없음)'}
+
+아래 JSON만 출력하라. 다른 설명 금지.
+{"top":"한국어 위 제목","bottom":"한국어 아래 제목","top_ja":"일본어 위 제목","bottom_ja":"일본어 아래 제목",
+"scenes":[{"sec":3,"ko":"한국어 자막","ja":"日本語字幕"}],
+"cards":[{"title":"카드 제목","body":"설명 두 줄 이내"}],
+"check":["게시 전 사실 확인 항목"]}
+scenes sec 합계는 ${$('f_len').value}초 안팎, 장면 6~10개. cards는 표지 포함 6장.`;
+}
+function copyPrompt(){
+  if(!$('f_title').value.trim()&&!$('f_script').value.trim()){alert('제목이나 소재를 먼저 넣어주세요.');return;}
+  navigator.clipboard.writeText(buildPrompt()).then(()=>alert('프롬프트를 복사했습니다. ChatGPT·Claude에 붙여넣고, 받은 JSON을 제작안에 옮겨 적으세요.'));
+}
+async function callAI(prompt){
+  const p=$('provider').value,key=currentKey(),model=currentModel();
+  if(p==='openai'){
+    const res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model,messages:[{role:'user',content:prompt}]})});
+    const d=await res.json().catch(()=>({}));if(!res.ok)throw new Error((d.error&&d.error.message)||('HTTP '+res.status));
+    return d.choices[0].message.content;
+  }
+  if(p==='anthropic'){
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model,max_tokens:4000,messages:[{role:'user',content:prompt}]})});
+    const d=await res.json().catch(()=>({}));if(!res.ok)throw new Error((d.error&&d.error.message)||('HTTP '+res.status));
+    return d.content.map(b=>b.text||'').join('');
+  }
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const d=await res.json().catch(()=>({}));if(!res.ok)throw new Error((d.error&&d.error.message)||('HTTP '+res.status));
+  return d.candidates[0].content.parts.map(x=>x.text||'').join('');
+}
+function applyPlan(obj){
+  $('p_top').value=obj.top||'';$('p_bottom').value=obj.bottom||'';
+  $('p_top_ja').value=obj.top_ja||'';$('p_bottom_ja').value=obj.bottom_ja||'';
+  $('p_scenes').value=(obj.scenes||[]).map(s=>`${s.sec||4} | ${s.ko||''} | ${s.ja||''}`).join('\n');
+  $('p_cards').value=(obj.cards||[]).map(c=>`${c.title||''}|${c.body||''}`).join('\n');
+  const total=(obj.scenes||[]).reduce((a,s)=>a+(+s.sec||4),0);
+  $('plan').textContent=`제작안 완료 · 장면 ${(obj.scenes||[]).length}개 · 총 ${total}초 · 캐러셀 ${(obj.cards||[]).length}장\n\n사실 확인 필요:\n`+((obj.check||[]).map(x=>'- '+x).join('\n')||'- 없음');
+  drawFrame(0,'ko');
+}
+async function generatePlan(){
+  if(!$('f_title').value.trim()&&!$('f_script').value.trim()){alert('제목이나 소재를 먼저 넣어주세요.');return;}
+  if(!currentKey()){alert('저장된 API 키가 없습니다.\n0번에서 키를 저장하거나 프롬프트 복사를 쓰세요.');return;}
+  $('btn_plan').disabled=true;$('gen_msg').textContent='제작안 생성 중…';
+  try{
+    const txt=await callAI(buildPrompt());
+    const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error('JSON을 찾지 못했습니다');
+    applyPlan(JSON.parse(m[0]));$('gen_msg').textContent='완료. 2번에서 검수·수정하세요.';
+  }catch(e){$('gen_msg').textContent='';alert('생성 실패: '+e.message);}
+  finally{$('btn_plan').disabled=false;}
+}
+function samplePlan(){
+  applyPlan({top:'왜 이제 알았지?',bottom:'접이식 도마의 반전',top_ja:'なぜ今まで知らなかった？',bottom_ja:'折りたたみまな板の秘密',
+    scenes:[{sec:3,ko:'이 도마, 왜 이제 알았지?',ja:'このまな板、なぜ今まで知らなかった？'},
+      {sec:5,ko:'접으면 서랍에 쏙 들어갑니다',ja:'畳めば引き出しにすっぽり'},
+      {sec:5,ko:'펼치면 물빠짐 바구니로 변신',ja:'広げれば水切りかごに変身'},
+      {sec:5,ko:'채소 씻고 바로 썰 수 있어요',ja:'野菜を洗ってそのまま切れます'},
+      {sec:4,ko:'좁은 주방일수록 차이가 큽니다',ja:'狭いキッチンほど差が大きい'},
+      {sec:3,ko:'가격은 설명란에서 확인하세요',ja:'価格は概要欄で確認してください'}],
+    cards:[{title:'왜 이제 알았지?',body:'접이식 도마의 반전'},{title:'접으면 쏙',body:'서랍 공간을 아낍니다'},
+      {title:'펼치면 바구니',body:'물빠짐까지 한 번에'},{title:'씻고 바로 썰기',body:'동선이 짧아집니다'},
+      {title:'좁은 주방에 추천',body:'공간 차이가 큽니다'},{title:'확인하고 결정',body:'가격·재질은 설명란에서'}],
+    check:['가격·재질·내열 온도','원본 영상 사용 권리']});
+  $('gen_msg').textContent='예시 제작안을 넣었습니다. 바로 미리보기·렌더링할 수 있습니다.';
+}
+
+/* ---- 프로젝트 저장 ---- */
+const FIELDS=['f_genre','f_len','f_tone','f_color','f_title','f_url','f_script','p_top','p_bottom','p_top_ja','p_bottom_ja','p_scenes','p_cards'];
+function saveProject(){const o={};FIELDS.forEach(id=>o[id]=$(id).value);localStorage.setItem(PROJECT_KEY,JSON.stringify(o));$('save_msg').textContent='저장했습니다 (이 브라우저에만).';}
+function loadProject(){const o=JSON.parse(localStorage.getItem(PROJECT_KEY)||'null');if(!o){alert('저장된 프로젝트가 없습니다.');return;}
+  FIELDS.forEach(id=>{if(o[id]!=null)$(id).value=o[id];});drawFrame(0,'ko');$('save_msg').textContent='불러왔습니다.';}
+
+/* ---- 장면 파싱·그리기 ---- */
+function scenes(){
+  return $('p_scenes').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split('|').map(x=>x.trim());
+    return {sec:Math.max(1,parseFloat(p[0])||4),ko:p[1]||'',ja:p[2]||p[1]||''};
+  });
+}
+function wrap(ctx,text,maxW){
+  const words=String(text).split(/\s+/);const lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}
+  if(cur)lines.push(cur);
+  // 공백 없는 긴 문장(일본어 등)은 글자 단위로 다시 나눔
+  const out=[];
+  for(const l of lines){if(ctx.measureText(l).width<=maxW){out.push(l);continue;}
+    let c='';for(const ch of l){if(ctx.measureText(c+ch).width>maxW&&c){out.push(c);c=ch;}else c+=ch;}if(c)out.push(c);}
+  return out;
+}
+const GRADS=[['#1b2a4a','#0d1526'],['#3a1c4d','#160d26'],['#0e3a34','#08201d'],['#4a2418','#261108'],['#243b1c','#101d0b'],['#3d2c10','#1d1506']];
+function drawFrame(t,lang){
+  const cv=$('preview'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const sc=scenes();const total=sc.reduce((a,s)=>a+s.sec,0)||1;
+  let acc=0,idx=0,cur=sc[0]||{ko:'장면을 입력하세요',ja:'シーンを入力してください',sec:3};
+  for(let i=0;i<sc.length;i++){if(t<acc+sc[i].sec){idx=i;cur=sc[i];break;}acc+=sc[i].sec;if(i===sc.length-1){idx=i;cur=sc[i];}}
+  const v=$('srcVideo');
+  if(v.src&&v.readyState>=2&&v.videoWidth){
+    const s=Math.max(W/v.videoWidth,H/v.videoHeight);
+    ctx.drawImage(v,(W-v.videoWidth*s)/2,(H-v.videoHeight*s)/2,v.videoWidth*s,v.videoHeight*s);
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);
+  }else{
+    const g=ctx.createLinearGradient(0,0,0,H);const c=GRADS[idx%GRADS.length];
+    g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.08)';
+    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(W*(0.15+0.18*i),H*(0.3+0.1*((i+idx)%3)),60+20*i,0,7);ctx.fill();}
+  }
+  ctx.textAlign='center';
+  const top=lang==='ja'?$('p_top_ja').value:$('p_top').value;
+  const bottom=lang==='ja'?$('p_bottom_ja').value:$('p_bottom').value;
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,150);ctx.fillRect(0,H-140,W,140);
+  ctx.fillStyle='#fff';ctx.font='800 44px sans-serif';
+  wrap(ctx,top||'',W-60).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,62+i*50));
+  ctx.font='700 34px sans-serif';ctx.fillStyle='#ffd98a';
+  wrap(ctx,bottom||'',W-60).slice(0,2).forEach((l,i)=>ctx.fillText(l,W/2,H-82+i*42));
+  const sub=lang==='ja'?cur.ja:cur.ko;
+  ctx.font='800 46px sans-serif';
+  const lines=wrap(ctx,sub,W-70);
+  const y0=H*0.62-(lines.length-1)*30;
+  lines.forEach((l,i)=>{ctx.lineWidth=10;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(l,W/2,y0+i*60);
+    ctx.fillStyle=$('f_color').value;ctx.fillText(l,W/2,y0+i*60);});
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='600 22px sans-serif';
+  ctx.fillText(`${idx+1} / ${Math.max(sc.length,1)}`,W/2,182);
+  $('prog').value=Math.min(100,t/total*100);
+  return total;
+}
+function stopAll(){playing=false;if(rafId)cancelAnimationFrame(rafId);speechSynthesis.cancel();
+  const v=$('srcVideo');v.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();}
+function playPreview(lang){
+  if(!scenes().length){alert('장면을 먼저 입력하거나 제작안을 생성하세요.');return;}
+  stopAll();curLang=lang;playing=true;startAt=performance.now();
+  const v=$('srcVideo');if(v.src){v.currentTime=0;v.play().catch(()=>{});}
+  const tick=now=>{if(!playing)return;const t=(now-startAt)/1000;const total=drawFrame(t,lang);
+    if(t>=total){playing=false;v.pause();$('prog').value=100;return;}rafId=requestAnimationFrame(tick);};
+  rafId=requestAnimationFrame(tick);
+}
+$('f_video').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+  $('srcVideo').src=URL.createObjectURL(f);$('srcVideo').addEventListener('loadeddata',()=>drawFrame(0,'ko'),{once:true});});
+
+/* ---- 렌더링 (MediaRecorder) ---- */
+async function render(lang){
+  const sc=scenes();if(!sc.length){alert('장면을 먼저 입력하거나 제작안을 생성하세요.');return;}
+  if(!window.MediaRecorder){alert('이 브라우저는 영상 렌더링을 지원하지 않습니다. Chrome을 써주세요.');return;}
+  stopAll();
+  const cv=$('preview');const stream=cv.captureStream(30);
+  let audioCtx=null;
+  const af=$('f_audio').files[0];
+  if(af){
+    try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const buf=await audioCtx.decodeAudioData(await af.arrayBuffer());
+      const src=audioCtx.createBufferSource();src.buffer=buf;
+      const dest=audioCtx.createMediaStreamDestination();src.connect(dest);
+      dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));src.start();
+    }catch(e){$('render_msg').textContent='음성 파일을 합치지 못했습니다: '+e.message;}
+  }
+  const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  const chunks=[];recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const total=sc.reduce((a,s)=>a+s.sec,0);
+  recorder.onstop=()=>{
+    const ext=(recorder.mimeType||mime).includes('mp4')?'mp4':'webm';
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||'video/webm'}));
+    a.download=(lang==='ja'?'일본쇼츠-':'한국쇼츠-')+($('f_title').value.trim()||'릴팩').slice(0,30)+'.'+ext;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    $('render_msg').textContent='렌더링 완료. 파일을 내려받았습니다. 게시 전 검수하세요.';
+    $('btn_render_ko').disabled=$('btn_render_ja').disabled=false;
+    if(audioCtx)audioCtx.close();
+  };
+  $('btn_render_ko').disabled=$('btn_render_ja').disabled=true;
+  $('render_msg').textContent=`렌더링 중… 약 ${Math.round(total)}초 걸립니다. 이 탭을 닫지 마세요.`;
+  recorder.start(500);playing=true;startAt=performance.now();
+  const v=$('srcVideo');if(v.src){v.currentTime=0;v.play().catch(()=>{});}
+  const tick=now=>{if(!playing)return;const t=(now-startAt)/1000;drawFrame(t,lang);
+    if(t>=total){playing=false;v.pause();setTimeout(()=>{if(recorder.state!=='inactive')recorder.stop();},300);return;}
+    rafId=requestAnimationFrame(tick);};
+  rafId=requestAnimationFrame(tick);
+}
+function speakNarration(lang){
+  const sc=scenes();if(!sc.length){alert('장면이 없습니다.');return;}
+  speechSynthesis.cancel();
+  sc.forEach(s=>{const u=new SpeechSynthesisUtterance(lang==='ja'?s.ja:s.ko);u.lang=lang==='ja'?'ja-JP':'ko-KR';u.rate=1.05;speechSynthesis.speak(u);});
+}
+
+/* ---- 캐러셀 ---- */
+function cardList(){
+  return $('p_cards').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const i=l.indexOf('|');return i<0?{title:l,body:''}:{title:l.slice(0,i).trim(),body:l.slice(i+1).trim()};});
+}
+function makeCards(){
+  const cards=cardList();if(!cards.length){alert('캐러셀 카드 문구를 먼저 입력하세요.');return;}
+  const box=$('cards');box.innerHTML='';
+  cards.forEach((c,i)=>{
+    const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+    const ctx=cv.getContext('2d');const g=ctx.createLinearGradient(0,0,0,1350);
+    const col=GRADS[i%GRADS.length];g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);
+    ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.textAlign='center';
+    ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='700 40px sans-serif';
+    ctx.fillText(`${i+1} / ${cards.length}`,540,110);
+    ctx.fillStyle='#fff';ctx.font='800 92px sans-serif';
+    wrap(ctx,c.title,900).forEach((l,j)=>ctx.fillText(l,540,520+j*115));
+    ctx.fillStyle='#ffd98a';ctx.font='600 52px sans-serif';
+    wrap(ctx,c.body,880).forEach((l,j)=>ctx.fillText(l,540,900+j*72));
+    const fig=document.createElement('figure');fig.appendChild(cv);
+    const cap=document.createElement('figcaption');cap.textContent=(i+1)+'장';fig.appendChild(cap);
+    box.appendChild(fig);
+  });
+}
+function downloadCards(){
+  const cvs=$('cards').querySelectorAll('canvas');
+  if(!cvs.length){alert('먼저 캐러셀 카드를 만드세요.');return;}
+  cvs.forEach((cv,i)=>setTimeout(()=>{const a=document.createElement('a');
+    a.href=cv.toDataURL('image/png');a.download='캐러셀-'+(i+1)+'.png';a.click();},i*350));
+}
+
+/* ---- 시작 ---- */
+if(settings.provider)$('provider').value=settings.provider;
+providerChanged();samplePlan();$('gen_msg').textContent='';
+</script>
+</body>
+</html>
