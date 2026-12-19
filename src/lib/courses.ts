@@ -8,6 +8,7 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
+  ogImage?: string;
   relatedSkills?: readonly string[];
   highlights?: readonly string[];
 };
@@ -15,6 +16,7 @@ export type Course = {
 export const COURSES: Course[] = [
   {
     slug: "claude-skills-prompt",
+    ogImage: "https://i.ytimg.com/vi/muPWZzkaKPk/maxresdefault.jpg",
     title: "Muse 스킬로 프롬프트 저장하기",
     tagline: "잘 만든 프롬프트를 매번 다시 쓰지 않고, 단축키로 불러 같은 형식으로 실행하기",
     description:
@@ -38,6 +40,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "muse-instagram",
+    ogImage: "https://i.ytimg.com/vi/QKb0kzep5FM/maxresdefault.jpg",
     title: "뮤즈로 인스타 자동화",
     tagline: "메타 AI 비서 뮤즈로 인스타 릴스·캐러셀을 만들고 업로드까지 자동화하기",
     description:
@@ -142,6 +145,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "topic-shorts",
+    ogImage: "https://i.ytimg.com/vi/oCRQP5S-900/maxresdefault.jpg",
     title: "모션그래픽으로 주제에 맞는 쇼츠 만들기",
     tagline: "22가지 톤에서 스타일을 고르고, 영상 스킬로 쇼츠 한 편을 끝까지",
     description:

@@ -19,7 +19,31 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { course } = await params;
   const c = getCourse(course);
-  return c ? { title: c.title, description: c.tagline } : {};
+  if (!c) return {};
+  const title = `${c.title} · 바이브코딩 스쿨 대충영어`;
+  const url = `/lectures/${c.slug}`;
+  return {
+    title: c.title,
+    description: c.tagline,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: c.tagline,
+      url,
+      siteName: "바이브코딩 스쿨 · 대충영어",
+      locale: "ko_KR",
+      type: "website",
+      ...(c.ogImage
+        ? { images: [{ url: c.ogImage, width: 1280, height: 720, alt: c.title }] }
+        : {}),
+    },
+    twitter: {
+      card: c.ogImage ? "summary_large_image" : "summary",
+      title,
+      description: c.tagline,
+      ...(c.ogImage ? { images: [c.ogImage] } : {}),
+    },
+  };
 }
 
 const LANDING_SAMPLES = [
