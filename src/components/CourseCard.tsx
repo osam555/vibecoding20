@@ -28,6 +28,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           <span className="rounded-full border border-line px-2 py-0.5 font-bold text-muted">{course.badge}</span>
         )}
         <span className="text-muted">{lessonCount}강</span>
+        {course.uploadedAt && <span className="text-muted">업로드 {course.uploadedAt}</span>}
       </div>
       <h3 className="mt-3 text-xl font-black tracking-tight group-hover:text-accent">{course.title}</h3>
       <p className="mt-1 font-medium">{course.tagline}</p>
