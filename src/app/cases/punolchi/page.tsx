@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "구축 사례 · 푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학",
   description: "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상, 아카데미 코칭 과정, 책 소개와 갤러리.",
+  openGraph: {
+    images: [{ url: "https://www.punolchi.com/gallery/gamsa-sarang-namu.jpg", width: 1200, height: 630, alt: "케일 잎과 새싹으로 표현한 감사사랑나무" }],
+  },
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {
@@ -24,7 +28,7 @@ export default function CasePage() {
         <span>푸드표현예술치료 브랜드 홈페이지</span>
       </nav>
       <header className="mt-6 border-b border-line pb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 업로드 2026-12-19</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 구축일 확인 중</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted break-keep">밥상 앞 5분, 내 안에 이미 있는 사랑과 평화를 꺼내 나누는 푸놀치(Pu Nol Chi) 소개 사이트입니다. 하나의 밥상, 하나의 마음, 하나의 지구를 내세웁니다.</p>
         <p className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -36,6 +40,15 @@ export default function CasePage() {
           </Link>
         </p>
       </header>
+
+      <figure className="mt-8 overflow-hidden rounded-xl border border-line bg-card">
+        <div className="relative aspect-[1200/630] w-full">
+          <Image src="https://www.punolchi.com/gallery/gamsa-sarang-namu.jpg" alt="케일 잎과 새싹으로 표현한 감사사랑나무" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+        </div>
+        <figcaption className="px-4 py-3 text-sm text-muted">
+          케일 잎과 새싹으로 표현한 감사사랑나무 · 구축일 확인 중
+        </figcaption>
+      </figure>
 
       <H2 num="①">무엇을 담았나</H2>
       <div className="prose-lesson mt-4 space-y-4 leading-relaxed break-keep">
