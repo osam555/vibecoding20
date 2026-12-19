@@ -14,6 +14,7 @@ const PICKLE_MUSE_ORDER = [
   "pickle-ai-assistant",
   "muse-instagram",
   "claude-skills-prompt",
+  "agent-homepage",
 ] as const;
 
 const VIDEO_ORDER = [
