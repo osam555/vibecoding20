@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>javascript-animation</title><style>canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas></div>
+<script>
+const x=document.getElementById("c").getContext("2d");
+async function draw(){await document.fonts.load("700 34px 'Noto Sans KR'");
+const g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,"#1e1b4b");g.addColorStop(.55,"#f472b6");g.addColorStop(1,"#fdba74");x.fillStyle=g;x.fillRect(0,0,1600,600);
+x.fillStyle="#fff";let s=3;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){x.globalAlpha=.3+R()*.7;x.beginPath();x.arc(R()*1600,R()*260,1+R()*2.2,0,7);x.fill()}x.globalAlpha=1;
+x.fillStyle="#fde68a";x.beginPath();x.arc(1180,300,120,0,7);x.fill();x.fillStyle="#fef3c7";x.beginPath();x.arc(1180,300,92,0,7);x.fill();
+function hill(y,a,c,ph){x.fillStyle=c;x.beginPath();x.moveTo(0,600);for(let i=0;i<=1600;i+=20)x.lineTo(i,y+Math.sin(i*.004+ph)*a);x.lineTo(1600,600);x.fill()}
+hill(380,50,"#7c3aed",0);hill(450,40,"#4c1d95",2);hill(520,30,"#2e1065",4);
+function cloud(cx,cy){x.fillStyle="#ffffffcc";[[0,0,46],[50,-16,56],[110,0,44],[56,14,50]].forEach(([a,b,r])=>{x.beginPath();x.arc(cx+a,cy+b,r,0,7);x.fill()})}cloud(760,150);cloud(930,80);
+x.save();x.translate(400,470);x.fillStyle="#111827";x.beginPath();x.ellipse(0,0,64,52,0,0,7);x.fill();x.beginPath();x.moveTo(-50,-30);x.lineTo(-36,-82);x.lineTo(-14,-44);x.fill();x.beginPath();x.moveTo(50,-30);x.lineTo(36,-82);x.lineTo(14,-44);x.fill();
+x.fillStyle="#fde047";x.beginPath();x.ellipse(-24,-6,10,13,0,0,7);x.fill();x.beginPath();x.ellipse(24,-6,10,13,0,0,7);x.fill();x.fillStyle="#111";x.fillRect(-26,-14,4,16);x.fillRect(22,-14,4,16);
+x.strokeStyle="#111827";x.lineWidth=14;x.lineCap="round";x.beginPath();x.moveTo(60,24);x.bezierCurveTo(130,20,130,-60,96,-70);x.stroke();x.restore();
+x.fillStyle="#00000066";x.fillRect(560,500,880,64);x.fillStyle="#fff";x.font="700 34px 'Noto Sans KR'";x.fillText("옛날 옛적, 달빛 아래 고양이 한 마리가…",584,545);
+x.fillStyle="#ffffffcc";x.font="700 30px 'Noto Sans KR'";x.fillText("캔버스에 코드로 그리는 그림책 영상",56,70);
+}
+window.ready=false;draw().then(()=>{window.ready=true});
+</script></body></html>

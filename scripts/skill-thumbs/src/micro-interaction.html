@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>micro-interaction</title><style>
+body{background:radial-gradient(800px 400px at 20% 0,#312e81,transparent 70%),#0b0e1a}
+.panel{overflow:hidden;position:absolute;top:110px;width:420px;height:330px;border-radius:26px;background:#ffffff12;border:2px solid #ffffff22}
+.p1{left:56px}.p2{left:590px}.p3{right:56px;width:460px}
+h4{margin:22px 26px;font:700 26px "Noto Sans KR";color:#c7d2fe}
+.sw{position:absolute;left:100px;top:150px;width:230px;height:110px;border-radius:55px;background:#334155;animation:swbg 2.4s ease-in-out infinite}
+.sw i{position:absolute;top:10px;left:10px;width:90px;height:90px;border-radius:50%;background:#fff;box-shadow:0 6px 16px #0006;animation:knob 2.4s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes swbg{0%,15%{background:#334155}35%,85%{background:#22c55e}100%{background:#334155}}
+@keyframes knob{0%,15%{transform:translateX(0)}35%,85%{transform:translateX(120px)}100%{transform:translateX(0)}}
+.btn{position:absolute;left:90px;top:96px;width:240px;height:90px;border-radius:24px;background:#6366f1;display:grid;place-items:center;font:900 32px "Noto Sans KR";animation:press 2.4s ease-in-out infinite}
+@keyframes press{0%,30%,60%,100%{transform:scale(1)}40%{transform:scale(.93)}}
+.rip{position:absolute;left:210px;top:131px;width:20px;height:20px;border-radius:50%;background:#ffffff88;animation:rip 2.4s ease-out infinite}
+@keyframes rip{0%,38%{transform:scale(0);opacity:.8}70%,100%{transform:scale(18);opacity:0}}
+.toast{position:absolute;left:30px;right:30px;bottom:30px;height:74px;border-radius:18px;background:#0f172a;border:2px solid #4ade80;display:flex;align-items:center;gap:16px;padding:0 20px;font:700 24px "Noto Sans KR";animation:toast 2.4s ease-in-out infinite}
+@keyframes toast{0%,35%{transform:translateY(110px);opacity:0}50%,85%{transform:translateY(0);opacity:1}100%{transform:translateY(110px);opacity:0}}
+.lines div{height:22px;border-radius:11px;background:#ffffff22;margin:0 26px 18px;animation:li 2.4s ease-out infinite both}
+.lines div:nth-child(2){animation-delay:.12s;width:70%}.lines div:nth-child(3){animation-delay:.24s;width:85%}.lines div:nth-child(4){animation-delay:.36s;width:55%}
+@keyframes li{0%{transform:translateX(-40px);opacity:0}30%,100%{transform:translateX(0);opacity:1}}
+</style></head><body><div class="stage"><div class="tag"><b>호버·누름·토글·토스트</b> 마이크로 인터랙션</div>
+<div class="panel p1"><h4>토글</h4><div class="sw"><i></i></div></div>
+<div class="panel p2"><h4>누름 피드백</h4><div class="btn">저장하기</div><div class="rip"></div><div class="toast"><span style="color:#4ade80">✓</span>저장됐어요</div></div>
+<div class="panel p3"><h4>목록 등장</h4><div class="lines"><div></div><div></div><div></div><div></div></div></div></div><script src="/_base.js"></script></body></html>

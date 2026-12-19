@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>soundtrack</title><style>body{background:#0b0a1a}canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas><div class="tag"><b>Web Audio</b> 로 코드 작곡 → 파형</div></div>
+<script>
+// OfflineAudioContext 로 4마디(120 BPM) 멜로디와 베이스를 실제로 합성하고, 렌더된 샘플로 파형을 그린다.
+(async()=>{
+const SR=22050,BPM=120,beat=60/BPM,dur=8*beat*2;const ctx=new OfflineAudioContext(1,Math.ceil(SR*dur),SR);
+const mel=[72,76,79,76,74,77,81,77,72,76,79,84,83,79,76,72],bass=[48,48,53,53,55,55,48,48];
+const f=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,len,type,g){const o=ctx.createOscillator(),a=ctx.createGain();o.type=type;o.frequency.value=f(m);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+len)}
+mel.forEach((m,i)=>note(m,i*beat,beat*.9,"triangle",.35));bass.forEach((m,i)=>note(m,i*2*beat,beat*1.8,"sawtooth",.18));
+const buf=await ctx.startRendering();const d=buf.getChannelData(0);
+const x=document.getElementById("c").getContext("2d");x.fillStyle="#0b0a1a";x.fillRect(0,0,1600,600);
+const L=60,T=140,W=1480,H=330,mid=T+H/2;
+for(let i=0;i<16;i++){const px=L+i/16*W;x.strokeStyle=i%4===0?"#ffffff55":"#ffffff1f";x.lineWidth=i%4===0?2:1;x.beginPath();x.moveTo(px,T);x.lineTo(px,T+H);x.stroke()}
+const step=Math.floor(d.length/W);for(let px=0;px<W;px++){let mn=1,mx=-1;for(let k=0;k<step;k++){const v=d[px*step+k];if(v<mn)mn=v;if(v>mx)mx=v}x.fillStyle=px%2?"#7ef0c4":"#a78bfa";x.fillRect(L+px,mid+mn*H*.9,1.6,(mx-mn)*H*.9+1)}
+[1,2,3].forEach(i=>{const px=L+i/4*W;x.strokeStyle="#fbbf24";x.setLineDash([10,8]);x.lineWidth=2.5;x.beginPath();x.moveTo(px,T-24);x.lineTo(px,T+H+24);x.stroke();x.setLineDash([])});
+x.fillStyle="#fbbf24";x.font="700 22px monospace";["컷 1","컷 2","컷 3"].forEach((t,i)=>x.fillText(t,L+(i+1)/4*W+8,T-30));
+x.fillStyle="#ffffffaa";x.font="700 24px monospace";x.fillText("120 BPM · "+dur.toFixed(0)+"s · WAV "+SR+"Hz mono",L,T+H+66);
+window.ready=true;})();
+</script></body></html>

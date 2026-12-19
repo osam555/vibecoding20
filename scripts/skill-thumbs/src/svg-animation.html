@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>svg-animation</title><style>
+body{background:#0b1226}
+svg{position:absolute;left:0;top:0}
+#draw{stroke-dasharray:1400;animation:draw 2.4s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1400}60%,100%{stroke-dashoffset:0}}
+#dot{offset-path:path("M120 420 C 360 120, 620 560, 860 300 S 1300 140, 1480 300");animation:run 2.4s ease-in-out infinite;offset-rotate:0deg}
+@keyframes run{0%{offset-distance:0%}60%,100%{offset-distance:100%}}
+#morph{animation:morph 2.4s ease-in-out infinite alternate}
+@keyframes morph{from{d:path("M1250 120 q60 -90 120 0 q60 90 120 0")}to{d:path("M1250 80 q60 90 120 0 q60 -90 120 0")}}
+</style></head><body><div class="stage"><div class="tag"><b>선 그리기 · 경로 변형 · 경로 따라 이동</b></div>
+<svg width="1600" height="600" viewBox="0 0 1600 600"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7ef0c4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<path d="M120 420 C 360 120, 620 560, 860 300 S 1300 140, 1480 300" fill="none" stroke="#ffffff1c" stroke-width="14" stroke-linecap="round"/>
+<path id="draw" d="M120 420 C 360 120, 620 560, 860 300 S 1300 140, 1480 300" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" pathLength="1400"/>
+<path id="morph" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" d="M1250 120 q60 -90 120 0 q60 90 120 0"/>
+<g fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"><circle cx="220" cy="150" r="46"/><path d="M200 150l16 16 28 -34" stroke="#4ade80"/></g></svg>
+<div id="dot" style="position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #ffffff33"></div></div><script src="/_base.js"></script></body></html>

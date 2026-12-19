@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>animation-principles</title><style>body{background:#0d0b1a}canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas><div class="tag"><b>12원칙</b> · 이징 · 예비동작 · 스쿼시&스트레치</div></div>
+<script>
+const x=document.getElementById("c").getContext("2d");
+function bez(x1,y1,x2,y2){return t=>{let lo=0,hi=1,u=t;for(let i=0;i<30;i++){const cx=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(cx<t)lo=u;else hi=u;u=(lo+hi)/2}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}}
+const curves=[["linear",t=>t,"#94a3b8"],["ease-out",bez(.16,1,.3,1),"#7ef0c4"],["ease-in-out",bez(.65,0,.35,1),"#a78bfa"],["anticipation",bez(.68,-.6,.32,1.6),"#fbbf24"]];
+const X0=60,Y0=470,W=640,H=300;
+x.strokeStyle="#ffffff33";x.lineWidth=2;x.strokeRect(X0,Y0-H,W,H);
+curves.forEach(([n,f,c])=>{x.strokeStyle=c;x.lineWidth=6;x.beginPath();for(let i=0;i<=120;i++){const t=i/120;const px=X0+t*W,py=Y0-f(t)*H;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
+// 스쿼시 앤 스트레치: 공이 떨어지는 연속 프레임
+const BX=900;x.strokeStyle="#ffffff33";x.lineWidth=2;x.beginPath();x.moveTo(BX-40,Y0);x.lineTo(1540,Y0);x.stroke();
+for(let i=0;i<7;i++){const t=i/6,px=BX+60+t*560;const fall=Math.abs(Math.cos(t*Math.PI*1.5));const py=Y0-30-fall*260;const v=Math.abs(Math.sin(t*Math.PI*1.5));const sy=1+v*.32,sx=1/sy;const squash=fall<.06?.62:1;
+ x.save();x.globalAlpha=.25+.75*(i/6);x.translate(px,py);x.scale(squash<1?1.5:sx,squash<1?squash:sy);x.fillStyle=i===6?"#f472b6":"#fb7185";x.beginPath();x.arc(0,0,30,0,7);x.fill();x.restore()}
+document.fonts.load("700 24px 'Noto Sans KR'").then(()=>{x.font="700 24px 'Noto Sans KR'";curves.forEach(([n,,c],i)=>{x.fillStyle=c;x.fillRect(X0+8,Y0-H+16+i*34-14,22,6);x.fillText(n,X0+42,Y0-H+24+i*34)});x.fillStyle="#fff";x.fillText("타이밍 곡선",X0,Y0+44);x.fillText("스쿼시 & 스트레치 연속 프레임",BX,Y0+44);window.ready=true});window.ready=false;
+</script></body></html>

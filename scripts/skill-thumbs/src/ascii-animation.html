@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>ascii-animation</title><style>body{background:#02140a}canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas><div class="tag"><b>3D → ASCII</b> 문자 필드 변환</div></div>
+<script>
+const cv=document.getElementById("c"),x=cv.getContext("2d");const chars=" .,:;i1tfLCG08@";const cw=14,ch=22;
+function draw(t){x.fillStyle="#02140a";x.fillRect(0,0,1600,600);x.font="700 20px monospace";x.textBaseline="top";
+ for(let j=0;j<28;j++)for(let i=0;i<115;i++){const u=(i*cw-800)/300,v=(j*ch-300)/300;
+  const r2=u*u+v*v;let L=0;if(r2<1){const z=Math.sqrt(1-r2);const lx=Math.cos(t),lz=Math.sin(t);L=Math.max(0,u*lx*.6+v*-.5+z*.7+.15*Math.sin(u*9+t*2)*Math.sin(v*9));}
+  else L=.12+.1*Math.sin(u*3+t)+.1*Math.cos(v*4-t);
+  L=Math.min(.999,Math.max(0,L));x.fillStyle=r2<1?"hsl("+(140+L*50)+" 90% "+(35+L*45)+"%)":"#14532d";x.fillText(chars[Math.floor(L*chars.length)],i*cw,j*ch+6)}}
+window.seek=(t)=>draw(t+.8);window.ready=true;</script></body></html>

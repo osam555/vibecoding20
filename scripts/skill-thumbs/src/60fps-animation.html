@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>60fps-animation</title><style>
+body{background:radial-gradient(900px 500px at 80% 0,#14532d,transparent 70%),#08110d}
+.cards{position:absolute;left:56px;top:120px;display:flex;gap:24px}
+.c{width:140px;height:200px;border-radius:22px;background:linear-gradient(160deg,#4ade80,#0ea5e9);will-change:transform,opacity;animation:slide 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.c:nth-child(2n){background:linear-gradient(160deg,#a78bfa,#f472b6)}
+@keyframes slide{0%{transform:translateY(80px) scale(.9);opacity:0}30%{transform:translateY(0) scale(1);opacity:1}70%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-60px) scale(.9);opacity:0}}
+.c:nth-child(1){animation-delay:0s}.c:nth-child(2){animation-delay:.12s}.c:nth-child(3){animation-delay:.24s}.c:nth-child(4){animation-delay:.36s}.c:nth-child(5){animation-delay:.48s}.c:nth-child(6){animation-delay:.6s}.c:nth-child(7){animation-delay:.72s}
+.gauge{position:absolute;right:70px;top:110px;width:260px;height:260px;border-radius:50%;background:conic-gradient(#4ade80 0 300deg,#ffffff22 300deg);display:grid;place-items:center}
+.gauge i{width:200px;height:200px;border-radius:50%;background:#08110d;display:grid;place-items:center;font:900 84px "Noto Sans KR";font-style:normal}
+.gauge span{position:absolute;bottom:-44px;white-space:nowrap;font:700 28px "Noto Sans KR";color:#86efac}
+canvas{position:absolute;left:56px;right:56px;bottom:46px;width:1488px;height:130px}
+</style></head><body><div class="stage"><div class="tag"><b>transform · opacity</b> 만 움직이기</div>
+<div class="cards"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div></div>
+<div class="gauge"><i>60</i><span>FPS · 16.6ms / frame</span></div><canvas id="g" width="1488" height="130"></canvas></div>
+<script>const c=document.getElementById("g").getContext("2d");c.strokeStyle="#ffffff44";c.setLineDash([8,8]);c.beginPath();c.moveTo(0,40);c.lineTo(1488,40);c.stroke();c.setLineDash([]);
+for(let i=0;i<120;i++){const h=34+((i*7919)%9);c.fillStyle=i%30===17?"#facc15":"#4ade80";c.fillRect(i*12.4,130-h,9,h)}c.fillStyle="#ffffff99";c.font="700 20px sans-serif";c.fillText("frame time",4,24)</script>
+<script src="/_base.js"></script></body></html>

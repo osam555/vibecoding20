@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>motion-background</title><style>canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas><div class="tag" style="color:#ffffffdd"><b style="color:#fff">메시 그라데이션</b> 반복 배경</div></div>
+<script>
+const x=document.getElementById("c").getContext("2d");
+const blobs=[[.2,.3,"#ff4d8d",520],[.75,.25,"#7c5cff",560],[.55,.85,"#22d3ee",600],[.9,.8,"#fbbf24",420],[.1,.9,"#34d399",440]];
+function draw(t){x.globalCompositeOperation="source-over";x.fillStyle="#0b1020";x.fillRect(0,0,1600,600);x.globalCompositeOperation="lighter";
+ blobs.forEach(([bx,by,c,r],i)=>{const px=(bx+.12*Math.sin(t*.7+i*1.7))*1600,py=(by+.18*Math.cos(t*.6+i*2.3))*600;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c+"ee");g.addColorStop(1,c+"00");x.fillStyle=g;x.fillRect(0,0,1600,600)});
+ x.globalCompositeOperation="source-over";let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<9000;i++){x.fillStyle="rgba(255,255,255,"+(R()*.06)+")";x.fillRect(R()*1600,R()*600,1.4,1.4)}}
+window.seek=(t)=>draw(t);window.ready=true;</script></body></html>
