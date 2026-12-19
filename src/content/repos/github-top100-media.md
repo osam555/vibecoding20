@@ -4,7 +4,7 @@ summary: 로컬 LLM·추론 8개, 영상·음성·이미지 생성 9개, 데이�
 category: GitHub Top 100
 order: 23
 date: "2026-12-19"
-tags: ["GitHub Top 100","로컬 LLM","미디어 생성","자동화"]
+tags: ["로컬 LLM","미디어 생성","자동화"]
 minutes: 10
 ---
 
