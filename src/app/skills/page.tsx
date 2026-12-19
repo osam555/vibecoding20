@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { loadCollection, SKILL_CATEGORIES, type Skill } from "@/lib/content";
 import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
-import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "모션 그래픽 스킬",
@@ -25,13 +24,7 @@ export default async function SkillsPage({
   const skills = loadCollection<Skill>("skills");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <SectionHeader
-        eyebrow="Skills"
-        title="스킬"
-        description="주제별로 나눈 스킬 모음. 메인은 모션 그래픽, 나머지는 기타 스킬에 모았습니다."
-      />
-
+    <div className="mx-auto max-w-5xl px-4 py-6">
       {/* 메인 탭: 모션 그래픽 / 기타 스킬 */}
       <div className="mb-10 flex gap-2 border-b border-line" role="tablist" aria-label="스킬 주제">
         {TABS.map((t) => (
