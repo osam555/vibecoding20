@@ -4,7 +4,7 @@ summary: 바이브코딩·AI 에이전트·개발 도구 관련 저장소 100개
 category: GitHub Top 100
 order: 20
 date: "2026-12-19"
-tags: ["GitHub Top 100","AI 에이전트","바이브코딩","개발 도구","오픈소스"]
+tags: ["AI 에이전트","바이브코딩","개발 도구","오픈소스"]
 minutes: 5
 ---
 
