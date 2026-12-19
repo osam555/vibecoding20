@@ -19,7 +19,7 @@ export const COURSES: Course[] = [
   {
     slug: "shorts-automation-plan",
     uploadedAt: "2026-12-20",
-    track: "video",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "쇼츠 자동화 4개 프로그램 기획",
     tagline: "쇼츠 헌터부터 자동 업로드까지, 순서대로 만드는 자동화 프로그램 기획서",
@@ -75,7 +75,7 @@ export const COURSES: Course[] = [
   {
     slug: "overseas-shorts-automation",
     uploadedAt: "2026-12-20",
-    track: "video",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "해외 쇼츠 재가공 자동화",
     tagline: "검증된 해외 짧은 영상 소재를 한국 쇼츠·일본 쇼츠·인스타 캐러셀로 재가공하기",
