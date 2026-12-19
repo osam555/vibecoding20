@@ -3,11 +3,75 @@ export type CaseItem = {
   title: string;
   client: string;
   summary: string;
-  cover: string;
+  cover?: string;
   stack: string[];
+  date?: string;
+  category?: string;
+  tags?: string[];
+  url?: string;
 };
 
 export const CASES: CaseItem[] = [
+  {
+    slug: "24hrs",
+    title: "24아워즈 기능성신발 홈페이지 — 발 측정·무료 착화 체험 예약",
+    client: "기능성 워킹화 브랜드 · 24hrs-site.vercel.app",
+    summary:
+      "서서 일하는 사람을 위한 기능성 워킹화 사이트. 1분 발 상담, 브랜드 이야기, 40분 무료 체험(측정·상담·착화) 예약, 제품 소개와 고객 이야기로 구성했습니다.",
+    stack: ["Next.js", "Vercel"],
+    date: "2026-12-19",
+    category: "사업자 홈페이지",
+    tags: ["홈페이지", "예약", "제품 소개"],
+    url: "https://24hrs-site.vercel.app/",
+  },
+  {
+    slug: "punolchi",
+    title: "푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학",
+    client: "푸드표현예술치료 · punolchi.com",
+    summary:
+      "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상 안내, 아카데미 코칭 과정, 책 소개와 갤러리로 밥상 위 심리학을 전합니다.",
+    stack: ["홈페이지", "콘텐츠"],
+    date: "2026-12-19",
+    category: "브랜드 홈페이지",
+    tags: ["홈페이지", "콘텐츠", "코칭"],
+    url: "https://www.punolchi.com/",
+  },
+  {
+    slug: "pmi-korea-leader-club",
+    title: "PMI Korea Leader Club — FitLine 영양 루틴 안내",
+    client: "FitLine 제품 안내 · pmi-korea-leader-club.vercel.app",
+    summary:
+      "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 사이트. 제품 보기, 물어보기, 자주 묻는 질문과 전화 상담으로 연결됩니다.",
+    stack: ["Next.js", "Vercel"],
+    date: "2026-12-19",
+    category: "제품 안내 홈페이지",
+    tags: ["홈페이지", "제품 소개", "상담"],
+    url: "https://pmi-korea-leader-club.vercel.app/",
+  },
+  {
+    slug: "makeupforl",
+    title: "메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵",
+    client: "혼주 전문 메이크업샵 · makeupforl.co.kr",
+    summary:
+      "메이크업 25년, 1만 명의 얼굴을 내세우는 혼주 전문 메이크업샵 홈페이지. 1:1 사전 컨설팅, 100문100답, 고객후기와 전화 상담으로 구성했습니다.",
+    stack: ["Next.js", "홈페이지"],
+    date: "2026-12-19",
+    category: "사업자 홈페이지",
+    tags: ["홈페이지", "예약", "상담"],
+    url: "https://makeupforl.co.kr/",
+  },
+  {
+    slug: "k-feat",
+    title: "K-FEAT 한국푸드표현예술치료협회 — 회원 화면 시안",
+    client: "한국푸드표현예술치료협회 · k-feat.kr",
+    summary:
+      "한국푸드표현예술치료협회(K-FEAT)의 회원 화면 시안 사이트. 협회 회원용 화면 구성을 먼저 보여 주는 단계입니다.",
+    stack: ["홈페이지", "시안"],
+    date: "2026-12-19",
+    category: "협회 홈페이지",
+    tags: ["홈페이지", "회원", "시안"],
+    url: "https://k-feat.kr/",
+  },
   {
     slug: "youngliving",
     title: "영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + SNS 카드뉴스",
