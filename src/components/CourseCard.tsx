@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
 
@@ -7,6 +8,20 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
       href={`/lectures/${course.slug}`}
       className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:border-accent hover:shadow-sm"
     >
+      {course.ogImage && (
+        <span className="relative mb-4 block overflow-hidden rounded-xl border border-line">
+          <Image
+            src={course.ogImage}
+            alt={`${course.title} 임베드 영상 썸네일`}
+            width={1280}
+            height={720}
+            className="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          />
+          <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white">
+            ▶ 영상 포함
+          </span>
+        </span>
+      )}
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{course.level}</span>
         {course.badge && (

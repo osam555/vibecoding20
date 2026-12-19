@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   images: {
     remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       { protocol: "https", hostname: "24hrs-site.vercel.app", pathname: "/images/**" },
       { protocol: "https", hostname: "www.punolchi.com", pathname: "/gallery/**" },
       { protocol: "https", hostname: "pmi-korea-leader-club.vercel.app", pathname: "/products/**" },
