@@ -62,6 +62,10 @@ export function Top100Explorer() {
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [bookmarkOnly, setBookmarkOnly] = useState(false);
   const [notice, setNotice] = useState("");
+  const [expanded, setExpanded] = useState<string[]>([]);
+
+  const toggleExpanded = (name: string) =>
+    setExpanded((prev) => (prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name]));
 
   useEffect(() => {
     try {
@@ -96,7 +100,7 @@ export function Top100Explorer() {
     const url = `${window.location.origin}/github/top100#${slugOf(item.name)}`;
     const result = await shareLink(
       `GitHub Top 100 · ${item.name}`,
-      `${item.name} — ${item.what}\n사용법: ${item.usage}`,
+      `${item.name} — ${item.what}\n설치: ${item.detail.install}\n사용법: ${item.detail.howto}`,
       url,
     );
     if (result === "copied") showNotice("항목 링크를 복사했습니다.");
@@ -131,7 +135,7 @@ export function Top100Explorer() {
       if (bookmarkOnly && !bookmarks.includes(item.name)) return false;
       if (category !== "전체" && item.category !== category) return false;
       if (!q) return true;
-      return [item.name, item.category, item.what, item.usage].join(" ").toLowerCase().includes(q);
+      return [item.name, item.category, item.what, item.usage, item.detail.install, item.detail.features, item.detail.howto, item.detail.field].join(" ").toLowerCase().includes(q);
     });
     if (sort === "stars-desc") rows.sort((a, b) => b.stars - a.stars);
     if (sort === "stars-asc") rows.sort((a, b) => a.stars - b.stars);
@@ -226,7 +230,7 @@ export function Top100Explorer() {
           )}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          북마크는 이 브라우저에 저장됩니다. 각 항목의 ★ 버튼으로 북마크하고, 공유 버튼으로 항목 링크를 보낼 수 있습니다.
+          목록은 요약입니다. 항목의 「상세내용 보기」를 누르면 설치 방법·주요 기능·사용법·분야별 특징이 열립니다. 북마크는 이 브라우저에 저장됩니다.
         </p>
       </section>
 
@@ -264,15 +268,15 @@ export function Top100Explorer() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed">{item.what}</p>
-                <div className="mt-3 flex items-start gap-2 rounded-lg bg-accent-soft px-3 py-2.5">
-                  <span className="mt-0.5 shrink-0 rounded bg-accent px-1.5 py-0.5 text-xs font-black text-white">
-                    사용법
-                  </span>
-                  <p className="text-sm leading-relaxed">
-                    <UsageText text={item.usage} />
-                  </p>
-                </div>
                 <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleExpanded(item.name)}
+                    aria-expanded={expanded.includes(item.name)}
+                    className="rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white transition hover:opacity-80"
+                  >
+                    {expanded.includes(item.name) ? "상세내용 접기" : "상세내용 보기 (설치·사용법)"}
+                  </button>
                   <button
                     type="button"
                     onClick={() => toggleBookmark(item.name)}
@@ -291,6 +295,34 @@ export function Top100Explorer() {
                     공유
                   </button>
                 </div>
+                {expanded.includes(item.name) && (
+                  <div className="mt-4 space-y-3 border-t border-line pt-4">
+                    {(
+                      [
+                        ["설치 방법", item.detail.install],
+                        ["주요 기능", item.detail.features],
+                        ["사용법", item.detail.howto],
+                        ["분야별 특징", item.detail.field],
+                      ] as const
+                    ).map(([label, text]) => (
+                      <div key={label} className="flex items-start gap-2">
+                        <span className="mt-0.5 w-24 shrink-0 rounded bg-accent px-1.5 py-0.5 text-center text-xs font-black text-white">
+                          {label}
+                        </span>
+                        <p className="text-sm leading-relaxed">
+                          <UsageText text={text} />
+                        </p>
+                      </div>
+                    ))}
+                    <p className="text-xs text-muted">
+                      자세한 설정은{" "}
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="font-bold text-accent hover:underline">
+                        저장소 README
+                      </a>
+                      를 확인하세요.
+                    </p>
+                  </div>
+                )}
               </li>
             );
           })}
