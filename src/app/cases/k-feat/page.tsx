@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "구축 사례 · K-FEAT 한국푸드표현예술치료협회 회원 화면 시안",
+  title: "홈피 구축사례 · K-FEAT 한국푸드표현예술치료협회 회원 화면 시안",
   description: "한국푸드표현예술치료협회(K-FEAT)의 회원 화면 시안 사이트.",
   openGraph: {
     images: [{ url: "/cases/k-feat/og.svg", width: 1200, height: 630, alt: "K-FEAT 한국푸드표현예술치료협회 회원 화면 시안" }],
@@ -23,7 +23,7 @@ export default function CasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 구축 사례</Link>
+        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>협회 회원 화면 시안</span>
       </nav>

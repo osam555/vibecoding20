@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "구축 사례 · 메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵",
+  title: "홈피 구축사례 · 메이크업포엘 — 강남 논현동 혼주 전문 메이크업샵",
   description: "혼주 메이크업을 중심으로 웨딩·가족·기업행사·화보까지 안내하는 메이크업포엘 홈페이지. 1:1 사전 컨설팅, 100문100답, 고객후기.",
   openGraph: {
     images: [{ url: "https://firebasestorage.googleapis.com/v0/b/makeupforl.firebasestorage.app/o/site%2Fmain-vis.jpg?alt=media&token=2b94a52a-ca14-424f-b7b3-ad06b3cfadb2", width: 1200, height: 630, alt: "메이크업포엘 혼주 메이크업" }],
@@ -23,7 +23,7 @@ export default function CasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 구축 사례</Link>
+        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>혼주 전문 메이크업샵 홈페이지</span>
       </nav>

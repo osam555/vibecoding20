@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { CASES } from "@/lib/cases";
 
 export const metadata: Metadata = {
-  title: "구축 사례",
+  title: "홈피 구축사례",
   description: "바이브코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 것들. 무엇을, 왜, 어떻게 만들었는지.",
 };
 
@@ -14,7 +14,7 @@ export default function CasesPage() {
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
         eyebrow="Cases"
-        title="구축 사례"
+        title="홈피 구축사례"
         description="강의에서 쓰는 도구 그대로, 실제 사업자에게 만들어 드린 것들입니다. 화면 몇 장과 함께 요구부터 배운 점까지 적어 두었으니, 여러분의 프로젝트를 기획할 때 견본으로 쓰세요."
       />
       <div className="grid gap-5 sm:grid-cols-2">

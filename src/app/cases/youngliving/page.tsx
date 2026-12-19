@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "구축 사례 · 영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + 카드뉴스",
+  title: "홈피 구축사례 · 영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + 카드뉴스",
   description:
     "60대 오일 사업자를 위해 Next.js·Vercel·Claude Code로 만든 홈페이지, 지식 조각 76개로 답하는 챗봇, 카드뉴스 자동 생성까지. 이렇게 만들었고, 여러분도 만들 수 있습니다.",
   openGraph: {
@@ -61,7 +61,7 @@ export default function YoungLivingCasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 구축 사례</Link>
+        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>사업자 홈페이지 + 챗봇</span>
       </nav>
