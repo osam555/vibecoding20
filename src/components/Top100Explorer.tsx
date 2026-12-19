@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { TOP100, TOP100_CATEGORIES } from "@/content/top100";
+import { useEffect, useMemo, useState } from "react";
+import { TOP100, TOP100_CATEGORIES, type Top100Item } from "@/content/top100";
 
 type SortKey = "stars-desc" | "stars-asc" | "name";
 
@@ -11,10 +11,108 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: "name", label: "이름 순" },
 ];
 
+const BOOKMARK_KEY = "vibecoding20-top100-bookmarks";
+
+function slugOf(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/** 사용법 문자열 안의 `코드` 부분을 코드 스타일로 렌더링 */
+function UsageText({ text }: { text: string }) {
+  const parts = text.split(/`([^`]+)`/g);
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <code
+            key={index}
+            className="rounded bg-background px-1.5 py-0.5 font-mono text-[13px] font-bold text-foreground"
+          >
+            {part}
+          </code>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+async function shareLink(title: string, text: string, url: string): Promise<"shared" | "copied" | "failed"> {
+  if (typeof navigator !== "undefined" && "share" in navigator) {
+    try {
+      await navigator.share({ title, text, url });
+      return "shared";
+    } catch {
+      // 사용자가 공유를 취소했거나 지원이 불완전하면 복사로 폴백
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    return "copied";
+  } catch {
+    return "failed";
+  }
+}
+
 export function Top100Explorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("전체");
   const [sort, setSort] = useState<SortKey>("stars-desc");
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [bookmarkOnly, setBookmarkOnly] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(BOOKMARK_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setBookmarks(parsed.filter((v) => typeof v === "string"));
+      }
+    } catch {
+      // 저장된 북마크를 읽지 못하면 빈 상태로 시작
+    }
+  }, []);
+
+  const toggleBookmark = (name: string) => {
+    setBookmarks((prev) => {
+      const next = prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name];
+      try {
+        window.localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
+      } catch {
+        // 저장 실패 시에도 화면 상태는 유지
+      }
+      return next;
+    });
+  };
+
+  const showNotice = (message: string) => {
+    setNotice(message);
+    window.setTimeout(() => setNotice(""), 2500);
+  };
+
+  const shareItem = async (item: Top100Item) => {
+    const url = `${window.location.origin}/github/top100#${slugOf(item.name)}`;
+    const result = await shareLink(
+      `GitHub Top 100 · ${item.name}`,
+      `${item.name} — ${item.what}\n사용법: ${item.usage}`,
+      url,
+    );
+    if (result === "copied") showNotice("항목 링크를 복사했습니다.");
+    if (result === "failed") showNotice("링크 복사에 실패했습니다. 주소창의 주소를 복사해 주세요.");
+  };
+
+  const sharePage = async () => {
+    const url = `${window.location.origin}/github/top100`;
+    const result = await shareLink(
+      "GitHub Top 100 · 바이브코딩 스쿨",
+      "바이브코딩·AI 에이전트·개발 도구 저장소 100개, 분류·사용법·스타 수 정리",
+      url,
+    );
+    if (result === "copied") showNotice("페이지 링크를 복사했습니다.");
+    if (result === "failed") showNotice("링크 복사에 실패했습니다. 주소창의 주소를 복사해 주세요.");
+  };
 
   const rankByName = useMemo(() => {
     const sorted = [...TOP100].sort((a, b) => b.stars - a.stars);
@@ -30,6 +128,7 @@ export function Top100Explorer() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const rows = TOP100.filter((item) => {
+      if (bookmarkOnly && !bookmarks.includes(item.name)) return false;
       if (category !== "전체" && item.category !== category) return false;
       if (!q) return true;
       return [item.name, item.category, item.what, item.usage].join(" ").toLowerCase().includes(q);
@@ -38,7 +137,7 @@ export function Top100Explorer() {
     if (sort === "stars-asc") rows.sort((a, b) => a.stars - b.stars);
     if (sort === "name") rows.sort((a, b) => a.name.localeCompare(b.name));
     return rows;
-  }, [query, category, sort]);
+  }, [query, category, sort, bookmarkOnly, bookmarks]);
 
   return (
     <div>
@@ -89,49 +188,112 @@ export function Top100Explorer() {
             </button>
           ))}
         </div>
-        {(query || category !== "전체") && (
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
           <button
             type="button"
-            onClick={() => {
-              setQuery("");
-              setCategory("전체");
-            }}
-            className="mt-4 text-sm font-bold text-accent hover:underline"
+            onClick={() => setBookmarkOnly((v) => !v)}
+            aria-pressed={bookmarkOnly}
+            className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${
+              bookmarkOnly ? "bg-accent text-white" : "bg-accent-soft text-accent hover:opacity-80"
+            }`}
           >
-            검색·분류 초기화
+            ★ 북마크만 보기 <span className="opacity-70">{bookmarks.length}</span>
           </button>
-        )}
+          <button
+            type="button"
+            onClick={sharePage}
+            className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
+          >
+            이 페이지 공유
+          </button>
+          {(query || category !== "전체" || bookmarkOnly) && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("전체");
+                setBookmarkOnly(false);
+              }}
+              className="text-sm font-bold text-accent hover:underline"
+            >
+              검색·분류 초기화
+            </button>
+          )}
+          {notice && (
+            <span role="status" className="text-sm font-bold text-accent">
+              {notice}
+            </span>
+          )}
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted">
+          북마크는 이 브라우저에 저장됩니다. 각 항목의 ★ 버튼으로 북마크하고, 공유 버튼으로 항목 링크를 보낼 수 있습니다.
+        </p>
       </section>
 
       {filtered.length === 0 ? (
         <p className="rounded-xl border border-line bg-card p-6 text-muted">
-          검색 결과가 없습니다. 다른 단어로 찾아보세요.
+          {bookmarkOnly && bookmarks.length === 0
+            ? "아직 북마크한 항목이 없습니다. 항목의 ★ 북마크 버튼을 눌러 모아 보세요."
+            : "검색 결과가 없습니다. 다른 단어로 찾아보세요."}
         </p>
       ) : (
         <ol className="space-y-3">
-          {filtered.map((item) => (
-            <li key={item.name} className="rounded-xl border border-line bg-card p-5">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-sm font-black text-accent">{rankByName.get(item.name)}위</span>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold hover:text-accent"
-                >
-                  {item.name} <span className="text-muted">↗</span>
-                </a>
-                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-bold text-accent">
-                  {item.category}
-                </span>
-                <span className="ml-auto text-sm font-bold text-muted">
-                  ★ {item.stars.toLocaleString("ko-KR")}
-                </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed">{item.what}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">사용법: {item.usage}</p>
-            </li>
-          ))}
+          {filtered.map((item) => {
+            const bookmarked = bookmarks.includes(item.name);
+            return (
+              <li
+                key={item.name}
+                id={slugOf(item.name)}
+                className="scroll-mt-24 rounded-xl border border-line bg-card p-5"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-sm font-black text-accent">{rankByName.get(item.name)}위</span>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold hover:text-accent"
+                  >
+                    {item.name} <span className="text-muted">↗</span>
+                  </a>
+                  <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-bold text-accent">
+                    {item.category}
+                  </span>
+                  <span className="ml-auto text-sm font-bold text-muted">
+                    ★ {item.stars.toLocaleString("ko-KR")}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed">{item.what}</p>
+                <div className="mt-3 flex items-start gap-2 rounded-lg bg-accent-soft px-3 py-2.5">
+                  <span className="mt-0.5 shrink-0 rounded bg-accent px-1.5 py-0.5 text-xs font-black text-white">
+                    사용법
+                  </span>
+                  <p className="text-sm leading-relaxed">
+                    <UsageText text={item.usage} />
+                  </p>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleBookmark(item.name)}
+                    aria-pressed={bookmarked}
+                    className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${
+                      bookmarked ? "bg-accent text-white" : "bg-accent-soft text-accent hover:opacity-80"
+                    }`}
+                  >
+                    {bookmarked ? "★ 북마크됨" : "☆ 북마크"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => shareItem(item)}
+                    className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
+                  >
+                    공유
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
     </div>
