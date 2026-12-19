@@ -8,6 +8,8 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
+  track?: "pickle-muse" | "vibe";
+  uploadedAt?: string;
   ogImage?: string;
   relatedSkills?: readonly string[];
   highlights?: readonly string[];
@@ -16,6 +18,8 @@ export type Course = {
 export const COURSES: Course[] = [
   {
     slug: "shorts-automation-plan",
+    uploadedAt: "2026-12-20",
+    track: "pickle-muse",
     title: "쇼츠 자동화 4개 프로그램 기획",
     tagline: "쇼츠 헌터부터 자동 업로드까지, 순서대로 만드는 자동화 프로그램 기획서",
     description:
@@ -36,6 +40,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "pickle-ai-assistant",
+    uploadedAt: "2026-12-20",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/TTYu6Bma7JQ/maxresdefault.jpg",
     title: "피클로 1인 AI 비서 팀 운영하기",
     tagline: "스마트폰과 말만으로 조사·글·이미지·발행을 맡기고, 자율성 설정과 운영 가이드로 팀처럼 굴리기",
@@ -67,6 +73,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "overseas-shorts-automation",
+    uploadedAt: "2026-12-20",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "해외 쇼츠 재가공 자동화",
     tagline: "검증된 해외 짧은 영상 소재를 한국 쇼츠·일본 쇼츠·인스타 캐러셀로 재가공하기",
@@ -91,6 +99,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "claude-skills-prompt",
+    uploadedAt: "2026-12-19",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/muPWZzkaKPk/maxresdefault.jpg",
     title: "Muse 스킬로 프롬프트 저장하기",
     tagline: "잘 만든 프롬프트를 매번 다시 쓰지 않고, 단축키로 불러 같은 형식으로 실행하기",
@@ -115,6 +125,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "muse-instagram",
+    uploadedAt: "2026-12-19",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/QKb0kzep5FM/maxresdefault.jpg",
     title: "뮤즈로 인스타 자동화",
     tagline: "메타 AI 비서 뮤즈로 인스타 릴스·캐러셀을 만들고 업로드까지 자동화하기",
@@ -137,6 +149,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "agent-homepage",
+    uploadedAt: "2026-12-19",
     title: "에이전트로 홈피 구축",
     tagline: "챗GPT·제미나이로 설계도를 만들고, 뮤즈·피클 같은 에이전트로 홈페이지를 만들어 버셀로 올리기",
     description:
@@ -168,6 +181,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "unified-inbox",
+    uploadedAt: "2026-11-09",
     title: "AI 통합 비서 만들기",
     tagline: "카톡·문자·메일·문의·통화를 한 DB 에 모아, 일정·할 일·미답장을 한 화면에서",
     description:
@@ -198,6 +212,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-personal-automation",
+    uploadedAt: "2026-11-09",
     title: "카카오 개인 계정 자동화 5가지",
     tagline: "비즈니스 채널 없이 개인 카톡을 자동화하는 다섯 갈래를 같은 틀로 비교하고 하나를 고르기",
     description:
@@ -220,6 +235,8 @@ export const COURSES: Course[] = [
   },
   {
     slug: "topic-shorts",
+    uploadedAt: "2026-10-20",
+    track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/oCRQP5S-900/maxresdefault.jpg",
     title: "모션그래픽으로 주제에 맞는 쇼츠 만들기",
     tagline: "22가지 톤에서 스타일을 고르고, 영상 스킬로 쇼츠 한 편을 끝까지",
@@ -250,6 +267,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "landing-page",
+    uploadedAt: "2026-09-21",
     title: "랜딩페이지 만들기",
     tagline: "15가지 사례로 배우는, 전환율 높은 한 페이지 만들기",
     description:
@@ -282,6 +300,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage",
+    uploadedAt: "2026-09-20",
     title: "홈페이지 만들기",
     tagline: "가게·개인·포트폴리오 홈페이지를 11일 만에 내 주소로",
     description:
@@ -314,6 +333,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-youtube",
+    uploadedAt: "2026-10-06",
     title: "홈페이지 기초 — 유튜브 따라하기",
     tagline: "누나IT 영상을 보며 클로드 아티팩트로 홈페이지 만들고 깃허브로 공개하기",
     description:
@@ -341,6 +361,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-cli",
+    uploadedAt: "2026-09-21",
     title: "홈페이지 만들기 — 고급",
     tagline: "지도 API·Analytics·MCP·어드민·SEO·대시보드까지",
     description:
@@ -372,6 +393,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "naver-blog",
+    uploadedAt: "2026-09-20",
     title: "네이버 블로그 생성 자동화",
     tagline: "키워드 하나로 리서치·초안·이미지·에디터 입력까지, 주 3편",
     description:
@@ -402,6 +424,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts",
+    uploadedAt: "2026-09-20",
     title: "쇼츠 자동화",
     tagline: "건축물 이름 하나로 대본·영상·더빙(Typecast·ElevenLabs)·합성까지, 한 달 4편",
     description:
@@ -433,6 +456,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "video-automation",
+    uploadedAt: "2026-09-25",
     title: "영상 자동화",
     tagline: "클레이 애니 롱폼 2~3분 + 쇼츠 45초 + 썸네일 3종, 주제 하나로",
     description:
@@ -467,6 +491,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "sns",
+    uploadedAt: "2026-09-20",
     title: "SNS 배포 자동화",
     tagline: "글 하나를 다섯 채널에 맞게 변환하고 예약 발행",
     description:
@@ -499,6 +524,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "aside",
+    uploadedAt: "2026-09-21",
     title: "Aside 업무 자동화",
     tagline: "영상·블로그·SNS·수집 — 실제 운영 사례로 배우는 브라우저 업무 자동화",
     description:
@@ -536,6 +562,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "vibe-coding",
+    uploadedAt: "2026-09-20",
     title: "웹 서비스 만들기 20강",
     tagline: "코딩을 몰라도, 20일이면 내 서비스가 나옵니다",
     description:
@@ -568,6 +595,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "personal-wiki",
+    uploadedAt: "2026-10-06",
     title: "개인 위키 만들기와 활용",
     tagline: "흩어진 메모를 AI가 읽는 내 지식 창고로, 일정·업무·챗봇까지",
     description:
@@ -601,6 +629,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "antigravity",
+    uploadedAt: "2026-10-06",
     title: "앤티그래비티로 만들기",
     tagline: "구글 앤티그래비티로 한 페이지 홈페이지를 만들고 확인하고 저장하기",
     description:
@@ -629,6 +658,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "book-shorts-promo",
+    uploadedAt: "2026-10-06",
     title: "책 발간 후 쇼츠 홍보 자동화",
     tagline: "책 원고에서 한 문장을 뽑아 쇼츠로 만들고, 요일마다 루틴으로 내보내기",
     description:
@@ -662,6 +692,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-chatbot",
+    uploadedAt: "2026-10-06",
     title: "카톡 오픈채팅 챗봇 만들기",
     tagline: "내 방에서 호출어로 답하고, 정해진 시각에 안내하는 챗봇을 직접 만들고 운영하기",
     description:
