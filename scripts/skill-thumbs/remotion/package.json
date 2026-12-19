@@ -1,0 +1,14 @@
+{
+  "name": "skill-thumbs-remotion",
+  "private": true,
+  "type": "module",
+  "description": "스킬 썸네일용 Remotion 컴포지션. 루트 앱과 의존성을 분리한다: cd scripts/skill-thumbs/remotion && npm i && npm run render",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  }
+}

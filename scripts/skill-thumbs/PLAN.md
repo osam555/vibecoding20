@@ -4,7 +4,7 @@
 
 로컬 환경(이 PC): Node 26, ffmpeg, cwebp, Python 3.14 + Pillow, Google Chrome. 없음: manim, LaTeX, Blender, After Effects.
 측정한 값(프레임 1장, 페이지 로드 포함): gsap-web 2.4s, threejs-animation 0.8s, lower-thirds 1.5s. Chrome 기동은 한 번에 약 1s.
-Remotion·Manim·Blender 시간은 측정하지 않은 추정치다.
+Remotion(4.0.550, 시스템 Chrome 사용): 설치 10s, 번들 1.1~1.4s(실행당 1회), 장당 1.3~2.0s, 25개 전체 약 40s. 100MB 다운로드는 필요 없었다. Manim·Blender 시간은 측정하지 않은 추정치다.
 
 ## A. 지금 바로 렌더 가능 (Chrome + npm gsap/three/lottie-web, 키 없음, 장당 약 1~3s) — 스킬 20개, 20개 모두 렌더 완료
 | 스킬 | 기술 | 상태 |
@@ -18,8 +18,8 @@ Remotion·Manim·Blender 시간은 측정하지 않은 추정치다.
 | javascript-animation, motion-background, logo-animation, color-motion, shot-composition, animation-principles | 캔버스/CSS/SVG | 렌더 완료 |
 | soundtrack | Web Audio OfflineAudioContext로 합성한 멜로디·베이스의 실제 파형 | 렌더 완료 |
 
-## B. 준비 후 렌더 가능 (키 없음) — 스킬 26개
-- Remotion(`npm i remotion @remotion/cli`, 첫 실행 때 Chrome Headless Shell 약 100MB 내려받음, `remotion still` 로 프레임 1장, 추정 장당 5~20s): short-form-video, caption-animation, countdown-video, text-message-animation, audiogram, youtube-intro-outro, product-demo-video, promo-video, photo-slideshow, ad-creative-video, launch-video, testimonial-video, chart-animation, animated-infographic, presentation-video, diagram-animation, explainer-video, isometric-animation, repo-launch-video, whiteboard-animation, wrapped-video, map-animation, remotion-video, beat-sync-editing, kinetic-typography (25개). 음성·전사(TTS/Whisper) 부분은 건너뛰고 화면만 렌더한다.
+## B. 준비 후 렌더 가능 (키 없음) — 스킬 26개 (Remotion 25개 렌더 완료, manim 1개 남음)
+- Remotion(`scripts/skill-thumbs/remotion` 에 별도 package.json, `cd scripts/skill-thumbs/remotion && npm i && node render.mjs [스킬 ...]`, 설치된 Chrome 으로 still 1장, 실측 장당 1.3~2.0s): short-form-video, caption-animation, countdown-video, text-message-animation, audiogram, youtube-intro-outro, product-demo-video, promo-video, photo-slideshow, ad-creative-video, launch-video, testimonial-video, chart-animation, animated-infographic, presentation-video, diagram-animation, explainer-video, isometric-animation, repo-launch-video, whiteboard-animation, wrapped-video, map-animation, remotion-video, beat-sync-editing, kinetic-typography (25개). 음성·전사(TTS/Whisper) 부분은 건너뛰고 화면만 렌더한다.
 - Manim(`pip install manim` + cairo/pango, 수식은 LaTeX 필요, 추정 장면당 10~60s): manim (1개).
 
 ## C. 렌더 불가 → SVG 유지 — 스킬 10개
@@ -35,7 +35,7 @@ after-effects(AE 필요), motion-art-direction, creative-brief, motion-pricing, 
 
 ## 권장 순서
 1. A 20개 렌더 완료(이 PR). 새 스킬은 `scripts/skill-thumbs/src/`에 HTML, `render.mjs` 의 `JOBS` 에 한 줄, `motionThumbs.ts` 에 키 추가.
-2. B 의 Remotion 25개: 공통 프로젝트 하나(`npm i --no-save` 로 저장소 밖 또는 `scripts/` 하위)에 컴포지션 25개, 첫 설치 비용 후 장당 수 초~수십 초.
+2. B 의 Remotion 25개 렌더 완료(이 PR). 새 스킬은 `remotion/src/scenes/` 에 컴포지션, `scenes/index.ts` 에 한 줄, `motionThumbs.ts` 에 키 추가. 웹폰트는 `<link>` onload 후 `document.fonts.load` 로 기다린다(그렇지 않으면 텍스트가 비어 렌더된다).
 3. manim 1개와 Blender 저장소 2개는 설치 비용이 커서 마지막 또는 SVG 유지.
 4. C 는 SVG 유지.
 
