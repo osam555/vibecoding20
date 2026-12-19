@@ -10,7 +10,7 @@ export const NAV = [
   { href: "/tips", label: "팁" },
   { href: "/github", label: "GitHub" },
   { href: "/ideas", label: "아이디어" },
-  { href: "/cases", label: "구축 사례" },
+  { href: "/cases", label: "홈피 구축사례" },
 ];
 
 export function NavLinks() {

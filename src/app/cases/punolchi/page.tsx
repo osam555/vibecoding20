@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "구축 사례 · 푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학",
+  title: "홈피 구축사례 · 푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학",
   description: "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상, 아카데미 코칭 과정, 책 소개와 갤러리.",
   openGraph: {
     images: [{ url: "https://www.punolchi.com/gallery/gamsa-sarang-namu.jpg", width: 1200, height: 630, alt: "케일 잎과 새싹으로 표현한 감사사랑나무" }],
@@ -23,7 +23,7 @@ export default function CasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 구축 사례</Link>
+        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>푸드표현예술치료 브랜드 홈페이지</span>
       </nav>

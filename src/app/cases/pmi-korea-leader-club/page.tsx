@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "구축 사례 · PMI Korea Leader Club — FitLine 영양 루틴 안내",
+  title: "홈피 구축사례 · PMI Korea Leader Club — FitLine 영양 루틴 안내",
   description: "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 PMI Korea Leader Club 사이트.",
   openGraph: {
     images: [{ url: "https://pmi-korea-leader-club.vercel.app/products/power-cocktail.png", width: 1200, height: 630, alt: "FitLine 파워칵테일 제품 사진" }],
@@ -23,7 +23,7 @@ export default function CasePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/cases" className="hover:text-foreground">← 구축 사례</Link>
+        <Link href="/cases" className="hover:text-foreground">← 홈피 구축사례</Link>
         <span className="mx-2">·</span>
         <span>FitLine 제품 안내 홈페이지</span>
       </nav>
