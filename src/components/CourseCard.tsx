@@ -6,7 +6,7 @@ import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   return (
     <article className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:border-accent hover:shadow-sm">
-      <Link href={`/lectures/${course.slug}`} className="flex flex-1 flex-col">
+      <Link href={`/lectures/${course.slug}`} className="flex flex-col">
         {course.ogImage && (
           <span className="relative mb-4 block overflow-hidden rounded-xl border border-line">
             <Image
@@ -30,7 +30,10 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           {course.uploadedAt && <span className="text-muted">업로드 {course.uploadedAt}</span>}
         </div>
         <h3 className="mt-3 text-xl font-black tracking-tight group-hover:text-accent">{course.title}</h3>
-        <p className="mt-1 font-medium">{course.tagline}</p>
+      </Link>
+      {course.youtubeUrl && <YoutubeCopyButton url={course.youtubeUrl} />}
+      <Link href={`/lectures/${course.slug}`} className="flex flex-1 flex-col">
+        <p className="mt-3 font-medium">{course.tagline}</p>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.description}</p>
         <dl className="mt-5 grid gap-2 border-t border-line pt-4 text-sm">
           <div className="flex gap-2">
@@ -43,7 +46,6 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           </div>
         </dl>
       </Link>
-      {course.youtubeUrl && <YoutubeCopyButton url={course.youtubeUrl} />}
     </article>
   );
 }
