@@ -20,6 +20,7 @@ export const COURSES: Course[] = [
     slug: "shorts-automation-plan",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
+    ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     title: "쇼츠 자동화 4개 프로그램 기획",
     tagline: "쇼츠 헌터부터 자동 업로드까지, 순서대로 만드는 자동화 프로그램 기획서",
     description:
