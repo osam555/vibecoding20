@@ -12,6 +12,7 @@ export type Course = {
   uploadedAt?: string;
   ogImage?: string;
   youtubeUrl?: string;
+  programUrl?: string;
   relatedSkills?: readonly string[];
   highlights?: readonly string[];
 };
@@ -43,6 +44,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts-hunter",
+    programUrl: "/tools/shorts-hunter-v1.html",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
@@ -68,6 +70,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "script-writer",
+    programUrl: "/tools/script-writer-v1.html",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
