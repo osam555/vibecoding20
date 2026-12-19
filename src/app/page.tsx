@@ -6,7 +6,7 @@ import { CourseCard } from "@/components/CourseCard";
 import { HeroVisual } from "@/components/HeroVisual";
 
 const MORE = [
-  { href: "/skills", tag: "Skills", title: "바이브 스킬", desc: "Claude Code의 승인 모드, 계획 모드, 규칙 파일, 외부 연결까지 실전 가이드 6편." },
+  { href: "/skills", tag: "Skills", title: "스킬", desc: "Claude Code의 승인 모드, 계획 모드, 규칙 파일, 외부 연결까지 실전 가이드 6편." },
   { href: "/prompts", tag: "Prompts", title: "프롬프트 골라 쓰기", desc: "복사해서 붙여넣고 [대괄호]만 바꾸면 되는 요청문 20여 개. 상황별 분류와 검색." },
   { href: "/tips", tag: "Tips", title: "짧은 팁", desc: "command not found부터 hydration 에러까지, 막히는 지점 15개의 1분 해결책." },
   { href: "/github", tag: "GitHub", title: "추천 오픈소스", desc: "오쌤 추천, 주간 Top 10, GitHub Top 100까지. 왜 쓰는지, 몇 강에서 나오는지 함께." },
