@@ -4,7 +4,7 @@ summary: 컨텍스트·메모리·RAG 8개, 브라우저·컴퓨터 사용·웹 
 category: GitHub Top 100
 order: 22
 date: "2026-12-19"
-tags: ["GitHub Top 100","메모리","RAG","브라우저 자동화","MCP"]
+tags: ["메모리","RAG","브라우저 자동화","MCP"]
 minutes: 10
 ---
 
