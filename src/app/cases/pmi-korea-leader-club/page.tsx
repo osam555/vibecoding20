@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "구축 사례 · PMI Korea Leader Club — FitLine 영양 루틴 안내",
   description: "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 PMI Korea Leader Club 사이트.",
+  openGraph: {
+    images: [{ url: "https://pmi-korea-leader-club.vercel.app/products/power-cocktail.png", width: 1200, height: 630, alt: "FitLine 파워칵테일 제품 사진" }],
+  },
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {
@@ -24,7 +28,7 @@ export default function CasePage() {
         <span>FitLine 제품 안내 홈페이지</span>
       </nav>
       <header className="mt-6 border-b border-line pb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 업로드 2026-12-19</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 구축 2026-12-10</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">PMI Korea Leader Club — FitLine 영양 루틴 안내</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted break-keep">어려운 성분표 대신 쉬운 말로 제품을 설명하는 FitLine 영양 루틴 안내 사이트입니다. 아침·저녁 루틴에 맞는 제품을 찾고, 궁금한 점은 물어보기와 전화로 확인하게 안내합니다.</p>
         <p className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -36,6 +40,15 @@ export default function CasePage() {
           </Link>
         </p>
       </header>
+
+      <figure className="mt-8 overflow-hidden rounded-xl border border-line bg-card">
+        <div className="relative aspect-[1200/630] w-full">
+          <Image src="https://pmi-korea-leader-club.vercel.app/products/power-cocktail.png" alt="FitLine 파워칵테일 제품 사진" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+        </div>
+        <figcaption className="px-4 py-3 text-sm text-muted">
+          FitLine 파워칵테일 제품 사진 · 구축 2026-12-10 (Vercel 프로젝트 생성일 기준)
+        </figcaption>
+      </figure>
 
       <H2 num="①">무엇을 담았나</H2>
       <div className="prose-lesson mt-4 space-y-4 leading-relaxed break-keep">
