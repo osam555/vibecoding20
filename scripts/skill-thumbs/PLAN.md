@@ -1,0 +1,40 @@
+# 스킬 썸네일 실제 렌더 계획
+
+원칙: 스킬이 쓰는 기술로 작은 가상 입력을 실제로 렌더하고, 대표 프레임 한 장을 8:3 WebP(1200x450)로 `public/skill-thumbs/<팩>/<스킬>.webp` 에 둔다. 키(유료 API)는 쓰지 않는다. 카드는 이미지가 없거나 로드에 실패하면 기존 SVG 도식으로 되돌아간다(`src/content/motionThumbs.ts`, `SkillThumb.tsx`).
+
+로컬 환경(이 PC): Node 26, ffmpeg, cwebp, Python 3.14 + Pillow, Google Chrome. 없음: manim, LaTeX, Blender, After Effects.
+측정한 값(프레임 1장, 페이지 로드 포함): gsap-web 2.4s, threejs-animation 0.8s, lower-thirds 1.5s. Chrome 기동은 한 번에 약 1s.
+Remotion·Manim·Blender 시간은 측정하지 않은 추정치다.
+
+## A. 지금 바로 렌더 가능 (Chrome + npm gsap/three/lottie-web, 키 없음, 장당 약 1~3s) — 스킬 20개
+| 스킬 | 기술 | 상태 |
+|---|---|---|
+| gsap-web | GSAP 타임라인·SplitText | 렌더 완료 |
+| threejs-animation | Three.js WebGL | 렌더 완료 |
+| lower-thirds | 캔버스(스킬 자체 템플릿) | 렌더 완료 (iArt `lower-thirds` 두 팩에 같은 이름: tiktok 팩 항목은 동일 이미지 재사용 가능) |
+| 60fps-animation, page-transition-animation, accessible-animation, micro-interaction, glassmorphism, svg-animation, ascii-animation | CSS/GSAP/SVG/캔버스 | 소스 HTML만 쓰면 됨 |
+| lottie-animation | lottie-web + 가상 Lottie JSON | 가상 JSON 작성 필요 |
+| shader-glsl, particle-system | WebGL/캔버스 | 소스 HTML만 쓰면 됨 |
+| javascript-animation, motion-background, logo-animation, color-motion, shot-composition, animation-principles | 캔버스/CSS/SVG | 소스 HTML만 쓰면 됨 |
+| soundtrack | ffmpeg로 합성음 스펙트로그램/파형 | 부분적(악보 도식 대신 파형 이미지) |
+
+## B. 준비 후 렌더 가능 (키 없음) — 스킬 26개
+- Remotion(`npm i remotion @remotion/cli`, 첫 실행 때 Chrome Headless Shell 약 100MB 내려받음, `remotion still` 로 프레임 1장, 추정 장당 5~20s): short-form-video, caption-animation, countdown-video, text-message-animation, audiogram, youtube-intro-outro, product-demo-video, promo-video, photo-slideshow, ad-creative-video, launch-video, testimonial-video, chart-animation, animated-infographic, presentation-video, diagram-animation, explainer-video, isometric-animation, repo-launch-video, whiteboard-animation, wrapped-video, map-animation, remotion-video, beat-sync-editing, kinetic-typography (25개). 음성·전사(TTS/Whisper) 부분은 건너뛰고 화면만 렌더한다.
+- Manim(`pip install manim` + cairo/pango, 수식은 LaTeX 필요, 추정 장면당 10~60s): manim (1개).
+
+## C. 렌더 불가 → SVG 유지 — 스킬 10개
+after-effects(AE 필요), motion-art-direction, creative-brief, motion-pricing, client-revisions, video-delivery-specs, brand-motion-guidelines(영상이 아닌 문서형 스킬), generative-illustration(OpenRouter/Replicate/Gemini 키), talking-head(ElevenLabs 키 + 인물 사진), talking-head-b-roll(ElevenLabs/Whisper 키).
+대안: 문서형 5개는 HTML로 문서 목업을 그려 스크린샷을 찍을 수 있으나 "스킬 결과물"은 아니다. talking-head 계열은 업스트림(MIT) `examples/**/poster.jpg`, `sheet.jpg` 재사용을 검토.
+
+## 저장소 29종
+| 구분 | 저장소 |
+|---|---|
+| 지금 렌더 가능(4) | gsap-skills, lucsdevgg/motion, video-3d-skill(Three.js 부분), astudio-motion(웹 부분) |
+| 준비 후 렌더(18) | remotion-dev/skills, claude-code-plugin, hyperframes, motion-design-skill(Lottie), agents-video-editing-skills, animation-skills, Motion-studios, claude-video-skills, motion-canvas-skill, agent-skills-motion-video, MotionLoom, script-to-motion, manim-skill, animate-anything, video-skills(Revideo), agent-video-toolkit, blender-animation-skill, motion-tools-and-skills (Blender 두 개는 Blender 설치 필요, 가장 무거움) |
+| 렌더 불가(7) | awesome-agent-video, awesome-motion-design-agent-skills(목록), manim-mcp(서버+RAG), motion-studio EffectCraft/AE/Premiere, ReelSyntax, Frame Lens, KinoCut(MCP/편집기 연동) → SVG 유지 또는 GitHub 소셜 미리보기 카드 |
+
+## 권장 순서
+1. A 17개 추가(소스 HTML만 작성): `scripts/skill-thumbs/src/`에 HTML, `render.mjs` 의 `JOBS` 에 한 줄, `motionThumbs.ts` 에 키 추가.
+2. B 의 Remotion 25개: 공통 프로젝트 하나(`npm i --no-save` 로 저장소 밖 또는 `scripts/` 하위)에 컴포지션 25개, 첫 설치 비용 후 장당 수 초~수십 초.
+3. manim 1개와 Blender 저장소 2개는 설치 비용이 커서 마지막 또는 SVG 유지.
+4. C 는 SVG 유지.

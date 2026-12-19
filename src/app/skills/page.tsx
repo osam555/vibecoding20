@@ -6,6 +6,8 @@ import MotionSkillThumb from "@/components/MotionSkillThumb";
 import { MOTION_REPO_CATEGORIES, MOTION_REPO_COUNT } from "@/content/motionRepos";
 import MotionRepoThumb from "@/components/MotionRepoThumb";
 import PackShowcase from "@/components/PackShowcase";
+import SkillThumb from "@/components/SkillThumb";
+import { renderedThumbSrc } from "@/content/motionThumbs";
 
 export const metadata: Metadata = {
   title: "모션 그래픽 스킬",
@@ -156,7 +158,7 @@ export default async function SkillsPage({
                       npx skills add iart-ai/{pack.slug}
                     </code>
                   </p>
-                  <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면이고, 스킬 썸네일은 실제 화면이 아니라 각 스킬이 하는 일을 도식화한 그림입니다(스킬마다 다른 그림).</p>
+                  <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면입니다. 스킬 썸네일은 실제로 렌더한 화면(일부)이거나, 아직 렌더하지 못한 스킬은 하는 일을 도식화한 그림입니다.</p>
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -166,7 +168,17 @@ export default async function SkillsPage({
                     className="overflow-hidden rounded-xl border border-line bg-card"
                   >
                     <div className="aspect-[8/3] w-full overflow-hidden bg-slate-900">
-                      <MotionSkillThumb packSlug={pack.slug} packTitle={pack.title} name={s.name} />
+                      {(() => {
+                        const svg = <MotionSkillThumb packSlug={pack.slug} packTitle={pack.title} name={s.name} />;
+                        const rendered = renderedThumbSrc(pack.slug, s.name);
+                        return rendered ? (
+                          <SkillThumb src={rendered} alt={`${s.name} 실제 렌더 화면`}>
+                            {svg}
+                          </SkillThumb>
+                        ) : (
+                          svg
+                        );
+                      })()}
                     </div>
                     <div className="p-5">
                       <h3 className="font-mono text-[15px] font-bold">{s.name}</h3>

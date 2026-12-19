@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>gsap-web sample</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;900&display=block">
+<style>
+  html,body{margin:0;width:1600px;height:600px;overflow:hidden;background:#0b0f1a;font-family:"Noto Sans KR",sans-serif;color:#fff}
+  .stage{position:relative;width:1600px;height:600px;background:radial-gradient(900px 500px at 78% 20%,#3b2a8a 0%,transparent 70%),radial-gradient(700px 400px at 10% 100%,#0f766e 0%,transparent 70%),#0b0f1a}
+  h1{position:absolute;left:96px;top:110px;margin:0;font-size:128px;line-height:1.05;font-weight:900;letter-spacing:-2px}
+  h1 .accent{color:#7ef0c4}
+  p{position:absolute;left:100px;top:432px;margin:0;font-size:40px;font-weight:500;color:#c7d2fe;opacity:0}
+  .track{position:absolute;left:96px;right:96px;bottom:56px;height:10px;border-radius:6px;background:#ffffff22}
+  .bar{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#7ef0c4,#a78bfa);transform-origin:left;transform:scaleX(0)}
+  .dot{position:absolute;bottom:44px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ffffff33;left:96px}
+  .chip{position:absolute;right:96px;top:64px;padding:10px 22px;border-radius:999px;background:#ffffff1c;border:2px solid #ffffff44;font:700 28px "Noto Sans KR";opacity:0}
+  .card{position:absolute;right:120px;top:200px;width:300px;height:200px;border-radius:28px;background:linear-gradient(135deg,#a78bfa,#7ef0c4);opacity:0;transform:rotate(-8deg)}
+</style></head>
+<body><div class="stage">
+  <div class="chip">ScrollTrigger · scrub</div>
+  <h1 id="title">스크롤에 맞춰<br><span class="accent">움직이는 글자</span></h1>
+  <p id="sub">GSAP 타임라인 · SplitText · Flip</p>
+  <div class="card"></div>
+  <div class="track"><div class="bar"></div></div><div class="dot"></div>
+</div>
+<script type="module">
+import { gsap } from "/node_modules/gsap/index.js";
+import { SplitText } from "/node_modules/gsap/SplitText.js";
+gsap.registerPlugin(SplitText);
+await document.fonts.load('900 40px "Noto Sans KR"'); await document.fonts.load('500 40px "Noto Sans KR"');
+const split = new SplitText("#title", { type: "chars" });
+const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+tl.from(split.chars, { yPercent: 110, opacity: 0, rotate: 8, stagger: 0.035, duration: 0.7 }, 0)
+  .to(".chip", { opacity: 1, duration: 0.4 }, 0.2)
+  .to("#sub", { opacity: 1, x: 0, duration: 0.5 }, 0.9)
+  .to(".card", { opacity: 1, rotate: 6, x: -30, duration: 0.9, ease: "back.out(1.6)" }, 0.7)
+  .to(".bar", { scaleX: 1, duration: 1.6, ease: "none" }, 0);
+tl.to(".dot", { x: 1296, duration: 1.6, ease: "none" }, 0);
+window.seek = (sec) => { tl.time(sec); };
+window.duration = tl.duration();
+window.ready = true;
+</script></body></html>
