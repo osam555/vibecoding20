@@ -41,7 +41,6 @@ export const COURSES: Course[] = [
     relatedSkills: [
       "prompt-writing",
       "permissions-and-safety",
-      "one-slice-loop",
       "error-debugging",
     ],
   },
