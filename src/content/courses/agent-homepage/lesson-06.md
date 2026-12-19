@@ -1,70 +1,82 @@
 ---
 number: 6
-title: STEP 4 · Vercel로 인터넷에 올리기(배포)
-subtitle: Vercel에서 내 GitHub 저장소를 가져와 Deploy 버튼 한 번, 그리고 내 주소를 열어요
-goal: Vercel에서 GitHub 저장소를 Import하고 Deploy를 눌러, 내 vercel.app 주소를 브라우저와 휴대폰에서 확인합니다.
-minutes: 25
-part: 3부 · 인터넷에 올리기
+title: STEP 4 · 고칠 일이 생기면?
+subtitle: 에이전트에게 수정 요청 → 고친 파일 다시 받기 → Vercel 프로젝트에 다시 끌어다 놓기(재배포)
+goal: 고친 파일을 같은 Vercel 프로젝트에 다시 끌어다 놓아(재배포), 내 주소에 고친 내용이 반영되는 것을 확인하고 오늘의 실습 목표(내 웹 주소 하나)를 확인합니다.
+minutes: 20
+part: 4부 · 고치고 막히면
 ---
 
 | 구분 | 내용 |
 |---|---|
-| **할 일** | Vercel에서 GitHub 저장소를 가져와(Import) Deploy를 누르고, 내 주소를 연다 |
-| **예상 소요 시간** | 25분 |
-| **완료 확인 체크** | `https://내이름.vercel.app` 주소가 열리고, 휴대폰에서도 보인다 |
+| **할 일** | 에이전트에게 수정을 부탁하고 → 고친 파일을 다시 받아 → 같은 Vercel 프로젝트에 다시 끌어다 놓기(재배포) |
+| **예상 소요 시간** | 20분 |
+| **완료 확인 체크** | 고친 내용이 내 `vercel.app` 주소에 다시 배포된 뒤 1~2분 안에 반영됐다 |
 
-## Vercel이 하는 일
+## 한 줄 요약
 
-- **Vercel**은 GitHub 보관함에서 내 홈페이지를 가져가 **인터넷 주소**로 열어 주는 곳이에요.
-- 이렇게 인터넷에 올리는 일을 **배포(deploy)**라고 해요. 배포가 끝나면 `https://저장소이름.vercel.app` 같은 주소가 생겨요.
-- 무료 **Hobby** 플랜으로 시작할 수 있어요. 개인·비상업 용도이고, 사업용은 요금제를 확인해요(2강).
+> **에이전트에게 수정 요청 → 고친 파일 다시 받기 → Vercel 프로젝트에 다시 끌어다 놓기(재배포) → 주소 새로고침**
 
-## 1단계. Vercel 열고 GitHub로 로그인
+한 번 만들어 둔 프로젝트가 있으면 그다음부터는 이 순서만 반복하면 돼요. 주소는 그대로예요.
 
-1. 브라우저에서 **vercel.com** 을 열어요.
-2. **Sign Up**(또는 **Log In**) → **Continue with GitHub**를 눌러요.
-3. GitHub 로그인 화면이 나오면 내 계정으로 로그인하고 **Authorize**(허용)를 눌러요.
+## 1단계. 에이전트에게 수정 부탁하기
 
-## 2단계. 새 프로젝트 만들기 → 저장소 가져오기
+- 새로 만들 필요 없이 **예전 대화**(홈페이지를 만든 대화)에 이어서 말해요. 대화를 잃어버렸다면 "전에 만든 내 홈페이지를 불러와서 고쳐 줘"라고 말해요.
+- 아래처럼 말하면 돼요. `[ ]` 안만 바꿔요.
 
-1. Vercel 위쪽의 **Add New…** → **Project**를 눌러요.
-2. **Import Git Repository** 칸에 STEP 3의 저장소가 보이면 **Import**를 눌러요.
-3. 저장소가 안 보이면 같은 칸 아래의 **Adjust GitHub App Permissions**(또는 **Configure GitHub App**) → 내 저장소에 접근 허용 → Vercel로 돌아와 새로고침해요.
+<div class="prompt-box not-prose" data-prompt="6-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 6-1</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋';1500})})" title="복사">📋</button></div>
+<div class="prompt-box-body">
 
-## 3단계. 설정 확인하고 Deploy 누르기
+내 홈페이지를 이렇게 고쳐줘: [바꿀 내용 — 예: 메뉴에 "신메뉴 말차 라떼 5,500원" 한 줄 추가]  
+고친 다음, Vercel에 다시 올릴 수 있게 폴더(또는 zip 파일)로 다시 정리해서 내려받을 수 있게 보내줘. 나머지는 그대로 둬.  
 
-1. **Project Name**: 주소에 쓰일 이름이에요. 그대로 쓰면 `저장소이름.vercel.app`이 돼요. 바꾸고 싶으면 영문 소문자·숫자·하이픈으로 적어요(예: `dalkom-bakery`).
-2. **Framework Preset** 등 나머지 설정은 대부분 자동으로 잡혀요. 그대로 둬요.
-3. **Deploy** 버튼을 눌러요.
-4. 빌드·배포가 진행돼요. 1~3분 걸리고, "Congratulations" 같은 축하 화면이 나오면 끝이에요.
+</div>
+</div>
 
-## 4단계. 내 주소 확인하기
+## 2단계. 고친 파일 다시 받기
 
-1. 화면에 나온 주소(예: `https://dalkom-bakery.vercel.app`)를 눌러요.
-2. 내 홈페이지가 뜨나요? 제목, 소개, 섹션, 연락처가 다 보이는지 봐요.
-3. **휴대폰**에서도 같은 주소를 열어 봐요. 글자가 작지 않고 버튼·메뉴가 잘 눌리나요?
-4. 가족·친구에게 링크를 보내 한 번 열어 보게 해요. (같은 와이파이가 아니어도 열려야 정상이에요.)
+- 에이전트가 고친 홈페이지를 **폴더 또는 zip 파일**로 다시 보내 줘요. 내 컴퓨터로 내려받아요.
+- STEP 3에서 올린 것과 **같은 폴더 구조**인지 확인해요. 맨 위에 `index.html`이 있어야 해요.
+- 앱마다 내려받는 버튼 이름이 달라요(다운로드, 저장, 내보내기 등). 헷갈리면 에이전트에게 "내려받는 방법을 다시 알려줘"라고 해요.
 
-## 도메인은 필요할 때만
+## 3단계. Vercel 프로젝트에 다시 끌어다 놓기(재배포)
 
-- `vercel.app` 주소로도 홈페이지는 충분히 열려요. 도메인은 **필수가 아니에요**.
-- 내 도메인(예: `mybakery.com`)이 이미 있다면: Vercel 프로젝트 → **Settings → Domains** → 도메인 추가 → 안내대로 DNS 설정을 해요. 처음이면 나중에 해도 돼요. ([도메인 기초](/basics/domain-basics))
-- 도메인은 보통 별도로 사야 하고 비용이 들어요. 지금은 건너뛰어도 돼요.
+1. **vercel.com** 에 로그인해요.
+2. 대시보드에서 STEP 3에서 만든 **내 프로젝트**(예: `dalkom-bakery`)를 눌러 열어요.
+3. 새로 받은 **폴더(또는 zip 파일)** 를 프로젝트 화면에 **끌어다 놓아요**. 같은 프로젝트의 새 버전(프로덕션 배포)이 만들어져요.
+4. 프로젝트의 **Deployments** 탭을 보면 제일 위에 새 배포가 **Building → Ready**로 바뀌어요. 보통 1~2분이면 끝나요.
+5. 끝난 뒤 `https://내이름.vercel.app` 을 **새로고침**하면 고친 내용이 보여요. 휴대폰은 브라우저 탭을 닫았다가 다시 열어 보세요.
 
-## 배포가 실패하면
+> ⚠️ **vercel.com/drop 페이지에 다시 끌어다 놓으면 새 프로젝트(새 주소)가 만들어져요.** 고칠 때는 꼭 **내 프로젝트 화면**에 끌어다 놓으세요.
 
-- 빨간 화면이나 "Error"가 나오면, 화면의 오류 문장을 복사해 에이전트에게 "이 오류가 났어. 고쳐 줘"라고 보내요.
-- 파일이 한 개짜리 `index.html`이면 대부분 첫 배포에서 성공해요.
-- 자세한 순서: [배포 후 확인과 흔한 실패](/basics/deploy-troubleshooting)
+## 4단계. 바로 안 보이면
+
+1. 새로고침을 한 번 더, 휴대폰은 탭을 닫았다가 다시 열어요.
+2. Vercel의 Deployments에서 제일 위 배포가 **Ready**이고 **Current** 표시가 붙었는지 봐요.
+3. 에이전트가 고친 파일을 제대로 다시 줬는지, 그 파일을 내 프로젝트에 끌어다 놓았는지 확인해요.
+4. 주소가 내가 만든 것과 다르면 새 프로젝트에 올라간 것이에요. 대시보드에서 **내 프로젝트**를 열어 다시 끌어다 놓아요.
+5. 그래도 안 바뀌면 몇 분 더 기다렸다가 확인해요. 급하면 에이전트에게 "Vercel에 새 배포가 됐는지 확인해 줘"라고 물어봐요.
+
+> 💡 **에이전트에게 다시 올리기까지 맡기기** — 쓰고 있는 에이전트 앱이 터미널까지 다룰 수 있다면, "고친 다음 Vercel에 다시 올려줘"라고 한 번에 부탁할 수도 있어요. 되지 않으면 위처럼 파일로 받아 끌어다 놓으세요.
+
+## 수업 후 체크리스트 — 오늘의 실습 목표
+
+오늘 수업이 끝나면, 아래 **내 소개·가게·모임·서비스 중 하나**의 실제 웹 주소를 손에 들고 끝내요. (해당하는 것 하나에만 체크!)
+
+- [ ] **내 소개** 홈페이지 주소: `https://__________.vercel.app`
+- [ ] **가게** 홈페이지 주소: `https://__________.vercel.app`
+- [ ] **모임** 홈페이지 주소: `https://__________.vercel.app`
+- [ ] **서비스** 홈페이지 주소: `https://__________.vercel.app`
 
 ::: practice
-- [ ] Vercel에 GitHub 계정으로 로그인했다
-- [ ] Add New → Project에서 내 저장소를 Import했다
-- [ ] Deploy를 눌러 배포가 끝난 것을 봤다
-- [ ] `https://내이름.vercel.app` 주소를 브라우저와 휴대폰에서 열었다
-- [ ] 내 홈페이지 주소를 메모해 두었다
+- [ ] 에이전트에게 수정 요청을 보내고 고친 파일을 다시 받았다
+- [ ] Vercel 프로젝트에 다시 끌어다 놓았다(재배포)
+- [ ] Vercel Deployments에서 새 배포가 Ready가 된 것을 봤다
+- [ ] 내 `vercel.app` 주소에서 고친 내용이 반영된 것을 확인했다
+- [ ] 내 소개·가게·모임·서비스 중 하나의 실제 웹 주소를 손에 들었다
 :::
 
 ---
 
-<small>출처(확인일 2026-12-19): [vercel.com/docs — 깃 연동](https://vercel.com/docs/git) · [Hobby 플랜](https://vercel.com/docs/plans/hobby) · [도메인](https://vercel.com/docs/domains/working-with-domains/add-a-domain). 대시보드 버튼 이름은 바뀔 수 있어요.</small>
+<small>드롭으로 만든 Vercel 프로젝트는 폴더를 다시 끌어다 놓아야 새 버전이 배포돼요(확인일 2026-12-19). 더 읽기: [버셀 기초](/basics/vercel-basics) · [도메인 기초](/basics/domain-basics)</small>
