@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { loadCollection, SKILL_CATEGORIES, type Skill } from "@/lib/content";
 import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
 import MotionSkillThumb from "@/components/MotionSkillThumb";
 import { MOTION_REPO_CATEGORIES, MOTION_REPO_COUNT } from "@/content/motionRepos";
 import MotionRepoThumb from "@/components/MotionRepoThumb";
+import PackShowcase from "@/components/PackShowcase";
 
 export const metadata: Metadata = {
   title: "모션 그래픽 스킬",
@@ -111,10 +111,10 @@ export default async function SkillsPage({
             <section key={cat.slug} id={`motion-${cat.slug}`}>
               <h2 className="mb-1 text-lg font-black">{cat.title} <span className="text-xs font-normal text-muted">{cat.items.length}종</span></h2>
               <p className="mb-4 text-sm text-muted">{cat.subtitle}</p>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {cat.items.map((item) => (
                   <article key={item.repo} className="overflow-hidden rounded-xl border border-line bg-card">
-                    <a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener noreferrer" className="block aspect-video w-full overflow-hidden" aria-label={`${item.name} GitHub 열기`}>
+                    <a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener noreferrer" className="block aspect-[8/3] w-full overflow-hidden bg-slate-900 outline-offset-[-3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" aria-label={`${item.name} GitHub 열기`}>
                       <MotionRepoThumb name={item.name} repo={item.repo} motif={item.motif} category={cat.title} />
                     </a>
                     <div className="p-5">
@@ -141,13 +141,7 @@ export default async function SkillsPage({
                   className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-line bg-card sm:w-64"
                   aria-label={`${pack.title} 실제 화면, iArt 저장소 열기`}
                 >
-                  <Image
-                    src={`https://raw.githubusercontent.com/iart-ai/${pack.slug}/main/showcase.gif`}
-                    alt={`${pack.title} 실제 화면`}
-                    fill
-                    sizes="(min-width: 640px) 256px, 100vw"
-                    className="object-cover"
-                  />
+                  <PackShowcase slug={pack.slug} title={pack.title} />
                 </a>
                 <div>
                   <h2 className="mb-1 flex flex-wrap items-baseline gap-2 text-lg font-black">
@@ -165,13 +159,13 @@ export default async function SkillsPage({
                   <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면이고, 스킬 썸네일은 실제 화면이 아니라 각 스킬이 하는 일을 도식화한 그림입니다(스킬마다 다른 그림).</p>
                 </div>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {pack.skills.map((s) => (
                   <article
                     key={`${pack.slug}-${s.name}`}
                     className="overflow-hidden rounded-xl border border-line bg-card"
                   >
-                    <div className="aspect-video w-full overflow-hidden">
+                    <div className="aspect-[8/3] w-full overflow-hidden bg-slate-900">
                       <MotionSkillThumb packSlug={pack.slug} packTitle={pack.title} name={s.name} />
                     </div>
                     <div className="p-5">

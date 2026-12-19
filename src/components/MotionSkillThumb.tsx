@@ -97,7 +97,7 @@ export default function MotionSkillThumb({ packSlug, packTitle, name }: Props) {
       case "wrapped":
         return (<g><rect x="150" y="12" width="100" height="126" rx="14" fill="#0b0f1a" stroke={c1} strokeWidth="3" /><text x="200" y="48" textAnchor="middle" fontSize="20" fontWeight="900" fill="#fff">2026</text><text x="200" y="64" textAnchor="middle" fontSize="9" fontWeight="800" fill={soft}>WRAPPED</text>{[0, 1, 2, 3].map((i) => (<rect key={i} x={166 + i * 20} y={124 - (24 + bars[i])} width="14" height={24 + bars[i]} rx="4" fill={i % 2 ? c2 : c1} />))}</g>);
       case "captions":
-        return (<g>{["오늘", "핵심은", "이것"].map((w, i) => (<g key={w}><rect x={78 + i * 86} y="92" width="74" height="34" rx="8" fill={i === 1 ? c1 : "#ffffff22"} /><text x={115 + i * 86} y="115" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{w}</text></g>))}<rect x="60" y="34" width="280" height="8" rx="4" fill="#ffffff33" /><rect x="60" y="34" width="170" height="8" rx="4" fill={c2} /></g>);
+        return (<g>{["오늘", "핵심은", "이것"].map((w, i) => (<g key={w}><rect x={78 + i * 86} y="72" width="74" height="34" rx="8" fill={i === 1 ? c1 : "#ffffff22"} /><text x={115 + i * 86} y="95" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{w}</text></g>))}<rect x="60" y="34" width="280" height="8" rx="4" fill="#ffffff33" /><rect x="60" y="34" width="170" height="8" rx="4" fill={c2} /></g>);
       case "countdown":
         return (<g><circle cx="200" cy="74" r="52" fill="none" stroke={c1} strokeWidth="7" strokeDasharray="245 82" strokeLinecap="round" transform="rotate(-90 200 74)" /><text x="200" y="92" textAnchor="middle" fontSize="46" fontWeight="900" fill="#fff">03</text></g>);
       case "lower":
