@@ -4,10 +4,12 @@ import Link from "next/link";
 import { loadCollection, SKILL_CATEGORIES, type Skill } from "@/lib/content";
 import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
 import MotionSkillThumb from "@/components/MotionSkillThumb";
+import { MOTION_REPO_CATEGORIES, MOTION_REPO_COUNT } from "@/content/motionRepos";
+import MotionRepoThumb from "@/components/MotionRepoThumb";
 
 export const metadata: Metadata = {
   title: "모션 그래픽 스킬",
-  description: "모션 그래픽 스킬 56개와 AI 코딩 도구 실전 가이드",
+  description: "모션 그래픽 스킬 85개(iArt 56개와 영상 에이전트 스킬 29종)와 AI 코딩 도구 실전 가이드",
 };
 
 const TABS = [
@@ -43,7 +45,7 @@ export default async function SkillsPage({
           >
             {t.label}
             {t.key === "motion" && (
-              <span className="ml-2 text-xs font-bold text-muted">{MOTION_SKILL_COUNT}개</span>
+              <span className="ml-2 text-xs font-bold text-muted">{MOTION_SKILL_COUNT + MOTION_REPO_COUNT}개</span>
             )}
             {t.key === "other" && (
               <span className="ml-2 text-xs font-bold text-muted">{skills.length}편</span>
@@ -55,7 +57,7 @@ export default async function SkillsPage({
       {active === "motion" ? (
         <div className="space-y-14">
           <section className="rounded-xl border border-line bg-card p-5">
-            <h2 className="font-black">모션 그래픽 스킬 {MOTION_SKILL_COUNT}개 · {MOTION_PACKS.length}개 팩</h2>
+            <h2 className="font-black">모션 그래픽 스킬 {MOTION_SKILL_COUNT + MOTION_REPO_COUNT}개 · iArt {MOTION_SKILL_COUNT}개 + 영상 에이전트 스킬 {MOTION_REPO_COUNT}종</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               AI 코딩 에이전트에게 모션 그래픽·애니메이션·영상 제작을 가르치는 오픈소스 스킬 모음입니다.
               필요한 팩만 골라 설치하면 됩니다. Claude Code, Cursor, Codex 등에서 쓸 수 있고 MIT 라이선스입니다.
@@ -100,6 +102,35 @@ export default async function SkillsPage({
             </p>
           </section>
 
+
+          <section>
+            <h2 className="text-xl font-black">🎬 모션 그래픽 · 영상 에이전트 스킬 전체 모음 {MOTION_REPO_COUNT}종</h2>
+            <p className="mt-2 text-sm text-muted">2026-12-19 기준 GitHub 공식/유명 저장소입니다. 분류별로 골라 GitHub에서 설치·사용법을 확인하세요.</p>
+          </section>
+          {MOTION_REPO_CATEGORIES.map((cat) => (
+            <section key={cat.slug} id={`motion-${cat.slug}`}>
+              <h2 className="mb-1 text-lg font-black">{cat.title} <span className="text-xs font-normal text-muted">{cat.items.length}종</span></h2>
+              <p className="mb-4 text-sm text-muted">{cat.subtitle}</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {cat.items.map((item) => (
+                  <article key={item.repo} className="overflow-hidden rounded-xl border border-line bg-card">
+                    <a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener noreferrer" className="block aspect-video w-full overflow-hidden" aria-label={`${item.name} GitHub 열기`}>
+                      <MotionRepoThumb name={item.name} repo={item.repo} motif={item.motif} category={cat.title} />
+                    </a>
+                    <div className="p-5">
+                      <h3 className="font-bold"><a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">{item.name}</a></h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.desc}</p>
+                      <p className="mt-3 text-xs font-bold text-accent">{item.note}</p>
+                      <p className="mt-2 font-mono text-xs text-muted">github.com/{item.repo}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+          <section>
+            <h2 className="text-xl font-black">iArt 모션 그래픽 스킬 {MOTION_SKILL_COUNT}개 · {MOTION_PACKS.length}개 팩</h2>
+          </section>
           {MOTION_PACKS.map((pack) => (
             <section key={pack.slug} id={pack.slug}>
               <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start">
