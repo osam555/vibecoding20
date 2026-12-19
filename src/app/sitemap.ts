@@ -7,7 +7,7 @@ import { GATED_PATHS } from "@/lib/gate";
 const BASE = "https://vibecoding20.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fixed = ["/", "/lectures", "/basics", "/skills", "/ideas", "/tips", "/prompts", "/github", "/github/top100", "/homepage", "/homepage/youngliving", "/homepage/uforia-plus", "/shorts-automation-plan"];
+  const fixed = ["/", "/lectures", "/basics", "/skills", "/ideas", "/tips", "/prompts", "/github", "/github/top100", "/homepage", "/homepage/youngliving", "/homepage/uforia-plus"];
   const dynamic = [
     ...COURSES.map((c) => `/lectures/${c.slug}`),
     ...COURSES.flatMap((c) => getAllLessons(c.slug).map((l) => `/lectures/${c.slug}/${l.slug}`)),
