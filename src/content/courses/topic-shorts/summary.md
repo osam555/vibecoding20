@@ -1,7 +1,13 @@
 ---
 title: 모션그래픽으로 주제에 맞는 쇼츠 만들기 과정 요약
-updated: '2026-10-20'
+updated: '2026-12-19'
 ---
+
+## 원본 영상
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0"><iframe src="https://www.youtube.com/embed/oCRQP5S-900" title="클로드로 만든 모션그래픽 20가지 톤, 전부 코드로 그렸습니다" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+
+원본: [클로드로 만든 모션그래픽 20가지 톤, 전부 코드로 그렸습니다](https://youtu.be/oCRQP5S-900) (Ai-Con Lab)
 
 ## 이 과정에서 만드는 것
 
