@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.punolchi.com", pathname: "/gallery/**" },
       { protocol: "https", hostname: "pmi-korea-leader-club.vercel.app", pathname: "/products/**" },
       { protocol: "https", hostname: "uforia-plus-renewal.vercel.app", pathname: "/og-light-v2.jpg" },
+      { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/iart-ai/**/showcase.gif" },
       { protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/makeupforl.firebasestorage.app/o/**" },
     ],
   },

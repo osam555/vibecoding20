@@ -23,7 +23,7 @@ export default async function SkillPage({ params }: { params: Promise<Params> })
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
-        <Link href="/skills" className="hover:text-foreground">← 바이브 스킬</Link>
+        <Link href="/skills" className="hover:text-foreground">← 스킬</Link>
         <span className="mx-2">·</span>
         <span>{doc.category}</span>
       </nav>

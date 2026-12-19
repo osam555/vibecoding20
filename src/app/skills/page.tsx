@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { loadCollection, SKILL_CATEGORIES, type Skill } from "@/lib/content";
 import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
-  title: "바이브 스킬 · 모션 그래픽",
+  title: "모션 그래픽 스킬",
   description: "모션 그래픽 스킬 56개와 AI 코딩 도구 실전 가이드",
 };
 
@@ -27,7 +28,7 @@ export default async function SkillsPage({
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
         eyebrow="Skills"
-        title="바이브 스킬"
+        title="스킬"
         description="주제별로 나눈 스킬 모음. 메인은 모션 그래픽, 나머지는 기타 스킬에 모았습니다."
       />
 
@@ -106,18 +107,38 @@ export default async function SkillsPage({
 
           {MOTION_PACKS.map((pack) => (
             <section key={pack.slug} id={pack.slug}>
-              <h2 className="mb-1 flex flex-wrap items-baseline gap-2 text-lg font-black">
-                {pack.title}
-                <span className="text-xs font-normal text-muted">
-                  {pack.audience} · 스킬 {pack.skills.length}개
-                </span>
-              </h2>
-              <p className="mb-4 text-sm text-muted">
-                설치:{" "}
-                <code className="rounded bg-card px-2 py-0.5 font-mono text-[13px]">
-                  npx skills add iart-ai/{pack.slug}
-                </code>
-              </p>
+              <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start">
+                <a
+                  href={`https://github.com/iart-ai/${pack.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-line bg-card sm:w-64"
+                  aria-label={`${pack.title} 실제 화면, iArt 저장소 열기`}
+                >
+                  <Image
+                    src={`https://raw.githubusercontent.com/iart-ai/${pack.slug}/main/showcase.gif`}
+                    alt={`${pack.title} 실제 화면`}
+                    fill
+                    sizes="(min-width: 640px) 256px, 100vw"
+                    className="object-cover"
+                  />
+                </a>
+                <div>
+                  <h2 className="mb-1 flex flex-wrap items-baseline gap-2 text-lg font-black">
+                    {pack.title}
+                    <span className="text-xs font-normal text-muted">
+                      {pack.audience} · 스킬 {pack.skills.length}개
+                    </span>
+                  </h2>
+                  <p className="text-sm text-muted">
+                    설치:{" "}
+                    <code className="rounded bg-card px-2 py-0.5 font-mono text-[13px]">
+                      npx skills add iart-ai/{pack.slug}
+                    </code>
+                  </p>
+                  <p className="mt-2 text-xs text-muted">썸네일은 iArt 실제 쇼케이스 화면입니다.</p>
+                </div>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {pack.skills.map((s) => (
                   <article
