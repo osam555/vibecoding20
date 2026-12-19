@@ -11,6 +11,7 @@ export type Course = {
   track?: "pickle-muse" | "vibe" | "video";
   uploadedAt?: string;
   ogImage?: string;
+  youtubeUrl?: string;
   relatedSkills?: readonly string[];
   highlights?: readonly string[];
 };
@@ -21,6 +22,7 @@ export const COURSES: Course[] = [
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "쇼츠 자동화 4개 프로그램 기획",
     tagline: "쇼츠 헌터부터 자동 업로드까지, 순서대로 만드는 자동화 프로그램 기획서",
     description:
@@ -44,6 +46,7 @@ export const COURSES: Course[] = [
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/TTYu6Bma7JQ/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/TTYu6Bma7JQ",
     title: "피클로 1인 AI 비서 팀 운영하기",
     tagline: "스마트폰과 말만으로 조사·글·이미지·발행을 맡기고, 자율성 설정과 운영 가이드로 팀처럼 굴리기",
     description:
@@ -77,6 +80,7 @@ export const COURSES: Course[] = [
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "해외 쇼츠 재가공 자동화",
     tagline: "검증된 해외 짧은 영상 소재를 한국 쇼츠·일본 쇼츠·인스타 캐러셀로 재가공하기",
     description:
@@ -103,6 +107,7 @@ export const COURSES: Course[] = [
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/muPWZzkaKPk/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/muPWZzkaKPk",
     title: "Muse 스킬로 프롬프트 저장하기",
     tagline: "잘 만든 프롬프트를 매번 다시 쓰지 않고, 단축키로 불러 같은 형식으로 실행하기",
     description:
@@ -129,6 +134,7 @@ export const COURSES: Course[] = [
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/QKb0kzep5FM/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/QKb0kzep5FM",
     title: "뮤즈로 인스타 자동화",
     tagline: "메타 AI 비서 뮤즈로 인스타 릴스·캐러셀을 만들고 업로드까지 자동화하기",
     description:

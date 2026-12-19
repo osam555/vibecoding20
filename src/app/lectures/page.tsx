@@ -83,7 +83,7 @@ export default async function LecturesPage({
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader eyebrow="Courses" title="강좌" description={active.description} />
-      <nav aria-label="강좌 분류" className="mb-8 flex flex-wrap gap-2">
+      <nav aria-label="강좌 분류" className="mb-8 flex flex-wrap gap-3">
         {TABS.map((t) => {
           const isActive = t.id === activeTab;
           return (
@@ -93,8 +93,8 @@ export default async function LecturesPage({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "rounded-full bg-accent px-4 py-2 text-sm font-bold text-white"
-                  : "rounded-full border border-line bg-card px-4 py-2 text-sm font-bold text-muted transition hover:border-accent hover:text-accent"
+                  ? "rounded-full bg-accent px-6 py-3.5 text-lg font-black text-white"
+                  : "rounded-full border border-line bg-card px-6 py-3.5 text-lg font-black text-muted transition hover:border-accent hover:text-accent"
               }
             >
               {t.label} <span className="opacity-80">{counts[t.id]}개</span>
