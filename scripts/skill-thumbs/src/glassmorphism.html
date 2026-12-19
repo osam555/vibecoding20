@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>glassmorphism</title><style>
+body{background:#0a0820}
+.b{position:absolute;border-radius:50%;filter:blur(2px)}
+.glass{position:absolute;left:380px;top:120px;width:840px;height:360px;border-radius:40px;background:linear-gradient(135deg,#ffffff40,#ffffff12);backdrop-filter:blur(26px) saturate(1.5);border:1.5px solid #ffffff66;box-shadow:inset 0 1px 0 #ffffffaa,inset 0 -1px 0 #ffffff22,0 30px 80px #0007}
+.glass:before{content:"";position:absolute;inset:0;border-radius:40px;background:linear-gradient(115deg,transparent 30%,#ffffff55 45%,transparent 60%);opacity:.5}
+.glass h2{position:absolute;left:56px;top:50px;margin:0;font:900 72px "Noto Sans KR"}
+.glass p{position:absolute;left:58px;top:160px;margin:0;font:500 30px "Noto Sans KR";color:#ffffffcc}
+.chip{position:absolute;left:58px;bottom:44px;padding:12px 28px;border-radius:999px;background:#ffffff33;border:1px solid #ffffff66;font:700 26px "Noto Sans KR"}
+</style></head><body><div class="stage">
+<div class="b" style="left:260px;top:60px;width:340px;height:340px;background:radial-gradient(circle at 30% 30%,#f472b6,#be185d)"></div>
+<div class="b" style="left:980px;top:260px;width:400px;height:400px;background:radial-gradient(circle at 30% 30%,#38bdf8,#4f46e5)"></div>
+<div class="b" style="left:720px;top:-90px;width:260px;height:260px;background:radial-gradient(circle at 30% 30%,#fbbf24,#ea580c)"></div>
+<div class="glass"><h2>반투명 유리 패널</h2><p>blur · 가장자리 하이라이트 · 빛 반사</p><span class="chip">backdrop-filter: blur(26px)</span></div></div><script src="/_base.js"></script></body></html>

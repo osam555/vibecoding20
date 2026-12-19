@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>accessible-animation</title><style>
+body{background:#0b1020}
+.half{position:absolute;top:110px;width:680px;height:400px;border-radius:26px;background:#111a33;border:2px solid #ffffff22;overflow:hidden}
+.l{left:56px}.r{right:56px}
+.half h3{margin:22px 28px;font:900 36px "Noto Sans KR"}.half h3 small{display:block;font:500 22px monospace;color:#93c5fd;margin-top:6px}
+.ball{position:absolute;width:70px;height:70px;border-radius:50%;background:#f472b6;left:80px;top:200px;animation:bounce 1.4s cubic-bezier(.3,0,.7,1) infinite}
+.ball.t1{opacity:.18;animation-delay:-.1s}.ball.t2{opacity:.35;animation-delay:-.05s}
+@keyframes bounce{0%,100%{transform:translate(0,0) scale(1.1,.9)}25%{transform:translate(200px,-120px)}50%{transform:translate(400px,0) scale(1.1,.9)}75%{transform:translate(200px,-120px)}}
+.dot{position:absolute;width:70px;height:70px;border-radius:50%;background:#4ade80;left:300px;top:200px;animation:fade 1.4s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:.25}50%{opacity:1}}
+.badge{position:absolute;left:28px;bottom:24px;padding:8px 18px;border-radius:999px;font:700 22px monospace;background:#ffffff1c}
+.ok{color:#86efac}.no{color:#fda4af}
+</style></head><body><div class="stage"><div class="tag"><b>prefers-reduced-motion</b> 단계별 축소</div>
+<div class="half l"><h3>전체 모션<small>no-preference</small></h3><div class="ball t1"></div><div class="ball t2"></div><div class="ball"></div><span class="badge no">이동 + 스케일</span></div>
+<div class="half r"><h3>움직임 줄이기<small>@media (prefers-reduced-motion: reduce)</small></h3><div class="dot"></div><span class="badge ok">이동 제거 · 페이드만</span></div></div><script src="/_base.js"></script></body></html>

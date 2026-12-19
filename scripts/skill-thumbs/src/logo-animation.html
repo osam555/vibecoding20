@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>logo-animation</title><style>body{background:radial-gradient(800px 500px at 50% 50%,#1e1b4b,#070812 70%)}
+.wrap{position:absolute;left:0;top:0;width:1600px;height:600px;display:grid;place-items:center}
+svg{width:900px;height:420px;overflow:visible}
+#mark{stroke-dasharray:1;animation:draw 3s ease-in-out infinite both}
+@keyframes draw{0%{stroke-dashoffset:1}30%,100%{stroke-dashoffset:0}}
+#core{transform-box:fill-box;transform-origin:center;animation:pop 3s cubic-bezier(.3,1.6,.5,1) infinite both}
+@keyframes pop{0%,22%{transform:scale(0)}40%,100%{transform:scale(1)}}
+#rings circle{transform-box:fill-box;transform-origin:center;animation:ring 3s cubic-bezier(.16,1,.3,1) infinite both}
+#rings circle:nth-child(2){animation-delay:.12s}
+@keyframes ring{0%,25%{transform:scale(.2);opacity:0}60%,100%{transform:scale(1);opacity:var(--o)}}
+#name{animation:nm 3s ease-out infinite both}
+@keyframes nm{0%,35%{opacity:0;transform:translateY(40px)}60%,100%{opacity:1;transform:translateY(0)}}</style></head><body><div class="stage"><div class="tag"><b>로고 공개</b> · 스팅어 · 로더</div><div class="wrap">
+<svg viewBox="0 0 900 420"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7ef0c4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<g id="rings" fill="none" stroke="url(#g)" stroke-width="4" transform="translate(450 190)"><circle r="150" style="--o:.25"/><circle r="190" style="--o:.15"/></g>
+<path id="mark" d="M450 60 L560 250 L340 250 Z" fill="none" stroke="url(#g)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
+<circle id="core" cx="450" cy="190" r="26" fill="#fff"/>
+<text id="name" x="450" y="360" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="72" fill="#fff" letter-spacing="14">VIBE SCHOOL</text></svg></div></div>
+<script src="/_base.js"></script></body></html>

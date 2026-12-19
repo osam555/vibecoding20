@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>page-transition</title><style>
+body{background:#0c0f1d}
+.win{position:absolute;left:150px;top:70px;width:1300px;height:470px;border-radius:22px;background:#111827;border:2px solid #ffffff22;overflow:hidden;box-shadow:0 30px 80px #0008}
+.bar{height:56px;background:#1f2937;display:flex;align-items:center;gap:10px;padding:0 22px}
+.bar i{width:14px;height:14px;border-radius:50%;background:#f87171}.bar i:nth-child(2){background:#fbbf24}.bar i:nth-child(3){background:#4ade80}
+.url{margin-left:24px;padding:6px 22px;border-radius:999px;background:#0b1220;font:500 22px monospace;color:#9ca3af}
+.pg{position:absolute;top:56px;left:0;width:1300px;height:414px;padding:44px 60px;box-sizing:border-box}
+.a{background:linear-gradient(135deg,#312e81,#1e1b4b);animation:out 1.2s ease-in-out infinite alternate both}
+.b{background:linear-gradient(135deg,#065f46,#064e3b);animation:in 1.2s ease-in-out infinite alternate both}
+@keyframes out{from{transform:translateX(0);opacity:1}to{transform:translateX(-18%);opacity:0}}
+@keyframes in{from{transform:translateX(30%);opacity:0}to{transform:translateX(0);opacity:1}}
+h2{margin:0;font:900 76px "Noto Sans KR"}p{font:500 30px "Noto Sans KR";color:#c7d2fe}
+.row{display:flex;gap:24px;margin-top:34px}.row div{width:250px;height:130px;border-radius:18px;background:#ffffff1c}
+</style></head><body><div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">/lectures → /skills</span></div>
+<div class="pg a"><h2>강좌</h2><p>/lectures · exit animation</p><div class="row"><div></div><div></div><div></div></div></div>
+<div class="pg b"><h2>스킬</h2><p>/skills · enter animation</p><div class="row"><div></div><div></div><div></div></div></div></div>
+<div class="tag" style="top:18px"><b>App Router</b> 페이지 전환</div></div><script src="/_base.js"></script></body></html>

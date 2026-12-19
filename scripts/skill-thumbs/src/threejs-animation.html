@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>threejs-animation sample</title>
+<style>html,body{margin:0;width:1600px;height:600px;overflow:hidden;background:#070b16}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+const W = 1600, H = 600;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070b16); scene.fog = new THREE.Fog(0x070b16, 8, 22);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.25, 0.42, 280, 36),
+  new THREE.MeshStandardMaterial({ color: 0x7c5cff, metalness: 0.55, roughness: 0.22 }));
+scene.add(knot);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.02, 12, 200), new THREE.MeshBasicMaterial({ color: 0x7ef0c4 }));
+ring.rotation.x = Math.PI / 2.4; scene.add(ring);
+const floor = new THREE.GridHelper(30, 40, 0x2dd4bf, 0x1e293b); floor.position.y = -2.2; scene.add(floor);
+for (let i = 0; i < 90; i++) {                                   // invented input: a small star field
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.018 + (i % 5) * 0.006, 8, 8), new THREE.MeshBasicMaterial({ color: i % 3 ? 0xffffff : 0xa78bfa }));
+  const a = i * 2.399, r = 6 + (i % 11) * 0.7; s.position.set(Math.cos(a) * r, ((i * 37) % 100) / 100 * 5 - 1.6, Math.sin(a) * r - 2); scene.add(s);
+}
+scene.add(new THREE.AmbientLight(0x6070a0, 0.7));
+const key = new THREE.PointLight(0xffd6a5, 140, 30); key.position.set(4, 5, 5); scene.add(key);
+const rim = new THREE.PointLight(0x38bdf8, 120, 30); rim.position.set(-5, 2, -4); scene.add(rim);
+// camera move: orbit + slow dolly, evaluated at a fixed time so the frame is reproducible
+window.seek = (t) => {
+  const a = 0.6 + t * 0.5;
+  camera.position.set(Math.sin(a) * (9 - t * 0.4), 2.2 + Math.sin(t) * 0.3, Math.cos(a) * (9 - t * 0.4));
+  camera.lookAt(0, 0.1, 0); knot.rotation.set(t * 0.6, t * 0.8, 0); ring.rotation.z = t * 0.4;
+  renderer.render(scene, camera);
+};
+window.seek(0); window.ready = true;
+</script></body></html>

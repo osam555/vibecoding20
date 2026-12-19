@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/_base.css"><title>particle-system</title><style>body{background:#050814}canvas{position:absolute;left:0;top:0}</style></head><body><div class="stage"><canvas id="c" width="1600" height="600"></canvas><div class="tag"><b>입자 시스템</b> · 흐름장 + 점 네트워크 + 컨페티</div></div>
+<script>
+const x=document.getElementById("c").getContext("2d");let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=Array.from({length:520},()=>({x:R()*1600,y:R()*600,h:150+R()*200,v:0}));
+const field=(px,py)=>Math.sin(px*.006)*2+Math.cos(py*.008)*2+Math.sin((px+py)*.004);
+x.fillStyle="#050814";x.fillRect(0,0,1600,600);x.globalCompositeOperation="lighter";
+for(let step=0;step<90;step++){for(const p of P){const a=field(p.x,p.y);const nx=p.x+Math.cos(a)*3,ny=p.y+Math.sin(a)*3;x.strokeStyle="hsla("+p.h+",90%,60%,.16)";x.lineWidth=1.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(nx,ny);x.stroke();p.x=nx;p.y=ny;if(p.x<0||p.x>1600||p.y<0||p.y>600){p.x=R()*1600;p.y=R()*600}}}
+x.globalCompositeOperation="source-over";
+const pts=P.slice(0,90);for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(d<130){x.strokeStyle="rgba(255,255,255,"+(.5*(1-d/130))+")";x.lineWidth=1;x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.stroke()}}
+for(const p of pts){x.fillStyle="#fff";x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}
+const cols=["#f472b6","#fbbf24","#4ade80","#38bdf8","#a78bfa"];for(let i=0;i<110;i++){x.save();x.translate(900+R()*600-300+(R()-.5)*200,40+R()*220);x.rotate(R()*6.28);x.fillStyle=cols[i%5];x.fillRect(-7,-3,14,6);x.restore()}
+window.ready=true;</script></body></html>
