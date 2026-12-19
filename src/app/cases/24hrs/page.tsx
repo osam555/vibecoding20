@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "구축 사례 · 24아워즈 기능성신발 홈페이지 — 발 측정·무료 착화 체험 예약",
   description: "서서 일하는 사람을 위한 기능성 워킹화 24아워즈 사이트. 1분 발 상담, 브랜드 이야기, 40분 무료 체험 예약과 제품 소개.",
+  openGraph: {
+    images: [{ url: "https://24hrs-site.vercel.app/images/hero-3581.jpg", width: 1200, height: 630, alt: "24아워즈 데일리 워킹화 3581 블랙" }],
+  },
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {
@@ -24,7 +28,7 @@ export default function CasePage() {
         <span>기능성 워킹화 브랜드 홈페이지</span>
       </nav>
       <header className="mt-6 border-b border-line pb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 업로드 2026-12-19</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 구축 2026-11-02</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">24아워즈 기능성신발 홈페이지 — 발 측정·무료 착화 체험 예약</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted break-keep">사지 말고 먼저 신어 보라는 제안으로 시작하는 기능성 워킹화 사이트입니다. 내 발을 측정하고 직접 걸어 본 뒤 편할 때만 고르게 안내합니다.</p>
         <p className="mt-5 flex flex-wrap gap-2 text-sm">
@@ -36,6 +40,15 @@ export default function CasePage() {
           </Link>
         </p>
       </header>
+
+      <figure className="mt-8 overflow-hidden rounded-xl border border-line bg-card">
+        <div className="relative aspect-[1200/630] w-full">
+          <Image src="https://24hrs-site.vercel.app/images/hero-3581.jpg" alt="24아워즈 데일리 워킹화 3581 블랙" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+        </div>
+        <figcaption className="px-4 py-3 text-sm text-muted">
+          24아워즈 데일리 워킹화 3581 블랙 · 구축 2026-11-02 (Vercel 프로젝트 생성일 기준)
+        </figcaption>
+      </figure>
 
       <H2 num="①">무엇을 담았나</H2>
       <div className="prose-lesson mt-4 space-y-4 leading-relaxed break-keep">

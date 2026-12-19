@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "24hrs-site.vercel.app", pathname: "/images/**" },
+      { protocol: "https", hostname: "www.punolchi.com", pathname: "/gallery/**" },
+      { protocol: "https", hostname: "pmi-korea-leader-club.vercel.app", pathname: "/products/**" },
+      { protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/makeupforl.firebasestorage.app/o/**" },
+    ],
+  },
   async redirects() {
     return [
       {

@@ -39,7 +39,7 @@ export default function CasesPage() {
                 <p className="mt-2 text-xs text-muted">
                   {c.category}
                   {c.category && c.date ? " · " : ""}
-                  {c.date ? `업로드 ${c.date}` : ""}
+                  {c.date ? `구축 ${c.date}` : (c.dateNote ?? "")}
                 </p>
               )}
               <p className="mt-3 flex flex-wrap gap-1.5">

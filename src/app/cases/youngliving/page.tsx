@@ -67,7 +67,7 @@ export default function YoungLivingCasePage() {
       </nav>
 
       <header className="mt-6 border-b border-line pb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 2026</p>
+        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Case · 구축 2026-10-13</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">
           영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + SNS 카드뉴스
         </h1>
