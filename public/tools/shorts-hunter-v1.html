@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 헌터 v1 — 소재 후보 찾기</title>
+<style>
+  :root{--bg:#0f1115;--card:#171b22;--line:#262d38;--txt:#eef1f6;--sub:#9aa7b8;--acc:#ffb020;--good:#35c759;--mid:#ffd60a;--bad:#8e8e93}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+  h1{font-size:28px;margin:0 0 6px} h1 .v{color:var(--acc);font-size:16px}
+  .sub{color:var(--sub);font-size:14px;line-height:1.6}
+  main{max-width:1080px;margin:auto;padding:16px 20px 60px;display:grid;gap:16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  h2{font-size:17px;margin:0 0 4px} .hint{color:var(--sub);font-size:13px;margin:0 0 14px;line-height:1.6}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  input,select,textarea{background:#0d1016;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:15px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+  .grow{flex:1;min-width:180px}
+  button{background:var(--acc);color:#1a1400;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  button.ghost{background:#232a36;color:var(--txt);font-weight:600}
+  button:active{transform:scale(.98)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:#232a36;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .wide{grid-column:1/-1}
+  label{font-size:12px;color:var(--sub);display:grid;gap:5px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--sub);font-size:12px;white-space:nowrap}
+  a{color:#6cb2ff;text-decoration:none} a:hover{text-decoration:underline}
+  .score{font-weight:800;font-size:16px}
+  .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+  .t-good{background:rgba(53,199,89,.18);color:var(--good)} .t-mid{background:rgba(255,214,10,.15);color:var(--mid)} .t-bad{background:rgba(142,142,147,.2);color:#c7c7cc}
+  .empty{color:var(--sub);text-align:center;padding:28px 0;font-size:14px;line-height:1.7}
+  .del{background:none;color:#ff6961;padding:4px 6px;font-size:13px}
+  .stat{display:flex;gap:18px;flex-wrap:wrap;color:var(--sub);font-size:13px;margin-bottom:10px}
+  .stat b{color:var(--txt);font-size:17px}
+  footer{max-width:1080px;margin:auto;padding:0 20px 40px;color:var(--sub);font-size:12px;line-height:1.7}
+  @media(max-width:640px){th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 쇼츠 헌터 <span class="v">v1 · 1번 프로그램</span></h1>
+  <p class="sub">구독자는 적지만 조회수가 높은 해외 쇼츠를 찾아 소재 후보로 저장합니다.<br>
+  핵심 점수는 <b>조회수 ÷ 구독자</b> 비율입니다. 비율이 높을수록 "소재 자체가 터진" 영상입니다.</p>
+</header>
+<main>
+  <section>
+    <h2>1. 소재 검색</h2>
+    <p class="hint">검색어를 넣고 언어 버튼을 누르면 유튜브 쇼츠 검색이 새 탭으로 열립니다. 마음에 드는 영상을 찾으면 아래 2번에 후보로 저장하세요.</p>
+    <div class="row">
+      <input id="q" class="grow" placeholder="검색어 (예: 고양이, 주방 꿀템, cat, 猫)">
+      <button onclick="search('ko')">한국어 검색</button>
+      <button class="ghost" onclick="search('en')">영어권</button>
+      <button class="ghost" onclick="search('ja')">일본어권</button>
+    </div>
+    <div class="chips" id="cats"></div>
+  </section>
+
+  <section>
+    <h2>2. 후보 저장</h2>
+    <p class="hint">영상 페이지에서 구독자 수와 조회수를 보고 적어 넣으면 점수가 자동 계산됩니다. 저장은 이 브라우저에만 남습니다.</p>
+    <div class="grid">
+      <label class="wide">영상 링크<input id="f_url" placeholder="https://www.youtube.com/shorts/..."></label>
+      <label class="wide">제목<input id="f_title" placeholder="영상 제목"></label>
+      <label>채널명<input id="f_channel" placeholder="채널 이름"></label>
+      <label>카테고리
+        <select id="f_cat"><option>동물</option><option>테크</option><option>쇼핑·꿀템</option><option>요리</option><option>건강</option><option>여행</option><option>유머</option><option>기타</option></select>
+      </label>
+      <label>구독자 수<input id="f_subs" type="number" min="0" placeholder="예: 32000"></label>
+      <label>조회수<input id="f_views" type="number" min="0" placeholder="예: 2400000"></label>
+      <label>게시일<input id="f_date" type="date"></label>
+      <label>메모<input id="f_memo" placeholder="왜 좋은 소재인지"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="add()">후보로 저장</button>
+      <span id="preview" class="sub" style="align-self:center"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 후보 목록</h2>
+    <p class="hint">점수 높은 순으로 정렬됩니다. 비율 10배 이상이면 강한 소재, 3배 이상이면 검토할 만합니다.</p>
+    <div class="stat" id="stat"></div>
+    <div id="list"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ghost" onclick="downloadCsv()">CSV 내려받기</button>
+      <button class="ghost" onclick="copyForScript()">2번 대본 프로그램용 복사</button>
+    </div>
+  </section>
+</main>
+<footer>
+  쇼츠 자동화 4개 프로그램 중 1번(쇼츠 헌터) 첫 버전입니다. 다음 순서: 2 대본 작성 → 3 릴팩형 자동 제작 → 4 자동 업로드.<br>
+  원본 영상 사용의 저작권·재사용 콘텐츠 정책 판단은 사람이 해야 합니다. 점수는 소재 선별 보조 지표일 뿐 조회수를 보장하지 않습니다.
+</footer>
+<script>
+const KEY='shorts-hunter-v1';
+const CATS=[['동물','cat shorts','猫 ショート'],['테크','gadget shorts','ガジェット ショート'],['쇼핑·꿀템','amazon finds shorts','便利グッズ ショート'],['요리','cooking hack shorts','料理 ショート'],['건강','health tip shorts','健康 ショート'],['여행','travel hack shorts','旅行 ショート'],['유머','funny shorts','面白い ショート']];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+
+$('cats').innerHTML=CATS.map((c,i)=>`<button class="chip" onclick="preset(${i})">${c[0]}</button>`).join('');
+function preset(i){$('q').value=CATS[i][1];$('f_cat').value=CATS[i][0]==='쇼핑·꿀템'?'쇼핑·꿀템':CATS[i][0];}
+function search(lang){
+  let q=$('q').value.trim(); if(!q){alert('검색어를 먼저 넣어주세요.');return;}
+  const suffix={ko:' 쇼츠',en:' shorts',ja:' ショート'}[lang];
+  const hl={ko:'ko',en:'en',ja:'ja'}[lang];
+  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+suffix)+'&hl='+hl,'_blank');
+}
+function ratio(it){return it.subs>0?it.views/it.subs:0;}
+function grade(r){return r>=10?['강한 소재','t-good']:r>=3?['검토','t-mid']:['약함','t-bad'];}
+function fmt(n){return n>=1e8?(n/1e8).toFixed(1)+'억':n>=1e4?(n/1e4).toFixed(1)+'만':Number(n).toLocaleString();}
+function preview(){
+  const s=+$('f_subs').value,v=+$('f_views').value;
+  $('preview').textContent=(s>0&&v>0)?`점수 미리보기: 조회수/구독자 = ${(v/s).toFixed(1)}배 (${grade(v/s)[0]})`:'';
+}
+['f_subs','f_views'].forEach(id=>$(id).addEventListener('input',preview));
+function add(){
+  const url=$('f_url').value.trim(),title=$('f_title').value.trim();
+  if(!url||!title){alert('영상 링크와 제목은 꼭 넣어주세요.');return;}
+  if(items.some(i=>i.url===url)){alert('이미 저장된 영상입니다.');return;}
+  items.push({url,title,channel:$('f_channel').value.trim(),cat:$('f_cat').value,
+    subs:+$('f_subs').value||0,views:+$('f_views').value||0,date:$('f_date').value,memo:$('f_memo').value.trim(),
+    saved:new Date().toISOString().slice(0,10)});
+  save();['f_url','f_title','f_channel','f_subs','f_views','f_memo'].forEach(id=>$(id).value='');preview();
+}
+function del(i){if(confirm('이 후보를 삭제할까요?')){items.splice(i,1);save();}}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render();}
+function render(){
+  const sorted=[...items].sort((a,b)=>ratio(b)-ratio(a));
+  const strong=items.filter(i=>ratio(i)>=10).length;
+  $('stat').innerHTML=`<span>후보 <b>${items.length}</b>개</span><span>강한 소재(10배+) <b>${strong}</b>개</span>`;
+  if(!items.length){$('list').innerHTML='<div class="empty">아직 후보가 없습니다.<br>위에서 검색해 영상을 찾고, 구독자·조회수를 적어 저장해 보세요.</div>';return;}
+  $('list').innerHTML='<table><tr><th>점수</th><th>제목</th><th>채널 · 카테고리</th><th>구독자 → 조회수</th><th></th></tr>'+
+    sorted.map(it=>{const r=ratio(it),g=grade(r),idx=items.indexOf(it);
+      return `<tr><td><span class="score">${r?r.toFixed(1)+'배':'-'}</span><br><span class="tag ${g[1]}">${g[0]}</span></td>
+      <td><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.memo?`<br><span style="color:var(--sub);font-size:12px">${esc(it.memo)}</span>`:''}</td>
+      <td>${esc(it.channel)||'-'}<br><span style="color:var(--sub);font-size:12px">${it.cat}${it.date?' · '+it.date:''}</span></td>
+      <td>${fmt(it.subs)} → ${fmt(it.views)}</td>
+      <td><button class="del" onclick="del(${idx})">삭제</button></td></tr>`;}).join('')+'</table>';
+}
+function downloadCsv(){
+  if(!items.length){alert('저장된 후보가 없습니다.');return;}
+  const head='제목,링크,채널,카테고리,구독자,조회수,비율,게시일,메모,저장일\n';
+  const body=[...items].sort((a,b)=>ratio(b)-ratio(a)).map(i=>[i.title,i.url,i.channel,i.cat,i.subs,i.views,ratio(i).toFixed(2),i.date,i.memo,i.saved]
+    .map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+head+body],{type:'text/csv'}));
+  a.download='쇼츠헌터-후보.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function copyForScript(){
+  if(!items.length){alert('저장된 후보가 없습니다.');return;}
+  const text=[...items].sort((a,b)=>ratio(b)-ratio(a)).slice(0,5)
+    .map((i,n)=>`${n+1}. ${i.title}\n   링크: ${i.url}\n   채널: ${i.channel} / 구독자 ${fmt(i.subs)} / 조회수 ${fmt(i.views)} / 비율 ${ratio(i).toFixed(1)}배`).join('\n');
+  navigator.clipboard.writeText(text).then(()=>alert('상위 5개 후보를 복사했습니다. 2번 대본 프로그램에 붙여넣을 수 있습니다.'));
+}
+render();
+</script>
+</body>
+</html>
