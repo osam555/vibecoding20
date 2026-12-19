@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { TOP100, TOP100_CATEGORIES, type Top100Item } from "@/content/top100";
+import { TOP100_BOOKMARK_KEY } from "@/lib/bookmarks";
 
 type SortKey = "stars-desc" | "stars-asc" | "name";
 
@@ -11,7 +12,7 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: "name", label: "이름 순" },
 ];
 
-const BOOKMARK_KEY = "vibecoding20-top100-bookmarks";
+const BOOKMARK_KEY = TOP100_BOOKMARK_KEY;
 
 function slugOf(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -267,7 +268,7 @@ export function Top100Explorer() {
           )}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          1단계 상세(설치 방법·주요 기능·사용법·분야별 특징)는 목록 위 「기본펼침」 토글로 한 번에 펼치고 접습니다. 2단계 상세는 위 「2단계 상세 모두 열기」로 한 번에 열거나, 각 항목 아래 「2단계 진짜 상세 열기」 버튼으로 하나씩 열 수 있습니다. 북마크는 이 브라우저에 저장됩니다.
+          1단계 상세(설치 방법·주요 기능·사용법·분야별 특징)는 목록 위 「기본펼침」 토글로 한 번에 펼치고 접습니다. 2단계 상세는 위 「2단계 상세 모두 열기」로 한 번에 열거나, 각 항목 아래 「2단계 진짜 상세 열기」 버튼으로 하나씩 열 수 있습니다. 북마크는 이 브라우저에 저장되고, 오쌤 추천에 모여 보입니다.
         </p>
       </section>
 
