@@ -15,6 +15,7 @@ const PICKLE_MUSE_ORDER = [
   "muse-instagram",
   "overseas-shorts-automation",
   "shorts-automation-plan",
+  "shorts-hunter",
   "claude-skills-prompt",
   "agent-homepage",
 ] as const;
