@@ -18,9 +18,9 @@ Remotion(4.0.550, 시스템 Chrome 사용): 설치 10s, 번들 1.1~1.4s(실행�
 | javascript-animation, motion-background, logo-animation, color-motion, shot-composition, animation-principles | 캔버스/CSS/SVG | 렌더 완료 |
 | soundtrack | Web Audio OfflineAudioContext로 합성한 멜로디·베이스의 실제 파형 | 렌더 완료 |
 
-## B. 준비 후 렌더 가능 (키 없음) — 스킬 26개 (Remotion 25개 렌더 완료, manim 1개 남음)
+## B. 준비 후 렌더 가능 (키 없음) — 스킬 26개 (Remotion 25개·manim 1개 렌더 완료)
 - Remotion(`scripts/skill-thumbs/remotion` 에 별도 package.json, `cd scripts/skill-thumbs/remotion && npm i && node render.mjs [스킬 ...]`, 설치된 Chrome 으로 still 1장, 실측 장당 1.3~2.0s): short-form-video, caption-animation, countdown-video, text-message-animation, audiogram, youtube-intro-outro, product-demo-video, promo-video, photo-slideshow, ad-creative-video, launch-video, testimonial-video, chart-animation, animated-infographic, presentation-video, diagram-animation, explainer-video, isometric-animation, repo-launch-video, whiteboard-animation, wrapped-video, map-animation, remotion-video, beat-sync-editing, kinetic-typography (25개). 음성·전사(TTS/Whisper) 부분은 건너뛰고 화면만 렌더한다.
-- Manim(`pip install manim` + cairo/pango, 수식은 LaTeX 필요, 추정 장면당 10~60s): manim (1개).
+- Manim(`python3 -m venv /tmp/manim-venv && /tmp/manim-venv/bin/pip install manim`, brew·LaTeX 없이 설치됨, `scripts/skill-thumbs/manim/render.sh`, 실측 1.3s): manim (1개). LaTeX 가 없어 MathTex 대신 Text 와 숫자 없는 축을 쓴다. 한글은 시스템 폰트 Apple SD Gothic Neo.
 
 ## C. 렌더 불가 → SVG 유지 — 스킬 10개
 after-effects(AE 필요), motion-art-direction, creative-brief, motion-pricing, client-revisions, video-delivery-specs, brand-motion-guidelines(영상이 아닌 문서형 스킬), generative-illustration(OpenRouter/Replicate/Gemini 키), talking-head(ElevenLabs 키 + 인물 사진), talking-head-b-roll(ElevenLabs/Whisper 키).

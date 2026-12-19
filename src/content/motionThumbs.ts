@@ -21,6 +21,7 @@ const RENDERED = [
   "motion-design-skills/color-motion",
   "motion-design-skills/shot-composition",
   "motion-design-skills/animation-principles",
+  "manim-skills/manim", // scripts/skill-thumbs/manim
   // Remotion 으로 렌더(scripts/skill-thumbs/remotion)
   "tiktok-video-skills/short-form-video",
   "tiktok-video-skills/caption-animation",
