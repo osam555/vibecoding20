@@ -81,6 +81,19 @@ export function Top100Explorer() {
   const toggleDeep = (name: string) =>
     setDeepOpen((prev) => (prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name]));
 
+  const deepNames = TOP100.filter((item) => item.deep).map((item) => item.name);
+  const allDeepOpen = deepNames.length > 0 && deepNames.every((name) => deepOpen.includes(name));
+  const toggleAllDeep = () => {
+    if (allDeepOpen) {
+      setDeepOpen([]);
+      return;
+    }
+    // 2단계는 1단계 상세 안에 있으므로, 전체 열기 때는 1단계도 함께 펼친다.
+    setDefaultExpand(true);
+    setCollapsed([]);
+    setDeepOpen(deepNames);
+  };
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(BOOKMARK_KEY);
@@ -226,17 +239,13 @@ export function Top100Explorer() {
           </button>
           <button
             type="button"
-            onClick={() => setCollapsed([])}
-            className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
+            onClick={toggleAllDeep}
+            aria-pressed={allDeepOpen}
+            className={`rounded-full px-3 py-1.5 text-sm font-bold transition hover:opacity-80 ${
+              allDeepOpen ? "bg-accent text-white" : "bg-accent-soft text-accent"
+            }`}
           >
-            1단계 상세 모두 펼치기
-          </button>
-          <button
-            type="button"
-            onClick={() => setCollapsed(TOP100.map((item) => item.name))}
-            className="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent transition hover:opacity-80"
-          >
-            1단계 상세 모두 접기
+            {allDeepOpen ? "2단계 상세 모두 닫기" : "2단계 상세 모두 열기"}
           </button>
           {(query || category !== "전체" || bookmarkOnly) && (
             <button
@@ -258,7 +267,7 @@ export function Top100Explorer() {
           )}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          1단계 상세(설치 방법·주요 기능·사용법·분야별 특징)는 기본으로 펼쳐져 있습니다. 「2단계 진짜 상세 열기」를 누르면 핵심 기능 목록·요구 사항·사용 흐름·적합한 경우·주의점·라이선스가 나옵니다. 북마크는 이 브라우저에 저장됩니다.
+          1단계 상세(설치 방법·주요 기능·사용법·분야별 특징)는 목록 위 「기본펼침」 토글로 한 번에 펼치고 접습니다. 2단계 상세는 위 「2단계 상세 모두 열기」로 한 번에 열거나, 각 항목 아래 「2단계 진짜 상세 열기」 버튼으로 하나씩 열 수 있습니다. 북마크는 이 브라우저에 저장됩니다.
         </p>
       </section>
 
@@ -368,9 +377,9 @@ export function Top100Explorer() {
                           type="button"
                           onClick={() => toggleDeep(item.name)}
                           aria-expanded={deepOpen.includes(item.name)}
-                          className="rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white transition hover:opacity-80"
+                          className="w-full rounded-xl bg-accent px-4 py-3 text-base font-black text-white transition hover:opacity-80 sm:w-auto sm:min-w-64"
                         >
-                          {deepOpen.includes(item.name) ? "2단계 진짜 상세 접기" : "2단계 진짜 상세 열기"}
+                          {deepOpen.includes(item.name) ? "2단계 진짜 상세 접기 ▲" : "2단계 진짜 상세 열기 ▼"}
                         </button>
                         {deepOpen.includes(item.name) && (
                           <div className="mt-4 space-y-4">
