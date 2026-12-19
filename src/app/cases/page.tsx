@@ -5,8 +5,33 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { CASES } from "@/lib/cases";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례",
-  description: "바이브코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 것들. 무엇을, 왜, 어떻게 만들었는지.",
+  title: "홈페이지 구축사례",
+  description:
+    "바이브코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+  openGraph: {
+    title: "홈페이지 구축사례 · 바이브코딩 스쿨 대충영어",
+    description:
+      "바이브코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+    url: "https://vibecoding20.vercel.app/cases",
+    siteName: "바이브코딩 스쿨 · 대충영어",
+    images: [
+      {
+        url: "/cases/youngliving/og.png",
+        width: 1200,
+        height: 630,
+        alt: "영리빙 오일 사업자 홈페이지 구축사례",
+      },
+    ],
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "홈페이지 구축사례 · 바이브코딩 스쿨 대충영어",
+    description:
+      "바이브코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+    images: ["/cases/youngliving/og.png"],
+  },
 };
 
 export default function CasesPage() {
