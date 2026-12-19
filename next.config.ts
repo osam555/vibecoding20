@@ -19,21 +19,21 @@ const nextConfig: NextConfig = {
         destination: "/github/top100",
         permanent: true,
       },
-      {
-        source: "/repos/github-top100-:path*",
+      ...["agents", "context", "media", "web"].map((part) => ({
+        source: `/repos/github-top100-${part}`,
         destination: "/github/top100",
         permanent: true,
-      },
+      })),
       {
         source: "/github/github-top100",
         destination: "/github/top100",
         permanent: true,
       },
-      {
-        source: "/github/github-top100-:path*",
+      ...["agents", "context", "media", "web"].map((part) => ({
+        source: `/github/github-top100-${part}`,
         destination: "/github/top100",
         permanent: true,
-      },
+      })),
       {
         source: "/repos",
         destination: "/github",
