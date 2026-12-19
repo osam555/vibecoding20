@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "check:thumbs": "node scripts/check-motion-thumbs.mjs",
     "lint": "eslint"
   },
   "dependencies": {

@@ -62,20 +62,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
           <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 md:px-8 lg:px-12 h-14">
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               <Link href="/" className="flex items-center gap-2.5 font-black tracking-tight hover:opacity-90 transition-opacity">
                 <div className="flex flex-shrink-0 items-center justify-center h-6 w-6 rounded-lg bg-gradient-to-br from-[#4ade80] to-accent text-white shadow-md shadow-accent/20 ring-1 ring-accent/30" aria-hidden>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
                     <path fillRule="evenodd" d="M9.315 3.144a.75.75 0 0 1 1.37 0l1.28 3.52c.245.674.782 1.21 1.455 1.456l3.52 1.28a.75.75 0 0 1 0 1.37l-3.52 1.28a.25.25 0 0 0-.142.142l-1.28 3.52a.75.75 0 0 1-1.37 0l-1.28-3.52a.25.25 0 0 0-.142-.142l-3.52-1.28a.75.75 0 0 1 0-1.37l3.52-1.28a.25.25 0 0 0 .142-.142l1.28-3.52Zm8.435 11.45a.75.75 0 0 1 1.096-.164l.873.714a.75.75 0 1 1-.951 1.159l-.873-.715a.75.75 0 0 1-.145-1.094Zm-10.5 0a.75.75 0 0 1-.145 1.094l-.873.715a.75.75 0 1 1-.951-1.159l.873-.714a.75.75 0 0 1 1.096.164Z" clipRule="evenodd" />
                   </svg>
                 </div>
-                <span className="leading-none pt-0.5 text-lg">바이브코딩 스쿨</span>
+                <span className="whitespace-nowrap leading-none pt-0.5 text-lg">바이브코딩 스쿨</span>
               </Link>
               <a
                 href="https://brain-hz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 transition-all border border-slate-200 dark:border-white/10"
+                className="group hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full md:flex bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 transition-all border border-slate-200 dark:border-white/10"
                 title="대충영어 (brain-hz.com)"
               >
                 <div className="flex items-center justify-center h-5 w-5 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-white" aria-hidden>
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="text-[10px] opacity-50 ml-0.5">↗</span>
               </a>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <NavLinks />
               <ThemeToggle />
             </div>

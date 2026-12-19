@@ -17,11 +17,19 @@ export type CustomRepo = {
   manual?: boolean;
 };
 
+/** localStorage 원문을 문자열 목록으로 해석한다. 깨진 값은 빈 목록. */
+export function parseStringList(raw: string | null): string[] {
+  try {
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 export function readStringList(key: string): string[] {
   try {
-    const saved = window.localStorage.getItem(key);
-    const parsed = saved ? (JSON.parse(saved) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
+    return parseStringList(window.localStorage.getItem(key));
   } catch {
     return [];
   }
@@ -35,15 +43,23 @@ export function writeStringList(key: string, values: string[]) {
   }
 }
 
-export function readCustomRepos(): CustomRepo[] {
+/** localStorage 원문을 직접 추가 저장소 목록으로 해석한다. 깨진 값은 빈 목록. */
+export function parseCustomRepos(raw: string | null): CustomRepo[] {
   try {
-    const saved = window.localStorage.getItem(CUSTOM_REPO_KEY);
-    const parsed = saved ? (JSON.parse(saved) as unknown) : [];
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (v): v is CustomRepo =>
         typeof v === "object" && v !== null && typeof (v as CustomRepo).name === "string" && typeof (v as CustomRepo).url === "string",
     );
+  } catch {
+    return [];
+  }
+}
+
+export function readCustomRepos(): CustomRepo[] {
+  try {
+    return parseCustomRepos(window.localStorage.getItem(CUSTOM_REPO_KEY));
   } catch {
     return [];
   }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { TOP100, TOP100_CATEGORIES, type Top100Item } from "@/content/top100";
-import { TOP100_BOOKMARK_KEY } from "@/lib/bookmarks";
+import { TOP100_BOOKMARK_KEY, parseStringList } from "@/lib/bookmarks";
+import { useStoredList } from "@/lib/useStoredList";
 
 type SortKey = "stars-desc" | "stars-asc" | "name";
 
@@ -60,7 +61,7 @@ export function Top100Explorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("전체");
   const [sort, setSort] = useState<SortKey>("stars-desc");
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [bookmarks, setBookmarks] = useStoredList(BOOKMARK_KEY, parseStringList);
   const [bookmarkOnly, setBookmarkOnly] = useState(false);
   const [notice, setNotice] = useState("");
   // 1단계 상세는 기본 펼침, 접은 항목만 기록한다. 2단계 진짜 상세는 기본 접힘.
@@ -95,28 +96,8 @@ export function Top100Explorer() {
     setDeepOpen(deepNames);
   };
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(BOOKMARK_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setBookmarks(parsed.filter((v) => typeof v === "string"));
-      }
-    } catch {
-      // 저장된 북마크를 읽지 못하면 빈 상태로 시작
-    }
-  }, []);
-
   const toggleBookmark = (name: string) => {
-    setBookmarks((prev) => {
-      const next = prev.includes(name) ? prev.filter((v) => v !== name) : [...prev, name];
-      try {
-        window.localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
-      } catch {
-        // 저장 실패 시에도 화면 상태는 유지
-      }
-      return next;
-    });
+    setBookmarks(bookmarks.includes(name) ? bookmarks.filter((v) => v !== name) : [...bookmarks, name]);
   };
 
   const showNotice = (message: string) => {

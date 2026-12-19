@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  CUSTOM_REPO_KEY,
   TOP100_BOOKMARK_KEY,
   WEEKLY_BOOKMARK_KEY,
   fetchGithubRepoInfo,
   parseGithubRepo,
+  parseCustomRepos,
+  parseStringList,
   readCustomRepos,
-  readStringList,
-  writeCustomRepos,
-  writeStringList,
   type CustomRepo,
 } from "@/lib/bookmarks";
+import { useStoredList } from "@/lib/useStoredList";
 import type { WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
 
 export type Top100BookmarkCandidate = {
@@ -38,9 +39,10 @@ export function OssaemRecommend({
   top100Items: Top100BookmarkCandidate[];
   weeklyItems: WeeklyRepoItem[];
 }) {
-  const [top100Bookmarks, setTop100Bookmarks] = useState<string[]>([]);
-  const [weeklyBookmarks, setWeeklyBookmarks] = useState<string[]>([]);
-  const [customRepos, setCustomRepos] = useState<CustomRepo[]>([]);
+  const [top100Bookmarks, setTop100Bookmarks] = useStoredList(TOP100_BOOKMARK_KEY, parseStringList);
+  const [weeklyBookmarks, setWeeklyBookmarks] = useStoredList(WEEKLY_BOOKMARK_KEY, parseStringList);
+  const [customRepos, setCustomRepos] = useStoredList(CUSTOM_REPO_KEY, parseCustomRepos);
+  const refreshedRef = useRef(false);
   const [urlInput, setUrlInput] = useState("");
   const [manualName, setManualName] = useState("");
   const [manualDescription, setManualDescription] = useState("");
@@ -49,25 +51,20 @@ export function OssaemRecommend({
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    setTop100Bookmarks(readStringList(TOP100_BOOKMARK_KEY));
-    setWeeklyBookmarks(readStringList(WEEKLY_BOOKMARK_KEY));
-    const saved = readCustomRepos();
-    setCustomRepos(saved);
-    // 저장된 항목의 기본정보(스타 등)를 최신으로 갱신
-    saved.forEach((item) => {
+    // 저장된 항목의 기본정보(스타 등)를 한 번만 최신으로 갱신
+    if (refreshedRef.current || customRepos.length === 0) return;
+    refreshedRef.current = true;
+    customRepos.forEach((item) => {
       if (item.manual) return;
       const parsed = parseGithubRepo(item.url);
       if (!parsed) return;
       fetchGithubRepoInfo(parsed.owner, parsed.repo).then((fresh) => {
         if (!fresh) return;
-        setCustomRepos((prev) => {
-          const next = prev.map((r) => (r.name === item.name ? { ...fresh, addedAt: r.addedAt } : r));
-          writeCustomRepos(next);
-          return next;
-        });
+        const next = readCustomRepos().map((r) => (r.name === item.name ? { ...fresh, addedAt: r.addedAt } : r));
+        setCustomRepos(next);
       });
     });
-  }, []);
+  }, [customRepos, setCustomRepos]);
 
   const bookmarked = useMemo<BookmarkedEntry[]>(() => {
     const map = new Map<string, BookmarkedEntry>();
@@ -104,8 +101,6 @@ export function OssaemRecommend({
     const nextWeekly = weeklyBookmarks.filter((n) => n !== name);
     setTop100Bookmarks(nextTop);
     setWeeklyBookmarks(nextWeekly);
-    writeStringList(TOP100_BOOKMARK_KEY, nextTop);
-    writeStringList(WEEKLY_BOOKMARK_KEY, nextWeekly);
   };
 
   const addRepo = async () => {
@@ -126,7 +121,6 @@ export function OssaemRecommend({
     if (info) {
       const next = [info, ...customRepos];
       setCustomRepos(next);
-      writeCustomRepos(next);
       setUrlInput("");
       setShowManual(false);
       setMessage(`${info.name} 기본정보를 가져와 추가했습니다.`);
@@ -157,7 +151,6 @@ export function OssaemRecommend({
     };
     const next = [item, ...customRepos];
     setCustomRepos(next);
-    writeCustomRepos(next);
     setUrlInput("");
     setManualName("");
     setManualDescription("");
@@ -168,7 +161,6 @@ export function OssaemRecommend({
   const removeCustom = (name: string) => {
     const next = customRepos.filter((r) => r.name !== name);
     setCustomRepos(next);
-    writeCustomRepos(next);
   };
 
   return (
@@ -233,7 +225,7 @@ export function OssaemRecommend({
           <h3 className="mb-4 text-lg font-black">
             직접 추가한 저장소 <span className="text-sm font-normal text-muted">{customRepos.length}개</span>
           </h3>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {customRepos.map((repo) => (
               <article key={repo.name} className="flex flex-col rounded-xl border border-line bg-card p-5">
                 <div className="flex items-start justify-between gap-3">
@@ -287,7 +279,7 @@ export function OssaemRecommend({
             아직 북마크한 항목이 없습니다. 주간 Top 10이나 Top 100에서 ☆ 북마크를 누르면 여기에 모입니다.
           </p>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {bookmarked.map((item) => (
               <article key={item.name} className="flex flex-col rounded-xl border border-line bg-card p-5">
                 <div className="flex items-start justify-between gap-3">
