@@ -8,7 +8,7 @@ export const NAV = [
   { href: "/skills", label: "스킬" },
   { href: "/prompts", label: "프롬프트" },
   { href: "/tips", label: "팁" },
-  { href: "/repos", label: "Repo" },
+  { href: "/github", label: "GitHub" },
   { href: "/ideas", label: "아이디어" },
   { href: "/cases", label: "구축 사례" },
 ];

@@ -6,12 +6,42 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/skills/openbot-agent-manager",
-        destination: "/repos/openbot-agent-manager",
+        destination: "/github/openbot-agent-manager",
         permanent: true,
       },
       {
         source: "/skills/folderbot",
-        destination: "/repos/folderbot",
+        destination: "/github/folderbot",
+        permanent: true,
+      },
+      {
+        source: "/repos/github-top100",
+        destination: "/github/top100",
+        permanent: true,
+      },
+      {
+        source: "/repos/github-top100-:path*",
+        destination: "/github/top100",
+        permanent: true,
+      },
+      {
+        source: "/github/github-top100",
+        destination: "/github/top100",
+        permanent: true,
+      },
+      {
+        source: "/github/github-top100-:path*",
+        destination: "/github/top100",
+        permanent: true,
+      },
+      {
+        source: "/repos",
+        destination: "/github",
+        permanent: true,
+      },
+      {
+        source: "/repos/:path*",
+        destination: "/github/:path*",
         permanent: true,
       },
     ];
