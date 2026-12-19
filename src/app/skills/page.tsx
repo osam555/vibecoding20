@@ -14,6 +14,9 @@ const TABS = [
   { key: "other", label: "기타 스킬", href: "/skills?tab=other" },
 ] as const;
 
+// 스킬별 썸네일은 팩 실제 쇼케이스 화면을 스킬마다 다른 위치로 보여준다
+const THUMB_POSITIONS = ["50% 50%", "50% 15%", "50% 85%", "15% 50%", "85% 50%", "20% 20%", "80% 80%", "80% 20%", "20% 80%"];
+
 export default async function SkillsPage({
   searchParams,
 }: {
@@ -133,14 +136,26 @@ export default async function SkillsPage({
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {pack.skills.map((s) => (
+                {pack.skills.map((s, i) => (
                   <article
                     key={`${pack.slug}-${s.name}`}
-                    className="rounded-xl border border-line bg-card p-5"
+                    className="overflow-hidden rounded-xl border border-line bg-card"
                   >
-                    <h3 className="font-mono text-[15px] font-bold">{s.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.desc}</p>
-                    <p className="mt-3 text-xs font-bold text-accent">활용 · {s.use}</p>
+                    <div className="relative aspect-video w-full overflow-hidden">
+                      <Image
+                        src={`https://raw.githubusercontent.com/iart-ai/${pack.slug}/main/showcase.gif`}
+                        alt={`${s.name} 실제 화면`}
+                        fill
+                        sizes="(min-width: 640px) 400px, 100vw"
+                        className="scale-110 object-cover"
+                        style={{ objectPosition: THUMB_POSITIONS[i % THUMB_POSITIONS.length] }}
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-mono text-[15px] font-bold">{s.name}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.desc}</p>
+                      <p className="mt-3 text-xs font-bold text-accent">활용 · {s.use}</p>
+                    </div>
                   </article>
                 ))}
               </div>
