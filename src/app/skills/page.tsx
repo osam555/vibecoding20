@@ -162,7 +162,7 @@ export default async function SkillsPage({
                       npx skills add iart-ai/{pack.slug}
                     </code>
                   </p>
-                  <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면이고, 스킬 썸네일은 각 스킬 내용을 반영한 대표 화면입니다.</p>
+                  <p className="mt-2 text-xs text-muted">팩 썸네일은 iArt 실제 쇼케이스 화면이고, 스킬 썸네일은 실제 화면이 아니라 각 스킬이 하는 일을 도식화한 그림입니다(스킬마다 다른 그림).</p>
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
