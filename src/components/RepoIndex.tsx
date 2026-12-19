@@ -131,7 +131,7 @@ export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categ
                   {cat}
                   <span className="text-xs font-normal normal-case text-muted">{group.length}개</span>
                 </h2>
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {group.map((item) => (
                     <article key={item.id} className="flex flex-col rounded-xl border border-line bg-card p-5">
                       <div className="flex items-start justify-between gap-3">

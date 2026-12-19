@@ -114,7 +114,7 @@ export default function MotionSkillThumb({ packSlug, packTitle, name }: Props) {
       case "intro":
         return (<g><circle cx="200" cy="66" r="38" fill="none" stroke={c1} strokeWidth="6" /><polygon points="188,48 188,84 220,66" fill="#fff" /><rect x="120" y="118" width="160" height="9" rx="4" fill={soft} /></g>);
       case "kenburns":
-        return (<g>{[0, 1, 2].map((i) => (<rect key={i} x={86 + i * 22} y={26 + i * 10} width="170" height="92" rx="8" fill={`hsl(${(hue + i * 50) % 360} 70% ${42 + i * 8}%)`} stroke="#fff" strokeWidth="3" />))}<polygon points="130,128 190,74 232,108 270,84 300,128" fill="#ffffff55" /><path d="M300 46 L342 24 M342 24 L330 24 M342 24 L342 36" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle cx="336" cy="112" r="5" fill={c2} /><circle cx="352" cy="112" r="5" fill="#ffffff66" /><circle cx="320" cy="112" r="5" fill="#ffffff66" /></g>);
+        return (<g transform="translate(0 -12)">{[0, 1, 2].map((i) => (<rect key={i} x={86 + i * 22} y={26 + i * 10} width="170" height="92" rx="8" fill={`hsl(${(hue + i * 50) % 360} 70% ${42 + i * 8}%)`} stroke="#fff" strokeWidth="3" />))}<polygon points="130,128 190,74 232,108 270,84 300,128" fill="#ffffff55" /><path d="M300 46 L342 24 M342 24 L330 24 M342 24 L342 36" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /><circle cx="336" cy="112" r="5" fill={c2} /><circle cx="352" cy="112" r="5" fill="#ffffff66" /><circle cx="320" cy="112" r="5" fill="#ffffff66" /></g>);
       case "product":
         return (<g><rect x="92" y="22" width="216" height="104" rx="12" fill="#0b0f1a" stroke={c1} strokeWidth="3" /><circle cx="262" cy="52" r="17" fill={c2} /><polygon points="92,126 168,66 224,104 262,78 308,126" fill={c1} opacity=".75" /><circle cx="238" cy="96" r="7" fill="#fff" /><path d="M238 96 l14 18 l-8 1 l4 9 l-6 3 l-4 -9 l-7 6 z" fill="#fff" /></g>);
       case "promo":
@@ -132,7 +132,7 @@ export default function MotionSkillThumb({ packSlug, packTitle, name }: Props) {
       case "infographic":
         return (<g>{[0, 1, 2].map((i) => (<g key={i}><circle cx={96 + i * 104} cy="58" r="30" fill={i === 1 ? c2 : c1} /><text x={96 + i * 104} y="67" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">{[12, 86, 4][i]}</text><rect x={62 + i * 104} y="104" width="68" height="8" rx="4" fill="#ffffff55" /></g>))}</g>);
       case "deck":
-        return (<g><rect x="92" y="20" width="216" height="92" rx="8" fill="#f8fafc" /><rect x="112" y="38" width="120" height="10" rx="4" fill={c1} /><rect x="112" y="58" width="150" height="7" rx="3" fill="#94a3b8" /><rect x="112" y="72" width="104" height="7" rx="3" fill="#94a3b8" /><rect x="236" y="68" width="52" height="34" rx="4" fill={c2} opacity=".85" />{bars.slice(0, 12).map((h, i) => (<rect key={i} x={92 + i * 18} y={134 - h / 6} width="10" height={h / 3} rx="4" fill={i < 7 ? c1 : "#ffffff44"} />))}</g>);
+        return (<g><rect x="92" y="20" width="216" height="92" rx="8" fill="#f8fafc" /><rect x="112" y="38" width="120" height="10" rx="4" fill={c1} /><rect x="112" y="58" width="150" height="7" rx="3" fill="#94a3b8" /><rect x="112" y="72" width="104" height="7" rx="3" fill="#94a3b8" /><rect x="236" y="68" width="52" height="34" rx="4" fill={c2} opacity=".85" />{bars.slice(0, 10).map((h, i) => (<rect key={i} x={150 + i * 18} y={134 - h / 6} width="10" height={h / 3} rx="4" fill={i < 6 ? c1 : "#ffffff44"} />))}</g>);
       case "storyboard":
         return (<g>{[0, 1, 2].map((i) => (<g key={i}><rect x={44 + i * 112} y={34 + (i % 2) * 16} width="96" height="72" rx="9" fill="#ffffff18" stroke={i === 1 ? c2 : c1} strokeWidth="3" /><rect x={58 + i * 112} y={50 + (i % 2) * 16} width="52" height="8" rx="4" fill="#fff" /><rect x={58 + i * 112} y={68 + (i % 2) * 16} width="68" height="6" rx="3" fill="#ffffff66" /></g>))}</g>);
       case "repo":
@@ -168,7 +168,7 @@ export default function MotionSkillThumb({ packSlug, packTitle, name }: Props) {
       case "lottie":
         return (<g><circle cx="200" cy="74" r="48" fill="none" stroke={c1} strokeWidth="8" strokeDasharray="70 34" strokeLinecap="round" /><polygon points="188,54 188,94 224,74" fill="#fff" /></g>);
       case "ascii":
-        return (<g fontFamily="monospace" fontSize="19" fill={soft}>{["# . : * # .", ". * # : . #", ": . # * : .", "* : . # . *"].map((t, i) => (<text key={t} x="104" y={48 + i * 28}>{t}</text>))}</g>);
+        return (<g fontFamily="monospace" fontSize="19" fill={soft}>{["# . : * # .", ". * # : . #", ": . # * : .", "* : . # . *"].map((t, i) => (<text key={t} x="104" y={34 + i * 24}>{t}</text>))}</g>);
       case "easing":
         return (<g><path d="M58 126 C150 126 170 26 342 26" fill="none" stroke={c1} strokeWidth="7" strokeLinecap="round" /><line x1="58" y1="126" x2="342" y2="126" stroke="#ffffff44" strokeWidth="3" /><circle cx="238" cy="52" r="11" fill="#fff" /></g>);
       case "palette":
@@ -180,7 +180,7 @@ export default function MotionSkillThumb({ packSlug, packTitle, name }: Props) {
       case "logo":
         return (<g><path d="M200 24 L238 92 L312 92 L252 128 L274 196 L200 152 L126 196 L148 128 L88 92 L162 92Z" transform="scale(.72) translate(78 -6)" fill={c1} /><circle cx="200" cy="76" r="58" fill="none" stroke={soft} strokeWidth="3" strokeDasharray="8 8" /></g>);
       case "sdf":
-        return (<g>{Array.from({ length: 60 }, (_, i) => { const x = (i % 10) * 36 + 22; const y = Math.floor(i / 10) * 20 + 16; const d = Math.hypot(x - 200, y - 74); return (<rect key={i} x={x - 16} y={y - 9} width="32" height="18" rx="3" fill={`hsl(${(hue + d * 1.6) % 360} 80% ${28 + Math.max(0, 40 - d / 2)}%)`} />); })}<circle cx="200" cy="74" r="40" fill="none" stroke="#fff" strokeWidth="3" /><text x="200" y="80" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="monospace">gl_FragColor</text></g>);
+        return (<g>{Array.from({ length: 60 }, (_, i) => { const x = (i % 10) * 36 + 22; const y = Math.floor(i / 10) * 20 + 16; const d = Math.hypot(x - 200, y - 74); return (<rect key={i} x={x - 16} y={y - 9} width="32" height="18" rx="3" fill={`hsl(${(hue + d * 1.6) % 360} 80% ${28 + Math.max(0, 40 - d / 2)}%)`} />); })}<circle cx="200" cy="74" r="40" fill="none" stroke="#fff" strokeWidth="3" /><text x="200" y="80" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="monospace">gl_FragColor</text></g>);
       case "aurora":
         return (<g>{[0, 1, 2, 3].map((i) => (<path key={i} d={`M0 ${52 + i * 24} C90 ${14 + i * 22} 170 ${96 + i * 8} 250 ${48 + i * 20} C310 ${16 + i * 18} 360 ${62 + i * 16} 400 ${38 + i * 20} L400 150 L0 150Z`} fill={`hsl(${(hue + i * 34) % 360} 85% 58%)`} opacity={0.32 + i * 0.16} />))}</g>);
       case "kinetic":

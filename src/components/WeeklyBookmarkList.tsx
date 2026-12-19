@@ -1,23 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { WEEKLY_BOOKMARK_KEY, readStringList, writeStringList } from "@/lib/bookmarks";
+import { WEEKLY_BOOKMARK_KEY, parseStringList } from "@/lib/bookmarks";
+import { useStoredList } from "@/lib/useStoredList";
 
 export type WeeklyRepoItem = { name: string; url: string; summary: string; date: string };
 
 export function WeeklyBookmarkList({ items }: { items: WeeklyRepoItem[] }) {
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
-
-  useEffect(() => {
-    setBookmarks(readStringList(WEEKLY_BOOKMARK_KEY));
-  }, []);
+  const [bookmarks, setBookmarks] = useStoredList(WEEKLY_BOOKMARK_KEY, parseStringList);
 
   const toggle = (name: string) => {
-    setBookmarks((prev) => {
-      const next = prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name];
-      writeStringList(WEEKLY_BOOKMARK_KEY, next);
-      return next;
-    });
+    setBookmarks(bookmarks.includes(name) ? bookmarks.filter((n) => n !== name) : [...bookmarks, name]);
   };
 
   if (!items.length) return null;
