@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { COURSES, getCourse } from "@/lib/courses";
+import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
 import { getAllLessons, getLesson, lessonHref } from "@/lib/lessons";
 import { getPromptsByLesson } from "@/lib/course-prompts";
 import { Markdown } from "@/components/Markdown";
@@ -17,9 +17,44 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { course, slug } = await params;
+  const c = getCourse(course);
   const lesson = getLesson(course, slug);
   if (!lesson) return {};
-  return { title: `${lesson.number}강 ${lesson.title}`, description: lesson.subtitle };
+  const title = `${lesson.number}강 ${lesson.title}`;
+  const ogTitle = c ? `${title} · ${c.title} · 대충 코딩 스쿨 대충영어` : title;
+  const url = `/lectures/${course}/${slug}`;
+  const ogImage = c ? courseOgImage(c) : undefined;
+  return {
+    title,
+    description: lesson.subtitle,
+    alternates: { canonical: url },
+    openGraph: {
+      title: ogTitle,
+      description: lesson.subtitle,
+      url,
+      siteName: "대충 코딩 스쿨 · 대충영어",
+      locale: "ko_KR",
+      type: "website",
+      ...(ogImage
+        ? {
+            images: [
+              {
+                url: ogImage,
+                width: c?.ogImageWidth ?? 1280,
+                height: c?.ogImageHeight ?? 720,
+                alt: c?.title ?? title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: ogImage ? "summary_large_image" : "summary",
+      title: ogTitle,
+      description: lesson.subtitle,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
 }
 
 export default async function LessonPage({ params }: { params: Promise<Params> }) {

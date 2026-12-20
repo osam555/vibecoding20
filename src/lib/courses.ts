@@ -879,3 +879,14 @@ export const COURSES: Course[] = [
 export function getCourse(slug: string) {
   return COURSES.find((c) => c.slug === slug);
 }
+
+export function youtubeThumbnail(youtubeUrl?: string): string | undefined {
+  if (!youtubeUrl) return undefined;
+  const m = youtubeUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+  return m ? `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` : undefined;
+}
+
+/** 썸네일 있는 강좌는 공유 메타에도 같은 썸네일이 들어가게 한다. */
+export function courseOgImage(course: Course): string | undefined {
+  return course.ogImage ?? youtubeThumbnail(course.youtubeUrl);
+}
