@@ -74,14 +74,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 href="https://brain-hz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full md:flex bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 transition-all border border-slate-200 dark:border-white/10"
+                className="group hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full md:flex bg-card hover:bg-accent-soft transition-all border border-line shadow-sm"
                 title="대충영어 (brain-hz.com)"
               >
                 <div className="flex items-center justify-center h-5 w-5 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-white" aria-hidden>
                   <Image src="/daechung-logo.png" alt="대충영어 로고" width={20} height={20} className="object-cover" />
                 </div>
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-200 leading-none pt-0.5">대충영어 <span className="font-normal opacity-70 ml-0.5">brain-hz</span></span>
-                <span className="text-[10px] opacity-50 ml-0.5">↗</span>
+                <span className="text-[13px] font-extrabold text-foreground leading-none pt-0.5">대충영어 <span className="font-semibold text-muted ml-0.5">brain-hz</span></span>
+                <span className="text-[10px] font-bold text-muted ml-0.5">↗</span>
               </a>
             </div>
             <div className="flex min-w-0 items-center gap-3">
