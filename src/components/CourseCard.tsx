@@ -53,7 +53,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           ▶ 프로그램 바로 실행하기
         </Link>
       )}
-      {course.youtubeUrl && <YoutubeCopyButton url={course.youtubeUrl} />}
+      {course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
       <Link href={`/lectures/${course.slug}`} className="flex flex-1 flex-col">
         <p className="mt-3 font-medium">{course.tagline}</p>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.description}</p>
