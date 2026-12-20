@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   images: {
+    // public/cases/k-feat/og.svg 같은 자체 SVG 썸네일을 next/image로 쓰기 위해 허용한다.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       { protocol: "https", hostname: "24hrs-site.vercel.app", pathname: "/images/**" },
@@ -60,11 +64,23 @@ const nextConfig: NextConfig = {
         destination: "/homepage",
         permanent: true,
       },
-      {
-        source: "/cases/:path*",
-        destination: "/homepage/:path*",
+      // 주의: "/cases/:path*"로 넓히면 public/cases/<slug>/og.png 같은
+      // 썸네일 이미지까지 /homepage/...로 리다이렉트돼 깨진다.
+      // 옛 사례 페이지 주소(슬러그)만 정확히 리다이렉트한다.
+      // 새 사례를 추가하면 여기에 슬러그를 함께 넣는다.
+      ...[
+        "youngliving",
+        "uforia-plus",
+        "punolchi",
+        "pmi-korea-leader-club",
+        "24hrs",
+        "makeupforl",
+        "k-feat",
+      ].map((slug) => ({
+        source: `/cases/${slug}`,
+        destination: `/homepage/${slug}`,
         permanent: true,
-      },
+      })),
     ];
   },
 };
