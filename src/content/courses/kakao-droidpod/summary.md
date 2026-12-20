@@ -19,7 +19,7 @@ updated: '2026-12-20'
 
 ## 사례 보기 — 공식 데모 3가지
 
-공식 소개 페이지의 데모는 폰 화면이 움직이는 GIF처럼 사례를 보여줍니다. 아래 3가지를 강좌용 움직이는 그림으로 다시 그렸습니다. 실제 기기 시험 결과가 아니라, **무엇을 시킬 수 있는지**를 보는 예시입니다.
+공식 GitHub에 올라온 사례 GIF를 그대로 가져왔습니다. 폰 화면이 실제로 움직이는 모습을 보면서 **무엇을 시킬 수 있는지** 감을 잡으세요. 실제 기기 시험 결과가 아니라 공식 데모 예시입니다.
 
 ### 1. 알림을 보고 답장하기
 
@@ -29,9 +29,11 @@ updated: '2026-12-20'
 
 ### 2. 예약을 찾아 공유하기
 
-어제 한 예약을 찾아 오늘 19:00, 4명, 주소와 지도를 가족방에 보냅니다. 앱을 열고 정보를 찾아 공유하는 흐름입니다.
+어제 한 예약을 찾아 오늘 19:00, 4명, 주소와 지도를 가족방에 보냅니다. 아래가 공식 GitHub 사례 GIF입니다. 에이전트가 예약 앱을 열고, 정보를 찾고, 채팅방에 공유하는 흐름이 폰 화면으로 그대로 움직입니다.
 
-<img src="/lectures/kakao-droidpod/case-2-reservation.svg" alt="사례 2 예약을 찾아 공유하기" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+<img src="https://hyunseob.github.io/droidpod/assets/booking-demo.gif" alt="드로이드팟 공식 사례 GIF — 예약을 찾아 가족방에 공유하기" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;border-radius:12px" loading="lazy" />
+
+*공식 사례 GIF 출처: [HyunSeob/droidpod](https://github.com/HyunSeob/droidpod) (MIT)*
 
 ### 3. 쿠폰을 비교해 주문 준비하기
 

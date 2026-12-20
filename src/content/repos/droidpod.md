@@ -26,6 +26,14 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 
 핵심은 에이전트에게 **내 메인 폰이 아니라, 따로 비워 둔 폰 하나를 맡긴다**는 점이다.
 
+### 공식 사례 GIF — 예약을 찾아 가족방에 공유하기
+
+공식 GitHub에 올라온 사례 GIF다. 에이전트가 예약 앱을 열고 시간·주소·지도를 찾아 채팅방에 보내는 흐름이 폰 화면으로 그대로 움직인다.
+
+<img src="https://hyunseob.github.io/droidpod/assets/booking-demo.gif" alt="드로이드팟 공식 사례 GIF — 예약을 찾아 가족방에 공유하기" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;border-radius:12px" loading="lazy" />
+
+*공식 사례 GIF 출처: [HyunSeob/droidpod](https://github.com/HyunSeob/droidpod) (MIT)*
+
 ## 무엇을 할 수 있나
 
 공식 소개가 보여 주는 대표 용도는 네 가지다.
