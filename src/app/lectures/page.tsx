@@ -88,6 +88,81 @@ const TABS = [
   },
 ] as const;
 
+const KAKAO_COMPARE = [
+  {
+    slug: "kakao-personal-automation",
+    name: "개인 계정 자동화 5가지",
+    definition: "비즈니스 채널(공식 API) 없이 개인 카톡을 자동화하는 다섯 갈래를 같은 틀로 비교해 하나를 고르는 개념 강좌",
+    needs: "방식마다 다름 — PlayMCP 나와의 채팅방, PC 접근성, 매크로, 부계정·공기계 등. 먼저 자동화할 일 한 가지를 정하기",
+    fit: "가볍게 시작하고 싶거나, 어떤 방식이 안전한지부터 알고 싶을 때",
+    caution: "공식 기능이 아닌 방식은 모두 약관·계정 제한 위험이 있다고 보고 시작. 자동 답장 같은 바깥 쓰기는 사람 승인 뒤에만. 로컬 DB·LOCO는 권하지 않음",
+  },
+  {
+    slug: "kakao-chatbot",
+    name: "오픈채팅 챗봇 만들기",
+    definition: "내가 운영하는 오픈채팅·단톡방에서 호출어로 부르면 내 자료로 답하고, 정해진 시각에 안내를 올리는 챗봇",
+    needs: "안드로이드 공기계(상시 충전·와이파이) + 본계정이 아닌 부계정(다른 전화번호), 메신저봇R, Vercel 계정과 AI API 키, 내 자료와 내가 운영하는 방",
+    fit: "오픈채팅·단톡방 운영에서 반복 질문과 정기 안내를 줄이고 싶을 때",
+    caution: "오픈채팅용 공식 봇 API가 없어 알림을 읽고 답장하는 비공식 방식 — 약관·계정 제한 위험. 내가 운영하는 방에서만, 동의·광고 표시·개인정보 선 지키기",
+  },
+  {
+    slug: "kakao-droidpod",
+    name: "피클로 카톡 발송 자동화 (드로이드팟)",
+    definition: "남는 안드로이드 폰을 피클 전용 폰으로 만들어, 에이전트가 실제 앱을 열고 화면·알림을 읽고 조작하게 하기. 카톡 전용이 아니라 다른 앱도 다룰 수 있고, 이 강좌에서는 카톡 답장·발송을 예로 듦",
+    needs: "Android 9 이상 남는 폰(듀얼넘버로 한 개 폰으로 하는 방법도 강좌에 있음), Tailscale 계정, 피클 등 에이전트 계정, 상시 충전·와이파이",
+    fit: "피클이 카톡을 비롯해 폰 앱을 실제로 열고 읽고 조작하는 일까지 맡아야 할 때",
+    caution: "드로이드팟은 폰을 만지는 눈과 손, 테일스케일은 피클이 폰까지 오는 길 — 둘 다 필요하고 듀얼넘버여도 테일스케일은 필요. 메인 폰 말고 전용 폰에 필요한 앱·계정만, 민감 앱 보호는 직접 골라야 함. 대량 발송이 아닌 개인 비서 용도, 발송은 사람 승인 뒤",
+  },
+  {
+    slug: "kakao-joyride",
+    name: "ChatGPT로 카톡 화면 조작하기 (Joyride)",
+    definition: "안드로이드 화면과 마이크를 공유해 ChatGPT가 앱을 직접 조작하는 실험 도구. 카톡 전용이 아니라 다른 앱 화면도 조작할 수 있고, 이 강좌에서는 카톡 읽기·요약·답장 초안을 예로 듦",
+    needs: "ChatGPT Pro와 Skydive 지원 지역 조건, ARM64·Android 13 이상 폰, 접근성 기능(Joyride Controls) 허용",
+    fit: "카톡을 비롯해 폰 앱 화면을 보며 조작하게 하고 싶고, 읽기·요약·답장 초안부터 맡겨 보고 싶을 때",
+    caution: "OpenAI 공식 앱이 아닌 실험적 오픈소스 포트. 세션 동안 화면·마이크 오디오가 OpenAI와 공유되고 10분 뒤 자동 종료. 한국 계정·지역에서 되는지 먼저 확인(보장 없음). 은행·결제·인증·민감한 대화 화면은 띄우지 않기, 전송은 사람 확인 뒤",
+  },
+] as const;
+
+function KakaoCompare() {
+  return (
+    <details open className="mb-8 rounded-2xl border border-line bg-card p-5 sm:p-6">
+      <summary className="cursor-pointer text-xl font-black tracking-tight">
+        카톡 자동화, 뭐부터 할까?
+        <span className="ml-2 text-sm font-bold text-muted">네 가지 방법 비교 (눌러서 접기/펴기)</span>
+      </summary>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        목적별 선택: 가볍게 시작하려면 개인 계정 5가지 비교부터, 오픈채팅 운영이면 오픈채팅 챗봇,
+        피클이 실제 발송까지 해야 하면 드로이드팟, 화면을 보며 조작하게 하려면 Joyride를 보세요.
+        드로이드팟과 Joyride는 카톡만 되는 도구가 아니라 폰의 다른 앱도 열고 조작할 수 있으며,
+        여기서는 카톡 자동화를 예로 비교합니다.
+      </p>
+      <div className="mt-5 hidden gap-4 border-b border-line pb-2 text-xs font-black text-muted md:grid md:grid-cols-[1.1fr_1.4fr_1.4fr_1.2fr_1.6fr]">
+        <span>방법</span>
+        <span>한 줄 정의</span>
+        <span>필요한 것</span>
+        <span>잘 맞는 경우</span>
+        <span>주의점</span>
+      </div>
+      {KAKAO_COMPARE.map((row) => (
+        <div
+          key={row.slug}
+          className="grid grid-cols-1 gap-2 border-b border-line py-4 text-sm leading-relaxed last:border-b-0 md:grid-cols-[1.1fr_1.4fr_1.4fr_1.2fr_1.6fr] md:gap-4"
+        >
+          <p className="font-black">
+            <Link href={`/lectures/${row.slug}`} className="text-accent hover:opacity-80">
+              {row.name} →
+            </Link>
+          </p>
+          <p><span className="font-black text-muted md:hidden">한 줄 정의 · </span>{row.definition}</p>
+          <p><span className="font-black text-muted md:hidden">필요한 것 · </span>{row.needs}</p>
+          <p><span className="font-black text-muted md:hidden">잘 맞는 경우 · </span>{row.fit}</p>
+          <p><span className="font-black text-muted md:hidden">주의점 · </span>{row.caution}</p>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 type TabId = (typeof TABS)[number]["id"];
 
 export default async function LecturesPage({
@@ -171,6 +246,7 @@ export default async function LecturesPage({
           );
         })}
       </nav>
+      {activeTab === "kakao" && <KakaoCompare />}
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {courses.map((c) => (
           <CourseCard key={c.slug} course={c} lessonCount={getAllLessons(c.slug).length} />
