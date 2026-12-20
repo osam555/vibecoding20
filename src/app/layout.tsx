@@ -5,6 +5,7 @@ import Image from "next/image";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { FooterStats } from "@/components/FooterStats";
 import { Analytics } from "@vercel/analytics/react";
 
 const sans = Noto_Sans_KR({
@@ -93,8 +94,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="flex-1">{children}</main>
         <footer className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-6 md:px-8 lg:px-12 py-8 text-sm text-muted">
-            <p>© {new Date().getFullYear()} 바이브코딩 스쿨 · <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">대충영어 (brain-hz.com)</a>. 모든 강의는 무료로 공개됩니다.</p>
+          <div className="mx-auto max-w-6xl px-6 md:px-8 lg:px-12 py-10 text-center text-sm text-muted">
+            <p className="text-xl font-black text-foreground">바이브코딩 스쿨 자료실</p>
+            <p className="mt-3">
+              문의:{" "}
+              <a
+                href="mailto:osam@brain-hz.com"
+                className="font-bold text-red-600 underline-offset-4 hover:underline dark:text-red-400"
+              >
+                osam@brain-hz.com
+              </a>
+            </p>
+            <div className="mx-auto mt-7 max-w-3xl border-y border-line py-5">
+              <p>
+                ⚠ 본 사이트의 모든 콘텐츠(강좌·자료·프로그램)는 저작권법의 보호를
+                받습니다.
+              </p>
+              <p className="mt-2 font-bold text-red-600 dark:text-red-400">
+                무단 복제, 재판매 및 재배포를 엄격히 금지합니다.
+              </p>
+            </div>
+            <p className="mt-6">
+              © {new Date().getFullYear()} 바이브코딩 스쿨 ·{" "}
+              <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">대충영어 (brain-hz.com)</a>
+              . All rights reserved. 모든 강의는 무료로 공개됩니다.
+            </p>
+            <FooterStats />
           </div>
         </footer>
         <Analytics />
