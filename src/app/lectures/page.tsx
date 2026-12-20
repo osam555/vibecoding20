@@ -16,6 +16,9 @@ const PICKLE_MUSE_ORDER = [
   "overseas-shorts-automation",
   "shorts-automation-plan",
   "shorts-hunter",
+  "script-writer",
+  "reelpack",
+  "auto-upload",
   "claude-skills-prompt",
   "agent-homepage",
 ] as const;
@@ -60,12 +63,17 @@ export default async function LecturesPage({
     tab === "vibe" ? "vibe" : tab === "video" ? "video" : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
-  const pickleMuseCourses = PICKLE_MUSE_ORDER.map((slug) =>
-    COURSES.find((c) => c.slug === slug),
-  ).filter((c) => c !== undefined);
-  const videoCourses = VIDEO_ORDER.map((slug) =>
-    COURSES.find((c) => c.slug === slug),
-  ).filter((c) => c !== undefined);
+  const orderedCourses = (order: readonly string[], track: TabId) => {
+    const ordered = order
+      .map((slug) => COURSES.find((c) => c.slug === slug))
+      .filter((c) => c !== undefined);
+    const rest = COURSES.filter(
+      (c) => c.track === track && !order.includes(c.slug),
+    );
+    return [...ordered, ...rest];
+  };
+  const pickleMuseCourses = orderedCourses(PICKLE_MUSE_ORDER, "pickle-muse");
+  const videoCourses = orderedCourses(VIDEO_ORDER, "video");
   const vibeCourses = COURSES.filter(
     (c) => c.track !== "pickle-muse" && c.track !== "video",
   );
