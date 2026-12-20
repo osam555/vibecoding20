@@ -22,22 +22,22 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibecoding20.vercel.app"),
   title: {
-    default: "바이브코딩 스쿨 · 대충영어",
-    template: "%s · 바이브코딩 스쿨 대충영어",
+    default: "대충 코딩 스쿨 · 대충영어",
+    template: "%s · 대충 코딩 스쿨 대충영어",
   },
   description:
     "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
   openGraph: {
-    title: "바이브코딩 스쿨 · 대충영어",
+    title: "대충 코딩 스쿨 · 대충영어",
     description: "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
     url: "https://vibecoding20.vercel.app",
-    siteName: "바이브코딩 스쿨 · 대충영어",
+    siteName: "대충 코딩 스쿨 · 대충영어",
     images: [
       {
         url: "/hero-globe.jpg",
         width: 1200,
         height: 630,
-        alt: "바이브코딩 스쿨",
+        alt: "대충 코딩 스쿨",
       },
     ],
     locale: "ko_KR",
@@ -65,12 +65,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 md:px-8 lg:px-12 h-14">
             <div className="flex shrink-0 items-center gap-3">
               <Link href="/" className="flex items-center gap-2.5 font-black tracking-tight hover:opacity-90 transition-opacity">
-                <div className="flex flex-shrink-0 items-center justify-center h-6 w-6 rounded-lg bg-gradient-to-br from-[#4ade80] to-accent text-white shadow-md shadow-accent/20 ring-1 ring-accent/30" aria-hidden>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-                    <path fillRule="evenodd" d="M9.315 3.144a.75.75 0 0 1 1.37 0l1.28 3.52c.245.674.782 1.21 1.455 1.456l3.52 1.28a.75.75 0 0 1 0 1.37l-3.52 1.28a.25.25 0 0 0-.142.142l-1.28 3.52a.75.75 0 0 1-1.37 0l-1.28-3.52a.25.25 0 0 0-.142-.142l-3.52-1.28a.75.75 0 0 1 0-1.37l3.52-1.28a.25.25 0 0 0 .142-.142l1.28-3.52Zm8.435 11.45a.75.75 0 0 1 1.096-.164l.873.714a.75.75 0 1 1-.951 1.159l-.873-.715a.75.75 0 0 1-.145-1.094Zm-10.5 0a.75.75 0 0 1-.145 1.094l-.873.715a.75.75 0 1 1-.951-1.159l.873-.714a.75.75 0 0 1 1.096.164Z" clipRule="evenodd" />
-                  </svg>
+                <div className="flex flex-shrink-0 items-center justify-center h-7 rounded-lg bg-gradient-to-br from-[#4ade80] to-accent px-2 text-sm font-black leading-none text-white shadow-md shadow-accent/20 ring-1 ring-accent/30">
+                  대충
                 </div>
-                <span className="whitespace-nowrap leading-none pt-0.5 text-lg">바이브코딩 스쿨</span>
+                <span className="whitespace-nowrap leading-none pt-0.5 text-lg">코딩 스쿨</span>
               </Link>
               <a
                 href="https://brain-hz.com/"
@@ -95,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <footer className="border-t border-line">
           <div className="mx-auto max-w-6xl px-6 md:px-8 lg:px-12 py-10 text-center text-sm text-muted">
-            <p className="text-xl font-black text-foreground">바이브코딩 스쿨 자료실</p>
+            <p className="text-xl font-black text-foreground">대충 코딩 스쿨 자료실</p>
             <p className="mt-3">
               문의:{" "}
               <a
@@ -115,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
             </div>
             <p className="mt-6">
-              © {new Date().getFullYear()} 바이브코딩 스쿨 ·{" "}
+              © {new Date().getFullYear()} 대충 코딩 스쿨 ·{" "}
               <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">대충영어 (brain-hz.com)</a>
               . All rights reserved. 모든 강의는 무료로 공개됩니다.
             </p>
