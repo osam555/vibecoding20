@@ -16,7 +16,30 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const doc = loadDoc<RepoDoc>("repos", slug);
-  return doc ? { title: doc.title, description: doc.summary } : {};
+  if (!doc) return {};
+  return {
+    title: doc.title,
+    description: doc.summary,
+    ...(doc.ogImage
+      ? {
+          openGraph: {
+            title: doc.title,
+            description: doc.summary,
+            url: `https://vibecoding20.vercel.app/github/${doc.slug}`,
+            siteName: "대충 코딩 스쿨 · 대충영어",
+            images: [{ url: doc.ogImage, width: 1280, height: 720, alt: doc.title }],
+            locale: "ko_KR",
+            type: "article",
+          },
+          twitter: {
+            card: "summary_large_image",
+            title: doc.title,
+            description: doc.summary,
+            images: [doc.ogImage],
+          },
+        }
+      : {}),
+  };
 }
 
 export default async function GithubDocPage({ params }: { params: Promise<Params> }) {
@@ -29,6 +52,7 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
           (match) => ({ name: match[1], url: match[2], summary: match[3].trim(), date: doc.date }),
         )
       : [];
+  const youtubeId = doc.youtubeUrl?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/)?.[1];
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-sm text-muted">
@@ -61,6 +85,30 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
           )}
         </div>
       </header>
+      {youtubeId && (
+        <section aria-label="원본 영상" className="mt-8">
+          <p className="mb-3 rounded-xl border border-line bg-card px-4 py-3 text-sm leading-relaxed">
+            이 글은 아래 유튜브 영상을 보고 만든 정리입니다. 설치·시연 장면은 원본 영상으로 확인하세요.
+          </p>
+          <div className="aspect-video overflow-hidden rounded-2xl border border-line bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+              title={doc.title}
+              className="h-full w-full"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            원본 영상:{" "}
+            <a href={doc.youtubeUrl} target="_blank" rel="noopener noreferrer" className="font-bold hover:text-accent">
+              유튜브에서 보기 ↗
+            </a>
+          </p>
+        </section>
+      )}
       {weeklyItems.length > 0 && (
         <div className="mt-8 rounded-2xl border border-line bg-card p-5">
           <WeeklyBookmarkList items={weeklyItems} />
