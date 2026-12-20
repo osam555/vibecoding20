@@ -3,15 +3,29 @@ title: ChatGPT로 카톡 화면 조작하기 — Joyride 과정 요약
 updated: '2026-12-20'
 ---
 
+## 영상 2개 — 모바일용 · PC용
+
+### 📱 모바일용 — Joyride (안드로이드)
+
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px">
-<iframe src="https://www.youtube-nocookie.com/embed/ucrqeu9T0aI" title="ChatGPT로 카톡 화면 조작하기 — Joyride" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/ucrqeu9T0aI" title="모바일용 — ChatGPT로 카톡 화면 조작하기 — Joyride" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 </div>
 
-출처: 원본 영상 · [유튜브에서 보기](https://youtu.be/ucrqeu9T0aI)
+출처: 모바일용 원본 영상 · [유튜브에서 보기](https://youtu.be/ucrqeu9T0aI)
+
+### 💻 PC용 — ChatGPT 스카이다이브 무료로 쓰는 방법 (Windows·Mac)
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px">
+<iframe src="https://www.youtube-nocookie.com/embed/QtCtnls3JHw" title="PC용 — 미국에서 난리 난 챗GPT 스카이다이브 무료로 쓰는 방법" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
+
+출처: PC용 영상 「미국에서 난리 난 챗GPT 스카이다이브 무료로 쓰는 방법 ㄷㄷ」 · [유튜브에서 보기](https://youtu.be/QtCtnls3JHw)
+
+PC용 영상은 ChatGPT Pro 없이 스카이다이브를 흉내 낸 무료 앱(Windows용 OpenSky, Mac용 Freefall)을 설치하고 Ollama·Gemini·ChatGPT와 연결해 음성으로 명령하는 과정을 다룹니다. 아래 강좌 본문은 모바일용 Joyride 기준입니다.
 
 출처: [GitHub fundotinc/joyride](https://github.com/fundotinc/joyride)
 
-이 강좌는 위 유튜브 영상과 2026-12-20 GitHub README를 기준으로 정리했습니다. 실제 기기에 설치해 시험한 것은 아닙니다.
+이 강좌는 모바일용 유튜브 영상과 2026-12-20 GitHub README를 기준으로 정리했습니다. 실제 기기에 설치해 시험한 것은 아닙니다.
 
 ## Joyride가 하는 일
 
