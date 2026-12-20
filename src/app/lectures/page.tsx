@@ -8,6 +8,21 @@ import { SectionHeader } from "@/components/SectionHeader";
 export const metadata: Metadata = {
   title: "강좌",
   description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+  openGraph: {
+    title: "강좌 · 대충 코딩 스쿨 대충영어",
+    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+    url: "https://vibecoding20.vercel.app/lectures",
+    siteName: "대충 코딩 스쿨 · 대충영어",
+    images: [{ url: "/hero-globe.jpg", width: 1200, height: 630, alt: "대충 코딩 스쿨 강좌" }],
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "강좌 · 대충 코딩 스쿨 대충영어",
+    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+    images: ["/hero-globe.jpg"],
+  },
 };
 
 const PICKLE_MUSE_ORDER = [
