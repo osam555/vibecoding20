@@ -115,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="mt-6">
               © {new Date().getFullYear()} 대충 코딩 스쿨 ·{" "}
               <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">대충영어 (brain-hz.com)</a>
-              . All rights reserved. 모든 강의는 무료로 공개됩니다.
+              . All rights reserved.
             </p>
             <FooterStats />
           </div>
