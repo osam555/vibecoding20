@@ -3,9 +3,15 @@ title: ChatGPT로 카톡 화면 조작하기 — Joyride 과정 요약
 updated: '2026-12-20'
 ---
 
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px">
+<iframe src="https://www.youtube-nocookie.com/embed/ucrqeu9T0aI" title="ChatGPT로 카톡 화면 조작하기 — Joyride" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
+
+출처: 원본 영상 · [유튜브에서 보기](https://youtu.be/ucrqeu9T0aI)
+
 출처: [GitHub fundotinc/joyride](https://github.com/fundotinc/joyride)
 
-이 강좌는 2026-12-20 GitHub README를 기준으로 정리했습니다. 실제 기기에 설치해 시험한 것은 아닙니다.
+이 강좌는 위 유튜브 영상과 2026-12-20 GitHub README를 기준으로 정리했습니다. 실제 기기에 설치해 시험한 것은 아닙니다.
 
 ## Joyride가 하는 일
 

@@ -358,9 +358,8 @@ export const COURSES: Course[] = [
     slug: "kakao-joyride",
     track: "kakao",
     uploadedAt: "2026-12-20",
-    ogImage: "/lectures/kakao-joyride/og.svg",
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
+    ogImage: "https://i.ytimg.com/vi/ucrqeu9T0aI/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/ucrqeu9T0aI",
     title: "ChatGPT로 카톡 화면 조작하기 — Joyride",
     tagline: "안드로이드 화면과 마이크를 공유해 ChatGPT가 앱을 직접 조작하는 실험 도구, 카톡에 쓸 때의 순서와 주의점",
     description:
@@ -371,6 +370,7 @@ export const COURSES: Course[] = [
     parts: ["1부 · 자격과 준비", "2부 · 설치와 세션", "3부 · 카톡 활용과 안전"],
     badge: "새 강좌 · Joyride",
     highlights: [
+      "원본 유튜브 영상 임베드와 영상 썸네일·링크 복사",
       "OpenAI 공식 앱이 아닌 실험적 오픈소스 포트(MIT), OpenAI와 제휴 아님",
       "ChatGPT Pro·지원 지역 조건과 ARM64·Android 13 이상 먼저 확인",
       "설치 → ChatGPT 로그인 → Enable app access → Joyride Controls 켜기",
