@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2e2b"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="760" y="70" width="300" height="490" rx="42" fill="#f8fafc"/>
+  <rect x="790" y="120" width="240" height="64" rx="18" fill="#fee500"/>
+  <rect x="790" y="210" width="190" height="54" rx="18" fill="#e2e8f0"/>
+  <rect x="840" y="290" width="190" height="54" rx="18" fill="#bbf7d0"/>
+  <rect x="790" y="370" width="150" height="54" rx="18" fill="#e2e8f0"/>
+  <circle cx="910" cy="500" r="34" fill="#16a34a"/>
+  <path d="M896 500l10 10 20-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="150" font-family="sans-serif" font-size="34" font-weight="700" fill="#86efac">카톡 자동화 · Joyride</text>
+  <text x="80" y="250" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">ChatGPT로</text>
+  <text x="80" y="340" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">카톡 화면 조작하기</text>
+  <text x="80" y="430" font-family="sans-serif" font-size="34" fill="#d1fae5">화면 공유 세션 · 읽기·초안부터</text>
+  <text x="80" y="490" font-family="sans-serif" font-size="34" fill="#d1fae5">전송은 사람 확인 뒤</text>
+</svg>
