@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
@@ -5,6 +8,7 @@ import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   const isProgram = Boolean(course.programUrl);
+  const [expanded, setExpanded] = useState(false);
   return (
     <article
       className={`group flex flex-col rounded-2xl border bg-card p-6 transition hover:border-accent hover:shadow-sm ${
@@ -54,21 +58,38 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
         </Link>
       )}
       {course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
-      <Link href={`/lectures/${course.slug}`} className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col">
         <p className="mt-3 font-medium">{course.tagline}</p>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.description}</p>
-        <dl className="mt-5 grid gap-2 border-t border-line pt-4 text-sm">
-          <div className="flex gap-2">
-            <dt className="w-14 shrink-0 text-muted">대상</dt>
-            <dd>{course.audience}</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt className="w-14 shrink-0 text-muted">결과물</dt>
-            <dd>{course.outcome}</dd>
-          </div>
-        </dl>
-        {isProgram && <span className="mt-4 text-sm font-bold text-accent">강좌 설명 보기 →</span>}
-      </Link>
+        <p className={`mt-3 text-sm leading-relaxed text-muted ${expanded ? "" : "line-clamp-3"}`}>
+          {course.description}
+        </p>
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-2 self-start text-sm font-bold text-accent transition hover:opacity-80"
+        >
+          {expanded ? "설명 접기 ▲" : "설명 더 보기 ▼"}
+        </button>
+        {expanded && (
+          <dl className="mt-5 grid gap-2 border-t border-line pt-4 text-sm">
+            <div className="flex gap-2">
+              <dt className="w-14 shrink-0 text-muted">대상</dt>
+              <dd>{course.audience}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="w-14 shrink-0 text-muted">결과물</dt>
+              <dd>{course.outcome}</dd>
+            </div>
+          </dl>
+        )}
+        <Link
+          href={`/lectures/${course.slug}`}
+          className="mt-4 text-sm font-bold text-accent transition hover:opacity-80"
+        >
+          {isProgram ? "강좌 설명 보기 →" : "강좌 보기 →"}
+        </Link>
+      </div>
     </article>
   );
 }
