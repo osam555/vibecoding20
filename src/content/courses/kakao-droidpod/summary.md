@@ -17,6 +17,30 @@ updated: '2026-12-20'
 
 핵심은 에이전트에게 **내 메인 폰이 아니라, 따로 비워 둔 폰 하나를 맡긴다**는 점입니다.
 
+## 사례 보기 — 공식 데모 3가지
+
+공식 소개 페이지의 데모는 폰 화면이 움직이는 GIF처럼 사례를 보여줍니다. 아래 3가지를 강좌용 움직이는 그림으로 다시 그렸습니다. 실제 기기 시험 결과가 아니라, **무엇을 시킬 수 있는지**를 보는 예시입니다.
+
+### 1. 알림을 보고 답장하기
+
+가족이 저녁 시간을 묻고, 배달 알림까지 함께 확인한 뒤 19시를 제안합니다. 사용자가 승인하면 잠긴 폰에서 가족방에 답장이 전송됩니다.
+
+<img src="/lectures/kakao-droidpod/case-1-alert-reply.svg" alt="사례 1 알림을 보고 답장하기" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
+### 2. 예약을 찾아 공유하기
+
+어제 한 예약을 찾아 오늘 19:00, 4명, 주소와 지도를 가족방에 보냅니다. 앱을 열고 정보를 찾아 공유하는 흐름입니다.
+
+<img src="/lectures/kakao-droidpod/case-2-reservation.svg" alt="사례 2 예약을 찾아 공유하기" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
+### 3. 쿠폰을 비교해 주문 준비하기
+
+평소 피자를 다시 주문하되 쿠폰을 비교해 예산 안에 맞추고, 결제 전에는 반드시 승인을 기다립니다. 돈이 나가는 일은 자동 실행하지 않는 것이 이 강좌의 규칙입니다.
+
+<img src="/lectures/kakao-droidpod/case-3-coupon-order.svg" alt="사례 3 쿠폰을 비교해 주문 준비하기" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
+원본 데모: [드로이드팟 공식 소개 페이지에서 사례 보기](https://hyunseob.github.io/droidpod/)
+
 ## 드로이드팟과 테일스케일, 역할이 다릅니다
 
 한 줄로 말하면 **드로이드팟은 폰을 실제로 만지는 눈과 손**이고, **테일스케일(Tailscale)은 피클이 그 폰까지 찾아오는 길**입니다. 둘 중 하나만으로는 안 됩니다.
