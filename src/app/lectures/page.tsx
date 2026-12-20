@@ -7,10 +7,10 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "강좌",
-  description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+  description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
   openGraph: {
     title: "강좌 · 대충 코딩 스쿨 대충영어",
-    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
     url: "https://vibecoding20.vercel.app/lectures",
     siteName: "대충 코딩 스쿨 · 대충영어",
     images: [{ url: "/hero-globe.jpg", width: 1200, height: 630, alt: "대충 코딩 스쿨 강좌" }],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "강좌 · 대충 코딩 스쿨 대충영어",
-    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
+    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
     images: ["/hero-globe.jpg"],
   },
 };
@@ -39,6 +39,12 @@ const SHORTS_PROGRAM_ORDER = [
   "script-writer",
   "reelpack",
   "auto-upload",
+] as const;
+
+const KAKAO_ORDER = [
+  "kakao-automation",
+  "kakao-personal-automation",
+  "kakao-chatbot",
 ] as const;
 
 const VIDEO_ORDER = [
@@ -60,6 +66,12 @@ const TABS = [
     label: "쇼츠 자동화 프로그램",
     description:
       "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램입니다.",
+  },
+  {
+    id: "kakao",
+    label: "카톡 자동화",
+    description:
+      "공식 채널·개인 계정·오픈채팅을 구분해 내 길부터 고르고, 개인 계정 자동화와 오픈채팅 챗봇 실습으로 이어지는 코너입니다.",
   },
   {
     id: "vibe",
@@ -86,7 +98,9 @@ export default async function LecturesPage({
   const activeTab: TabId =
     tab === "shorts-programs"
       ? "shorts-programs"
-      : tab === "vibe"
+      : tab === "kakao"
+        ? "kakao"
+        : tab === "vibe"
         ? "vibe"
         : tab === "video"
           ? "video"
@@ -107,11 +121,13 @@ export default async function LecturesPage({
     SHORTS_PROGRAM_ORDER,
     "shorts-programs",
   );
+  const kakaoCourses = orderedCourses(KAKAO_ORDER, "kakao");
   const videoCourses = orderedCourses(VIDEO_ORDER, "video");
   const vibeCourses = COURSES.filter(
     (c) =>
       c.track !== "pickle-muse" &&
       c.track !== "shorts-programs" &&
+      c.track !== "kakao" &&
       c.track !== "video",
   );
   const courses =
@@ -119,12 +135,15 @@ export default async function LecturesPage({
       ? pickleMuseCourses
       : activeTab === "shorts-programs"
         ? shortsProgramCourses
+        : activeTab === "kakao"
+        ? kakaoCourses
         : activeTab === "video"
           ? videoCourses
           : vibeCourses;
   const counts: Record<TabId, number> = {
     "pickle-muse": pickleMuseCourses.length,
     "shorts-programs": shortsProgramCourses.length,
+    kakao: kakaoCourses.length,
     vibe: vibeCourses.length,
     video: videoCourses.length,
   };

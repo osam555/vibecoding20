@@ -8,7 +8,7 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
-  track?: "pickle-muse" | "shorts-programs" | "vibe" | "video";
+  track?: "pickle-muse" | "shorts-programs" | "kakao" | "vibe" | "video";
   uploadedAt?: string;
   ogImage?: string;
   ogImageWidth?: number;
@@ -327,7 +327,32 @@ export const COURSES: Course[] = [
     ],
   },
   {
+    slug: "kakao-automation",
+    track: "kakao",
+    uploadedAt: "2026-12-20",
+    ogImage: "/hero-wave.jpg",
+    title: "카톡 자동화 시작하기",
+    tagline: "공식 채널·개인 계정·오픈채팅 중 내 상황에 맞는 길을 먼저 고르기",
+    description:
+      "카톡 자동화는 한 가지가 아닙니다. 고객 상담·알림은 카카오톡 채널과 공식 API가 기본이고, 개인 계정 자동화는 비즈니스 채널 없이 내 카톡 업무를 돕는 비공식 갈래이며, 오픈채팅 챗봇은 내가 운영하는 방에서 호출어와 정기 안내에 답하는 별도 구조입니다. 이 강좌는 세 길을 대상·준비물·할 수 있는 것·위험으로 나란히 비교해, 먼저 볼 강좌를 정하게 합니다. 개인 계정 방식은 「카카오 개인 계정 자동화 5가지」, 방 운영은 「카톡 오픈채팅 챗봇 만들기」로 이어집니다. 비공식 방식은 약관·계정 제한 위험이 있고, 자동 발송·답장 같은 바깥 쓰기는 사람이 승인한 뒤에만 실행합니다.",
+    level: "입문",
+    audience: "카톡 상담·안내·반복 업무를 자동화하고 싶지만 공식 채널, 개인 계정, 오픈채팅 중 무엇부터 해야 할지 모르는 1인 사업자·방 운영자",
+    outcome: "세 길 비교표 + 내 상황 선택 + 이어서 볼 강좌 1개 + 자동 발송 승인 규칙표",
+    parts: ["1부 · 세 길 구분", "2부 · 내 상황 고르기", "3부 · 안전 규칙과 다음 강좌"],
+    badge: "새 강좌 · 길잡이",
+    highlights: [
+      "공식 채널·개인 계정·오픈채팅을 대상과 준비물로 구분",
+      "고객 상담·알림은 공식 채널이 기본인 이유",
+      "개인 계정 자동화는 「카카오 개인 계정 자동화 5가지」로 연결",
+      "방 운영 챗봇은 「카톡 오픈채팅 챗봇 만들기」로 연결",
+      "비공식 방식의 약관·계정 제한 위험 먼저 확인",
+      "AI는 초안까지, 발송·답장은 사람 승인 뒤",
+    ],
+    relatedSkills: ["permissions-and-safety", "mcp-and-tools"],
+  },
+  {
     slug: "kakao-personal-automation",
+    track: "kakao",
     uploadedAt: "2026-11-09",
     title: "카카오 개인 계정 자동화 5가지",
     tagline: "비즈니스 채널 없이 개인 카톡을 자동화하는 다섯 갈래를 같은 틀로 비교하고 하나를 고르기",
@@ -811,6 +836,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-chatbot",
+    track: "kakao",
     uploadedAt: "2026-10-06",
     title: "카톡 오픈채팅 챗봇 만들기",
     tagline: "내 방에서 호출어로 답하고, 정해진 시각에 안내하는 챗봇을 직접 만들고 운영하기",
