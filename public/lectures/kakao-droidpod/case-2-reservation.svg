@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="사례 2 · 예약을 찾아 공유하기">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
+.b{opacity:0;animation:show 9s infinite}
+@keyframes show{0%{opacity:0;transform:translateY(8px)}8%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+.dot{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+<rect width="800" height="520" rx="24" fill="#f8fafc"/>
+<rect x="36" y="28" width="728" height="464" rx="20" fill="white" stroke="#e2e8f0"/>
+<circle class="dot" cx="72" cy="72" r="9" fill="#22c55e"/>
+<text x="94" y="80" font-size="26" font-weight="700" fill="#111827">사례 2 · 예약을 찾아 공유하기</text>
+<text x="70" y="118" font-size="18" fill="#64748b">앱 열기 → 정보 찾기 → 확인 → 공유</text>
+<g class="b" style="animation-delay:0.0s"><rect x="70" y="150" width="430" height="44" rx="14" fill="#fff7cc" stroke="#cbd5e1"/><text x="88" y="178" font-size="19" fill="#111827">어제 예약한 오늘 저녁 식당 찾아줘</text></g><g class="b" style="animation-delay:1.4s"><rect x="210" y="206" width="430" height="44" rx="14" fill="#e8f5e9" stroke="#cbd5e1"/><text x="228" y="234" font-size="19" fill="#111827">피클: 예약 앱에서 오늘 예약을 찾았습니다.</text></g><g class="b" style="animation-delay:2.8s"><rect x="70" y="262" width="430" height="44" rx="14" fill="#fff7cc" stroke="#cbd5e1"/><text x="88" y="290" font-size="19" fill="#111827">오늘 19:00 · 4명</text></g><g class="b" style="animation-delay:4.199999999999999s"><rect x="210" y="318" width="430" height="44" rx="14" fill="#e8f5e9" stroke="#cbd5e1"/><text x="228" y="346" font-size="19" fill="#111827">시간과 주소를 가족방에 보낼까요?</text></g><g class="b" style="animation-delay:5.6s"><rect x="70" y="374" width="430" height="44" rx="14" fill="#dbeafe" stroke="#cbd5e1"/><text x="88" y="402" font-size="19" fill="#111827">✓ 시간·주소·지도를 함께 전송</text></g>
+<text x="70" y="478" font-size="15" fill="#94a3b8">공식 소개 페이지 데모 사례를 강좌용으로 다시 그린 그림입니다.</text>
+</svg>
