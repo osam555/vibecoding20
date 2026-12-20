@@ -8,7 +8,7 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
-  track?: "pickle-muse" | "vibe" | "video";
+  track?: "pickle-muse" | "shorts-programs" | "vibe" | "video";
   uploadedAt?: string;
   ogImage?: string;
   ogImageWidth?: number;
@@ -48,7 +48,7 @@ export const COURSES: Course[] = [
     slug: "shorts-hunter",
     programUrl: "/tools/shorts-hunter-v1.html",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "shorts-programs",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "쇼츠 헌터 v1.1 — 소재 후보 찾기",
@@ -74,7 +74,7 @@ export const COURSES: Course[] = [
     slug: "script-writer",
     programUrl: "/tools/script-writer-v1.html",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "shorts-programs",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "대본 작성 v1 — 쇼츠 대본·제목·일본어판",
@@ -99,13 +99,13 @@ export const COURSES: Course[] = [
     slug: "reelpack",
     programUrl: "/tools/reelpack-v1.html",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "shorts-programs",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "릴팩형 자동 제작 v1 — 쇼츠·캐러셀 자동 제작",
     tagline: "소재·대본을 넣으면 한국 쇼츠·일본 쇼츠·인스타 캐러셀을 브라우저에서 바로 제작",
     description:
-      "쇼츠 자동화 4개 프로그램 중 3번 릴팩형 자동 제작의 첫 웹 버전입니다. OpenAI·Claude·Gemini API 키를 넣으면 장면·자막·위아래 제목·일본어판·캐러셀 카드로 이뤄진 제작안을 자동 생성하고, 키가 없으면 프롬프트 복사나 직접 입력으로 쓸 수 있습니다. 제작안은 장면마다 초·한국어 자막·일본어 자막으로 검수·수정할 수 있고, 원본 영상 파일을 올리면 그 위에 자막·제목을 얹어, 없으면 배경+자막 영상으로 한국판·일본판을 각각 렌더링해 내려받습니다. 음성 파일이 있으면 영상에 합쳐지고, 인스타 캐러셀은 4:5 카드 PNG로 내려받습니다. API 키와 프로젝트 저장은 브라우저에만 남습니다. 링크만으로 남의 영상을 내려받지는 않으며, 저작권·사실 확인·게시 판단은 사람이 합니다.",
+      "쇼츠 자동화 4개 프로그램 중 3번 릴팩형 자동 제작의 첫 웹 버전���니다. OpenAI·Claude·Gemini API 키를 넣으면 장면·자막·위아래 제목·일본어판·캐러셀 카드로 이뤄진 제작안을 자동 생성하고, 키가 없으면 프롬프트 복사나 직접 입력으로 쓸 수 있습니다. 제작안은 장면마다 초·한국어 자막·일본어 자막으로 검수·수정할 수 있고, 원본 영상 파일을 올리면 그 위에 자막·제목을 얹어, 없으면 배경+자막 영상으로 한국판·일본판을 각각 렌더링해 내려받습니다. 음성 파일이 있으면 영상에 합쳐지고, 인스타 캐러셀은 4:5 카드 PNG로 내려받습니다. API 키와 프로젝트 저장은 브라우저에만 남습니다. 링크만으로 남의 영상을 내려받지는 않으며, 저작권·사실 확인·게시 판단은 사람이 합니다.",
     level: "도구 · 실습",
     audience: "대본까지 만든 소재를 한국·일본 쇼츠와 캐러셀로 한 번에 제작하려는 사람",
     outcome: "한국 쇼츠 영상 + 일본 쇼츠 영상 + 인스타 캐러셀 카드 PNG + 검수 가능한 제작안",
@@ -124,7 +124,7 @@ export const COURSES: Course[] = [
     slug: "auto-upload",
     programUrl: "/tools/auto-upload-v1.html",
     uploadedAt: "2026-12-20",
-    track: "pickle-muse",
+    track: "shorts-programs",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
     youtubeUrl: "https://youtu.be/Kuu1Mjc0m2o",
     title: "자동 업로드 v1 — 유튜브 게시·예약·기록",
@@ -189,7 +189,7 @@ export const COURSES: Course[] = [
     title: "해외 쇼츠 재가공 자동화",
     tagline: "검증된 해외 짧은 영상 소재를 한국 쇼츠·일본 쇼츠·인스타 캐러셀로 재가공하기",
     description:
-      "유튜브 영상 「10초 만에 755만 원 자동화 제작법 대공개」(로다준, 48:22)를 강좌로 정리했습니다. 해외에서 검증된 짧은 영상 소재를 찾아 원본을 역추적하고, GPT 대본과 AI 목소리, 자막·장면 편집을 거쳐 한국 쇼츠로 만든 뒤 일본 쇼츠와 인스타 캐러셀로 확장하고, 자동 제작·업로드까지 잇는 흐름을 4강으로 나눴습니다. 원본 영상을 강좌 안에 임베드해 보면서 따라 할 수 있습니다. 제목과 영상 속 수익 수치는 출연자의 주장·사례로, 같은 결과가 보장되지 않습니다. 저작권·공정 사용 설명도 출연자의 설명이며, 실제 사용 전 별도 확인이 필요합니다.",
+      "유튜브 영상 「10초 만에 755만 원 자동화 제작법 대공개」(로다준, 48:22)를 강좌로 정리했습니다. 해외에서 검증된 짧은 영상 소재를 찾아 원본을 역추적하고, GPT 대본과 AI 목소리, 자막·장면 편집을 거쳐 한국 쇼츠로 만든 뒤 일본 쇼츠와 인스타 캐러셀로 확장하고, 자동 ��작·업로드까지 잇는 흐름을 4강으로 나눴습니다. 원본 영상을 강좌 안에 임베드해 보면서 따라 할 수 있습니다. 제목과 영상 속 수익 수치는 출연자의 주장·사례로, 같은 결과가 보장되지 않습니다. 저작권·공정 사용 설명도 출연자의 설명이며, 실제 사용 전 별도 확인이 필요합니다.",
     level: "초보",
     audience: "쇼츠·릴스·캐러셀 콘텐츠를 빠르게 만들고, 한 소재를 여러 언어·채널로 확장하고 싶은 사람",
     outcome: "해외 소재 후보 목록 + 한국 쇼츠 1개 + 일본 쇼츠 변환본 + 인스타 캐러셀 1세트 + 자동화 흐름 설계",
@@ -521,7 +521,7 @@ export const COURSES: Course[] = [
     badge: "Windows · macOS",
     highlights: [
       "네이버 키워드 도구로 검색량·경쟁도 분석",
-      "30개 주제 키워드 캘린더 한 번에 생성",
+      "30개 주제 키워드 캘린더 한 번�� 생성",
       "Claude Code 리서치 → 출처 달린 초안 자동 작성",
       "OG 이미지·본문 삽입 이미지 자동 생성",
       "스마트에디터에 브라우저 자동화로 원고 채우기",

@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "강좌",
-  description: "피클·뮤즈 에이전트 수익화, 바이브 코딩, 영상 제작 자동화 강좌",
+  description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 바이브 코딩, 영상 제작 자동화 강좌",
 };
 
 const PICKLE_MUSE_ORDER = [
@@ -15,12 +15,15 @@ const PICKLE_MUSE_ORDER = [
   "muse-instagram",
   "overseas-shorts-automation",
   "shorts-automation-plan",
+  "claude-skills-prompt",
+  "agent-homepage",
+] as const;
+
+const SHORTS_PROGRAM_ORDER = [
   "shorts-hunter",
   "script-writer",
   "reelpack",
   "auto-upload",
-  "claude-skills-prompt",
-  "agent-homepage",
 ] as const;
 
 const VIDEO_ORDER = [
@@ -36,6 +39,12 @@ const TABS = [
     label: "피클·뮤즈 에이전트 수익화",
     description:
       "피클과 뮤즈 에이전트로 조사·콘텐츠·발행·쇼츠 제작을 자동화하고 수익화로 잇는 강좌입니다.",
+  },
+  {
+    id: "shorts-programs",
+    label: "쇼츠 자동화 프로그램",
+    description:
+      "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램입니다.",
   },
   {
     id: "vibe",
@@ -60,7 +69,13 @@ export default async function LecturesPage({
 }) {
   const { tab } = await searchParams;
   const activeTab: TabId =
-    tab === "vibe" ? "vibe" : tab === "video" ? "video" : "pickle-muse";
+    tab === "shorts-programs"
+      ? "shorts-programs"
+      : tab === "vibe"
+        ? "vibe"
+        : tab === "video"
+          ? "video"
+          : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
   const orderedCourses = (order: readonly string[], track: TabId) => {
@@ -73,18 +88,28 @@ export default async function LecturesPage({
     return [...ordered, ...rest];
   };
   const pickleMuseCourses = orderedCourses(PICKLE_MUSE_ORDER, "pickle-muse");
+  const shortsProgramCourses = orderedCourses(
+    SHORTS_PROGRAM_ORDER,
+    "shorts-programs",
+  );
   const videoCourses = orderedCourses(VIDEO_ORDER, "video");
   const vibeCourses = COURSES.filter(
-    (c) => c.track !== "pickle-muse" && c.track !== "video",
+    (c) =>
+      c.track !== "pickle-muse" &&
+      c.track !== "shorts-programs" &&
+      c.track !== "video",
   );
   const courses =
     activeTab === "pickle-muse"
       ? pickleMuseCourses
-      : activeTab === "video"
-        ? videoCourses
-        : vibeCourses;
+      : activeTab === "shorts-programs"
+        ? shortsProgramCourses
+        : activeTab === "video"
+          ? videoCourses
+          : vibeCourses;
   const counts: Record<TabId, number> = {
     "pickle-muse": pickleMuseCourses.length,
+    "shorts-programs": shortsProgramCourses.length,
     vibe: vibeCourses.length,
     video: videoCourses.length,
   };
