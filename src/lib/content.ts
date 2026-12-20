@@ -69,6 +69,8 @@ export type RepoDoc = {
   date: string;
   tags?: string[];
   repoUrl?: string;
+  youtubeUrl?: string;
+  ogImage?: string;
   order?: number;
   minutes?: number;
 };
