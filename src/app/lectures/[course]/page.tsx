@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { COURSES, getCourse } from "@/lib/courses";
+import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
 import { getAllLessons, getCourseSummary, lessonHref } from "@/lib/lessons";
 import { loadCollection, type Skill } from "@/lib/content";
 import { getCoursePrompts, groupByLesson } from "@/lib/course-prompts";
@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!c) return {};
   const title = `${c.title} · 대충 코딩 스쿨 대충영어`;
   const url = `/lectures/${c.slug}`;
+  const ogImage = courseOgImage(c);
   return {
     title: c.title,
     description: c.tagline,
@@ -33,11 +34,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       siteName: "대충 코딩 스쿨 · 대충영어",
       locale: "ko_KR",
       type: "website",
-      ...(c.ogImage
+      ...(ogImage
         ? {
             images: [
               {
-                url: c.ogImage,
+                url: ogImage,
                 width: c.ogImageWidth ?? 1280,
                 height: c.ogImageHeight ?? 720,
                 alt: c.title,
@@ -47,10 +48,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         : {}),
     },
     twitter: {
-      card: c.ogImage ? "summary_large_image" : "summary",
+      card: ogImage ? "summary_large_image" : "summary",
       title,
       description: c.tagline,
-      ...(c.ogImage ? { images: [c.ogImage] } : {}),
+      ...(ogImage ? { images: [ogImage] } : {}),
     },
   };
 }

@@ -359,6 +359,7 @@ export const COURSES: Course[] = [
     track: "kakao",
     uploadedAt: "2026-11-09",
     ogImage: "https://i.ytimg.com/vi/dpCMlsstt2o/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/dpCMlsstt2o",
     title: "카카오 개인 계정 자동화 5가지",
     tagline: "비즈니스 채널 없이 개인 카톡을 자동화하는 다섯 갈래를 같은 틀로 비교하고 하나를 고르기",
     description:
@@ -844,6 +845,7 @@ export const COURSES: Course[] = [
     track: "kakao",
     uploadedAt: "2026-10-06",
     ogImage: "https://i.ytimg.com/vi/cUt4jGWf7rw/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/cUt4jGWf7rw",
     title: "카톡 오픈채팅 챗봇 만들기",
     tagline: "내 방에서 호출어로 답하고, 정해진 시각에 안내하는 챗봇을 직접 만들고 운영하기",
     description:
@@ -876,4 +878,15 @@ export const COURSES: Course[] = [
 
 export function getCourse(slug: string) {
   return COURSES.find((c) => c.slug === slug);
+}
+
+export function youtubeThumbnail(youtubeUrl?: string): string | undefined {
+  if (!youtubeUrl) return undefined;
+  const m = youtubeUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
+  return m ? `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` : undefined;
+}
+
+/** 썸네일 있는 강좌는 공유 메타에도 같은 썸네일이 들어가게 한다. */
+export function courseOgImage(course: Course): string | undefined {
+  return course.ogImage ?? youtubeThumbnail(course.youtubeUrl);
 }
