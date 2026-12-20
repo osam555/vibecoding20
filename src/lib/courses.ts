@@ -330,7 +330,6 @@ export const COURSES: Course[] = [
     slug: "kakao-automation",
     track: "kakao",
     uploadedAt: "2026-12-20",
-    ogImage: "/hero-wave.jpg",
     title: "카톡 자동화 시작하기",
     tagline: "공식 채널·개인 계정·오픈채팅 중 내 상황에 맞는 길을 먼저 고르기",
     description:
