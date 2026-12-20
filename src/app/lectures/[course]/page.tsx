@@ -34,7 +34,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       locale: "ko_KR",
       type: "website",
       ...(c.ogImage
-        ? { images: [{ url: c.ogImage, width: 1280, height: 720, alt: c.title }] }
+        ? {
+            images: [
+              {
+                url: c.ogImage,
+                width: c.ogImageWidth ?? 1280,
+                height: c.ogImageHeight ?? 720,
+                alt: c.title,
+              },
+            ],
+          }
         : {}),
     },
     twitter: {
