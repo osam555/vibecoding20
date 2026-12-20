@@ -6,10 +6,12 @@ order: 22
 date: "2026-12-20"
 tags: ["드로이드팟","안드로이드","MCP","에이전트 도구"]
 repoUrl: https://github.com/HyunSeob/droidpod
+youtubeUrl: https://youtu.be/57wGPSrlNj0
+ogImage: https://i.ytimg.com/vi/57wGPSrlNj0/maxresdefault.jpg
 minutes: 12
 ---
 
-2026-12-20 공식 소개 페이지 기준으로 정리했다. 실제 기기에 설치해 시험한 것은 아니므로, 설치 전 공식 페이지에서 최신 안내를 한 번 더 확인하는 편이 좋다.
+이 글은 위 유튜브 영상 「안드로이드 공기계 활용법, 피클이 카톡 답장을 합니다 (무료 오픈소스)」를 보고 만든 정리다. 2026-12-20 공식 소개 페이지 기준으로 정리했다. 실제 기기에 설치해 시험한 것은 아니므로, 설치 전 공식 페이지에서 최신 안내를 한 번 더 확인하는 편이 좋다.
 
 ## 1. 무엇인가 — 한 줄로
 
@@ -149,5 +151,6 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트 전용 폰으로 만
 
 ## 출처
 
+- 원본 영상: https://youtu.be/57wGPSrlNj0
 - 공식 소개: https://hyunseob.github.io/droidpod/
 - 공식 저장소: https://github.com/HyunSeob/droidpod

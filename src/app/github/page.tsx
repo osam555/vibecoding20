@@ -56,6 +56,7 @@ export default function GithubPage() {
       date: doc.date,
       tags: doc.tags,
       minutes: doc.minutes,
+      thumbnail: doc.ogImage,
       topic: topicByCategory[doc.category] ?? doc.category,
       searchText: [doc.title, doc.summary, doc.category, doc.date, ...(doc.tags ?? []), doc.content].join(" "),
     })),
