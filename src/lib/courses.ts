@@ -11,6 +11,8 @@ export type Course = {
   track?: "pickle-muse" | "vibe" | "video";
   uploadedAt?: string;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   youtubeUrl?: string;
   programUrl?: string;
   relatedSkills?: readonly string[];
@@ -261,6 +263,9 @@ export const COURSES: Course[] = [
     slug: "agent-homepage",
     track: "pickle-muse",
     uploadedAt: "2026-12-19",
+    ogImage: "/images/lectures/agent-homepage-og.png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
     title: "에이전트로 홈피 구축",
     tagline: "챗GPT·제미나이로 설계도를 만들고, 뮤즈·피클 같은 에이전트로 홈페이지를 만들어 버셀로 올리기",
     description:
