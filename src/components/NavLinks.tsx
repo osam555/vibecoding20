@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/github", label: "GitHub" },
   { href: "/ideas", label: "아이디어" },
   { href: "/homepage", label: "홈피 구축사례" },
+  { href: "/shorts-programs", label: "쇼츠 자동화 프로그램" },
 ];
 
 export function NavLinks() {
