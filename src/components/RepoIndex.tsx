@@ -16,6 +16,7 @@ export type RepoIndexItem = {
   date?: string;
   tags?: string[];
   minutes?: number;
+  thumbnail?: string;
   topic?: string;
   searchText: string;
 };
@@ -134,6 +135,12 @@ export function RepoIndex({ items, categories }: { items: RepoIndexItem[]; categ
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {group.map((item) => (
                     <article key={item.id} className="flex flex-col rounded-xl border border-line bg-card p-5">
+                      {item.thumbnail && (
+                        <Link href={item.href} className="mb-4 block overflow-hidden rounded-lg border border-line">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={item.thumbnail} alt={`${item.title} 썸네일`} className="aspect-video w-full object-cover" loading="lazy" />
+                        </Link>
+                      )}
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           {item.external ? (
