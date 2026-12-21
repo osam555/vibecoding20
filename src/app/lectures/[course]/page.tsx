@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { course } = await params;
   const c = getCourse(course);
   if (!c) return {};
-  const title = `${c.title} · 대충 코딩 스쿨 대충영어`;
+  const title = `${c.title} · 대충영어 코딩스쿨`;
   const url = `/lectures/${c.slug}`;
   const ogImage = courseOgImage(c);
   return {
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title,
       description: c.tagline,
       url,
-      siteName: "대충 코딩 스쿨 · 대충영어",
+      siteName: "대충영어 코딩스쿨",
       locale: "ko_KR",
       type: "website",
       ...(ogImage
