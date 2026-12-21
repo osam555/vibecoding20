@@ -161,6 +161,49 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="start" className="mx-auto max-w-5xl px-4 py-14">
+        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">어디서 시작할까요?</h2>
+        <p className="mt-2 text-muted">지금 상황에 맞는 갈래부터 고르세요. 순서대로 따라가면 됩니다.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              step: "1",
+              title: "완전 처음이에요",
+              desc: "에이전트로 홈피 구축부터. 코딩 없이 내 홈페이지 주소를 먼저 만듭니다.",
+              href: "/lectures/agent-homepage",
+              cta: "에이전트로 홈피 구축 →",
+            },
+            {
+              step: "2",
+              title: "쇼츠로 수익화를 노려요",
+              desc: "쇼츠 자동화 프로그램 4개를 순서대로. 소재 찾기 → 대본 → 제작 → 업로드.",
+              href: "/shorts-programs",
+              cta: "쇼츠 자동화 프로그램 →",
+            },
+            {
+              step: "3",
+              title: "카톡 일을 맡기고 싶어요",
+              desc: "카톡 자동화 비교표에서 내 상황에 맞는 방법부터 고릅니다.",
+              href: "/lectures?tab=kakao",
+              cta: "카톡 자동화 비교표 →",
+            },
+          ].map((path) => (
+            <Link
+              key={path.step}
+              href={path.href}
+              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:border-accent hover:shadow-sm"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-base font-black text-white">
+                {path.step}
+              </span>
+              <h3 className="mt-4 text-xl font-black tracking-tight group-hover:text-accent">{path.title}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-muted">{path.desc}</p>
+              <span className="mt-4 text-sm font-bold text-accent">{path.cta}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section id="basics" className="border-t border-line bg-card">
         <div className="mx-auto max-w-5xl px-4 py-12">
           <Link href="/basics" className="group block rounded-xl border border-line bg-background p-6 transition hover:border-accent hover:shadow-sm">
