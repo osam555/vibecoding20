@@ -7,13 +7,13 @@ import { CASES } from "@/lib/cases";
 export const metadata: Metadata = {
   title: "홈페이지 구축사례",
   description:
-    "대충 코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+    "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
   openGraph: {
-    title: "홈페이지 구축사례 · 대충 코딩 스쿨 대충영어",
+    title: "홈페이지 구축사례 · 대충영어 코딩스쿨",
     description:
-      "대충 코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+      "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
     url: "https://vibecoding20.vercel.app/homepage",
-    siteName: "대충 코딩 스쿨 · 대충영어",
+    siteName: "대충영어 코딩스쿨",
     images: [
       {
         url: "/cases/youngliving/og.png",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "홈페이지 구축사례 · 대충 코딩 스쿨 대충영어",
+    title: "홈페이지 구축사례 · 대충영어 코딩스쿨",
     description:
-      "대충 코딩 스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
+      "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
     images: ["/cases/youngliving/og.png"],
   },
 };

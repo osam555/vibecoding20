@@ -54,7 +54,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
       title={isDark ? "라이트 모드" : "다크 모드"}
-      className="flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted transition hover:border-accent hover:text-foreground"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line text-muted transition hover:border-accent hover:text-foreground"
     >
       {isDark ? (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

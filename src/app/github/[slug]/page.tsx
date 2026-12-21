@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
             title: doc.title,
             description: doc.summary,
             url: `https://vibecoding20.vercel.app/github/${doc.slug}`,
-            siteName: "대충 코딩 스쿨 · 대충영어",
+            siteName: "대충영어 코딩스쿨",
             images: [{ url: doc.ogImage, width: 1280, height: 720, alt: doc.title }],
             locale: "ko_KR",
             type: "article",

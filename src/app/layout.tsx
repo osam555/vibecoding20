@@ -22,22 +22,22 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibecoding20.vercel.app"),
   title: {
-    default: "대충 코딩 스쿨 · 대충영어",
-    template: "%s · 대충 코딩 스쿨 대충영어",
+    default: "대충영어 코딩스쿨",
+    template: "%s · 대충영어 코딩스쿨",
   },
   description:
     "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
   openGraph: {
-    title: "대충 코딩 스쿨 · 대충영어",
+    title: "대충영어 코딩스쿨",
     description: "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
     url: "https://vibecoding20.vercel.app",
-    siteName: "대충 코딩 스쿨 · 대충영어",
+    siteName: "대충영어 코딩스쿨",
     images: [
       {
         url: "/hero-globe.jpg",
         width: 1200,
         height: 630,
-        alt: "대충 코딩 스쿨",
+        alt: "대충영어 코딩스쿨",
       },
     ],
     locale: "ko_KR",
@@ -62,29 +62,41 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 md:px-8 lg:px-12 h-14">
+          <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-12">
             <div className="flex shrink-0 items-center gap-3">
-              <Link href="/" className="flex items-center gap-2.5 font-black tracking-tight hover:opacity-90 transition-opacity">
-                <div className="flex flex-shrink-0 items-center justify-center h-7 rounded-lg bg-gradient-to-br from-[#4ade80] to-accent px-2 text-sm font-black leading-none text-white shadow-md shadow-accent/20 ring-1 ring-accent/30">
-                  대충
-                </div>
-                <span className="whitespace-nowrap leading-none pt-0.5 text-lg">코딩 스쿨</span>
+              <Link
+                href="/"
+                aria-label="대충영어 코딩스쿨 홈"
+                className="-ml-2.5 inline-flex h-9 items-center gap-2 rounded-xl border border-transparent px-2.5 outline-none transition-colors hover:border-line hover:bg-card/60 focus-visible:ring-2 focus-visible:ring-emerald-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                  <span className="text-[15px] font-extrabold leading-none tracking-[-0.02em] text-foreground sm:text-[17px]">
+                    대충영어
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                  />
+                  <span className="text-[15px] font-normal leading-none tracking-[-0.02em] text-foreground/75 sm:text-[17px]">
+                    코딩스쿨
+                  </span>
+                </span>
               </Link>
               <a
                 href="https://brain-hz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full md:flex bg-card hover:bg-accent-soft transition-all border border-line shadow-sm"
+                className="group hidden h-9 items-center gap-2 rounded-full border border-line bg-card pl-1.5 pr-3.5 shadow-sm transition-colors hover:border-accent/40 hover:bg-accent-soft md:flex"
                 title="대충영어 (brain-hz.com)"
               >
-                <div className="flex items-center justify-center h-5 w-5 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-white" aria-hidden>
-                  <Image src="/daechung-logo.png" alt="대충영어 로고" width={20} height={20} className="object-cover" />
-                </div>
-                <span className="text-[13px] font-extrabold text-foreground leading-none pt-0.5">대충영어 <span className="font-semibold text-muted ml-0.5">brain-hz</span></span>
-                <span className="text-[10px] font-bold text-muted ml-0.5">↗</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm transition-transform group-hover:scale-105" aria-hidden="true">
+                  <Image src="/daechung-logo.png" alt="" width={24} height={24} className="object-cover" />
+                </span>
+                <span className="text-[13px] font-extrabold leading-none text-foreground">brain-hz.com</span>
+                <span className="text-[10px] font-bold leading-none text-muted">↗</span>
               </a>
             </div>
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 items-center gap-4 sm:gap-3">
               <NavLinks />
               <ThemeToggle />
             </div>
@@ -93,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <footer className="border-t border-line">
           <div className="mx-auto max-w-6xl px-6 md:px-8 lg:px-12 py-10 text-center text-sm text-muted">
-            <p className="text-xl font-black text-foreground">대충 코딩 스쿨 자료실</p>
+            <p className="text-xl font-black text-foreground">대충영어 코딩스쿨 자료실</p>
             <p className="mt-3">
               문의:{" "}
               <a
@@ -113,8 +125,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
             </div>
             <p className="mt-6">
-              © {new Date().getFullYear()} 대충 코딩 스쿨 ·{" "}
-              <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">대충영어 (brain-hz.com)</a>
+              © {new Date().getFullYear()} 대충영어 코딩스쿨 ·{" "}
+              <a href="https://brain-hz.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent underline font-medium">brain-hz.com</a>
               . All rights reserved.
             </p>
             <FooterStats />

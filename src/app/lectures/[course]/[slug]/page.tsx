@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const lesson = getLesson(course, slug);
   if (!lesson) return {};
   const title = `${lesson.number}강 ${lesson.title}`;
-  const ogTitle = c ? `${title} · ${c.title} · 대충 코딩 스쿨 대충영어` : title;
+  const ogTitle = c ? `${title} · ${c.title} · 대충영어 코딩스쿨` : title;
   const url = `/lectures/${course}/${slug}`;
   const ogImage = c ? courseOgImage(c) : undefined;
   return {
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: ogTitle,
       description: lesson.subtitle,
       url,
-      siteName: "대충 코딩 스쿨 · 대충영어",
+      siteName: "대충영어 코딩스쿨",
       locale: "ko_KR",
       type: "website",
       ...(ogImage
