@@ -29,7 +29,7 @@ export const COURSES: Course[] = [
     ogImage: "/images/lectures/kakao-5years-story.jpg",
     ogImageWidth: 1080,
     ogImageHeight: 1920,
-    youtubeUrl: "https://youtube.com/shorts/QiAJ856GPNw",
+    youtubeUrl: "https://youtube.com/shorts/CPDXVCrFNYM",
     title: "5년치 카톡 특강·강사방 전수 정리 & 183건 자동 발송 실전",
     tagline: "혼자 하면 며칠 걸릴 카톡방 리스트업·중복 제거·팀채팅 개설·순차 발송을 피클 AI 비서로 하루 만에 끝낸 실제 과정",
     description:
