@@ -63,6 +63,12 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
         <p className={`mt-3 text-sm leading-relaxed text-muted ${expanded ? "" : "line-clamp-3"}`}>
           {course.description}
         </p>
+        {course.needs && (
+          <p className="mt-3 text-sm leading-relaxed">
+            <span className="font-bold text-accent">준비물</span>{" "}
+            <span className="text-muted">— {course.needs}</span>
+          </p>
+        )}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}

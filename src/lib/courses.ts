@@ -15,6 +15,7 @@ export type Course = {
   ogImageHeight?: number;
   youtubeUrl?: string;
   programUrl?: string;
+  needs?: string;
   relatedSkills?: readonly string[];
   highlights?: readonly string[];
 };
@@ -22,6 +23,7 @@ export type Course = {
 export const COURSES: Course[] = [
   {
     slug: "shorts-automation-plan",
+    needs: "없음 — 기획서부터 읽고 소재 주제 하나 정하기",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
@@ -46,6 +48,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts-hunter",
+    needs: "YouTube Data API 키(없으면 수동 입력)",
     programUrl: "/tools/shorts-hunter-v1.html",
     uploadedAt: "2026-12-20",
     track: "shorts-programs",
@@ -72,6 +75,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "script-writer",
+    needs: "OpenAI·Claude·Gemini 중 하나의 API 키(없으면 프롬프트 복사)",
     programUrl: "/tools/script-writer-v1.html",
     uploadedAt: "2026-12-20",
     track: "shorts-programs",
@@ -97,6 +101,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "reelpack",
+    needs: "OpenAI·Claude·Gemini 중 하나의 API 키(없으면 프롬프트 복사)",
     programUrl: "/tools/reelpack-v1.html",
     uploadedAt: "2026-12-20",
     track: "shorts-programs",
@@ -122,6 +127,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "auto-upload",
+    needs: "구글 클라우드 OAuth 클라이언트 ID",
     programUrl: "/tools/auto-upload-v1.html",
     uploadedAt: "2026-12-20",
     track: "shorts-programs",
@@ -148,6 +154,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "pickle-ai-assistant",
+    needs: "스마트폰, 피클 계정",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/TTYu6Bma7JQ/maxresdefault.jpg",
@@ -182,6 +189,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "overseas-shorts-automation",
+    needs: "해외 쇼츠 소재, GPT·AI 성우 도구",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/Kuu1Mjc0m2o/maxresdefault.jpg",
@@ -209,6 +217,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "claude-skills-prompt",
+    needs: "Claude 계정, 저장할 프롬프트 하나",
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/muPWZzkaKPk/maxresdefault.jpg",
@@ -236,6 +245,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "muse-instagram",
+    needs: "뮤즈 계정, 인스타그램 계정",
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
     ogImage: "https://i.ytimg.com/vi/QKb0kzep5FM/maxresdefault.jpg",
@@ -261,6 +271,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "agent-homepage",
+    needs: "챗지피티·제미나이 계정, 뮤즈·피클 계정, Vercel 계정",
     track: "pickle-muse",
     uploadedAt: "2026-12-19",
     ogImage: "/images/lectures/agent-homepage-og.png",
@@ -297,6 +308,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "unified-inbox",
+    needs: "노트북, Claude Code, 연결할 채널 계정",
     uploadedAt: "2026-11-09",
     title: "AI 통합 비서 만들기",
     tagline: "카톡·문자·메일·문의·통화를 한 DB 에 모아, 일정·할 일·미답장을 한 화면에서",
@@ -328,6 +340,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-droidpod",
+    needs: "남는 안드로이드 폰",
     track: "kakao",
     uploadedAt: "2026-12-20",
     ogImage: "https://i.ytimg.com/vi/57wGPSrlNj0/maxresdefault.jpg",
@@ -356,6 +369,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-joyride",
+    needs: "Android 13 이상 폰, ChatGPT 로그인",
     track: "kakao",
     uploadedAt: "2026-12-20",
     ogImage: "https://i.ytimg.com/vi/ucrqeu9T0aI/maxresdefault.jpg",
@@ -384,6 +398,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-personal-automation",
+    needs: "카카오톡 계정, 노트북(방식별 부계정·공기계)",
     track: "kakao",
     uploadedAt: "2026-11-09",
     ogImage: "https://i.ytimg.com/vi/dpCMlsstt2o/maxresdefault.jpg",
@@ -410,6 +425,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "topic-shorts",
+    needs: "쇼츠 주제 하나, 노트북",
     uploadedAt: "2026-10-20",
     track: "video",
     ogImage: "https://i.ytimg.com/vi/oCRQP5S-900/maxresdefault.jpg",
@@ -442,6 +458,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "landing-page",
+    needs: "노트북, Claude Code 계정, 소개할 제품·행사 정보",
     uploadedAt: "2026-09-21",
     title: "랜딩페이지 만들기",
     tagline: "15가지 사례로 배우는, 전환율 높은 한 페이지 만들기",
@@ -475,6 +492,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage",
+    needs: "노트북, Claude 계정",
     uploadedAt: "2026-09-20",
     title: "홈페이지 만들기",
     tagline: "가게·개인·포트폴리오 홈페이지를 11일 만에 내 주소로",
@@ -508,6 +526,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-youtube",
+    needs: "클로드 계정, 깃허브 계정, 내 사진·소개 글",
     uploadedAt: "2026-10-06",
     title: "홈페이지 기초 — 유튜브 따라하기",
     tagline: "누나IT 영상을 보며 클로드 아티팩트로 홈페이지 만들고 깃허브로 공개하기",
@@ -536,6 +555,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-cli",
+    needs: "홈페이지 만들기 과정 완료, 노트북, Claude Code",
     uploadedAt: "2026-09-21",
     title: "홈페이지 만들기 — 고급",
     tagline: "지도 API·Analytics·MCP·어드민·SEO·대시보드까지",
@@ -568,6 +588,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "naver-blog",
+    needs: "네이버 계정, 노트북, Claude Code",
     uploadedAt: "2026-09-20",
     title: "네이버 블로그 생성 자동화",
     tagline: "키워드 하나로 리서치·초안·이미지·에디터 입력까지, 주 3편",
@@ -599,6 +620,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts",
+    needs: "노트북, Claude Code, Google 계정, Typecast·ElevenLabs 중 하나",
     uploadedAt: "2026-09-20",
     track: "video",
     title: "쇼츠 자동화",
@@ -632,6 +654,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "video-automation",
+    needs: "노트북, 대본 주제, Typecast·Google Flow 계정",
     uploadedAt: "2026-09-25",
     track: "video",
     title: "영상 자동화",
@@ -668,6 +691,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "sns",
+    needs: "노트북, Claude Code, 배포할 SNS 계정",
     uploadedAt: "2026-09-20",
     title: "SNS 배포 자동화",
     tagline: "글 하나를 다섯 채널에 맞게 변환하고 예약 발행",
@@ -701,6 +725,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "aside",
+    needs: "노트북, Claude Code 데스크탑 앱",
     uploadedAt: "2026-09-21",
     title: "Aside 업무 자동화",
     tagline: "영상·블로그·SNS·수집 — 실제 운영 사례로 배우는 브라우저 업무 자동화",
@@ -739,6 +764,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "vibe-coding",
+    needs: "노트북, Claude Code, Supabase 계정",
     uploadedAt: "2026-09-20",
     title: "웹 서비스 만들기 20강",
     tagline: "코딩을 몰라도, 20일이면 내 서비스가 나옵니다",
@@ -772,6 +798,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "personal-wiki",
+    needs: "노트북, 클로드 데스크탑, 모아 둔 자료",
     uploadedAt: "2026-10-06",
     title: "개인 위키 만들기와 활용",
     tagline: "흩어진 메모를 AI가 읽는 내 지식 창고로, 일정·업무·챗봇까지",
@@ -806,6 +833,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "antigravity",
+    needs: "노트북, 구글 계정",
     uploadedAt: "2026-10-06",
     title: "앤티그래비티로 만들기",
     tagline: "구글 앤티그래비티로 한 페이지 홈페이지를 만들고 확인하고 저장하기",
@@ -835,6 +863,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "book-shorts-promo",
+    needs: "내 책 원고, 노트북",
     uploadedAt: "2026-10-06",
     track: "video",
     title: "책 발간 후 쇼츠 홍보 자동화",
@@ -870,6 +899,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-chatbot",
+    needs: "안드로이드 공기계, 카톡 부계정, 오픈채팅방",
     track: "kakao",
     uploadedAt: "2026-10-06",
     ogImage: "https://i.ytimg.com/vi/cUt4jGWf7rw/maxresdefault.jpg",
