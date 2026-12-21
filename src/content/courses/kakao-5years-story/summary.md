@@ -5,7 +5,7 @@ updated: '2026-12-21'
 
 ## 원본 영상 — 유튜브 Shorts
 
-<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px;max-width:360px;margin:1rem auto"><iframe src="https://www.youtube.com/embed/CPDXVCrFNYM" title="5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리했습니다" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:1rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/CPDXVCrFNYM" title="5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리했습니다" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 ▶ [유튜브에서 보기 — 5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리했습니다](https://youtube.com/shorts/CPDXVCrFNYM) · 영어듣기 대충영어 (@brain-hzcom) · Shorts
 
