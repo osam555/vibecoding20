@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COURSES } from "@/lib/courses";
+import { COURSES, type Course } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "강좌",
-  description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
+  description: "피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
   openGraph: {
     title: "강좌 · 대충 코딩 스쿨 대충영어",
-    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
+    description: "피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
     url: "https://vibecoding20.vercel.app/lectures",
     siteName: "대충 코딩 스쿨 · 대충영어",
     images: [{ url: "/hero-globe.jpg", width: 1200, height: 630, alt: "대충 코딩 스쿨 강좌" }],
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "강좌 · 대충 코딩 스쿨 대충영어",
-    description: "피클·뮤즈 에이전트 수익화, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
+    description: "피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌",
     images: ["/hero-globe.jpg"],
   },
 };
@@ -60,7 +60,7 @@ const VIDEO_ORDER = [
 const TABS = [
   {
     id: "pickle-muse",
-    label: "피클·뮤즈 에이전트 수익화",
+    label: "피클·뮤즈 에이전트",
     description:
       "피클과 뮤즈 에이전트로 조사·콘텐츠·발행·쇼츠 제작을 자동화하고 수익화로 잇는 강좌입니다.",
   },
@@ -185,12 +185,14 @@ export default async function LecturesPage({
           : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
+  const inTrack = (c: Course, track: TabId) =>
+    c.track === track || (c.extraTracks?.includes(track) ?? false);
   const orderedCourses = (order: readonly string[], track: TabId) => {
     const ordered = order
       .map((slug) => COURSES.find((c) => c.slug === slug))
       .filter((c) => c !== undefined);
     const rest = COURSES.filter(
-      (c) => c.track === track && !order.includes(c.slug),
+      (c) => inTrack(c, track) && !order.includes(c.slug),
     );
     return [...ordered, ...rest];
   };
@@ -203,10 +205,10 @@ export default async function LecturesPage({
   const videoCourses = orderedCourses(VIDEO_ORDER, "video");
   const vibeCourses = COURSES.filter(
     (c) =>
-      c.track !== "pickle-muse" &&
-      c.track !== "shorts-programs" &&
-      c.track !== "kakao" &&
-      c.track !== "video",
+      !inTrack(c, "pickle-muse") &&
+      !inTrack(c, "shorts-programs") &&
+      !inTrack(c, "kakao") &&
+      !inTrack(c, "video"),
   );
   const courses =
     activeTab === "pickle-muse"

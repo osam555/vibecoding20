@@ -1,3 +1,5 @@
+export type Track = "pickle-muse" | "shorts-programs" | "kakao" | "vibe" | "video";
+
 export type Course = {
   slug: string;
   title: string;
@@ -8,7 +10,9 @@ export type Course = {
   outcome: string;
   parts: readonly string[];
   badge?: string;
-  track?: "pickle-muse" | "shorts-programs" | "kakao" | "vibe" | "video";
+  track?: Track;
+  /** 같은 강좌를 다른 탭에도 함께 노출할 때 추가하는 보조 트랙 (예: miniapp-crm → 카톡 자동화 + 피클·뮤즈 에이전트) */
+  extraTracks?: readonly Track[];
   uploadedAt?: string;
   ogImage?: string;
   ogImageWidth?: number;
@@ -25,10 +29,11 @@ export const COURSES: Course[] = [
     slug: "miniapp-crm",
     needs: "피클(AI 비서) 앱이 설치된 스마트폰, 구글 계정(구글 시트), 정리할 고객·지인 명단",
     track: "kakao",
+    extraTracks: ["pickle-muse"],
     uploadedAt: "2026-12-22",
-    ogImage: "/images/lectures/miniapp-crm-og.jpg",
-    ogImageWidth: 1080,
-    ogImageHeight: 1920,
+    ogImage: "/images/lectures/miniapp-crm-og-1200x630.jpg",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
     youtubeUrl: "https://www.youtube.com/shorts/dRhTL170SDc",
     title: "피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기",
     tagline: "수첩·엑셀·유료 CRM 없이, 내 폰에서 버튼 세 개로 끝내는 고객관리 — 카톡 223건 발송 뒤 미니앱과 구글 시트를 한 번에 만든 실전 사례",

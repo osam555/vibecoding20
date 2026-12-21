@@ -9,7 +9,7 @@ part: 1부 · 왜 미니앱일까요
 
 ## 영상 먼저 보기
 
-<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px;max-width:360px;margin:1rem auto"><iframe src="https://www.youtube.com/embed/dRhTL170SDc" title="유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:1rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/dRhTL170SDc" title="유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 ▶ [유튜브에서 보기 — 유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!](https://www.youtube.com/shorts/dRhTL170SDc) · 영어듣기 대충영어 (@brain-hzcom) · Shorts
 
