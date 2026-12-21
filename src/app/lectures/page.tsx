@@ -54,6 +54,7 @@ const VIDEO_ORDER = [
   "shorts",
   "video-automation",
   "book-shorts-promo",
+  "talking-3d-character",
 ] as const;
 
 const TABS = [
