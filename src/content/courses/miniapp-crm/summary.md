@@ -3,11 +3,13 @@ title: 피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정
 updated: '2026-12-22'
 ---
 
-## 원본 영상 — 유튜브 Shorts
+## 상세 강의 영상 — 2분 55초 가로 전체 강의
 
-<div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:1rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/dRhTL170SDc" title="유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;width:100%;aspect-ratio:16/9;margin:1.25rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/Cos4SkOxTJg" title="피클 미니앱으로 고객관리 &amp; 지인 신년 인사 한 번에 정리하기 (시니어 따라 하기 상세 강의)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
-▶ [유튜브에서 보기 — 유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!](https://www.youtube.com/shorts/dRhTL170SDc) · 영어듣기 대충영어 (@brain-hzcom) · Shorts
+▶ [유튜브에서 보기 — 피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기 (시니어 따라 하기 상세 강의)](https://www.youtube.com/watch?v=Cos4SkOxTJg) · 영어듣기 대충영어 (@brain-hzcom) · 2분 55초 가로 상세 강의 영상
+
+▶ 짧은 요약 영상 보기: [유튜브 Shorts](https://www.youtube.com/shorts/dRhTL170SDc)
 
 ## 이 강좌에서 배우는 것
 
