@@ -34,7 +34,7 @@ export const COURSES: Course[] = [
     ogImage: "/images/lectures/miniapp-crm-og-1200x630.jpg",
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    youtubeUrl: "https://www.youtube.com/shorts/dRhTL170SDc",
+    youtubeUrl: "https://www.youtube.com/watch?v=Cos4SkOxTJg",
     title: "피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기",
     tagline: "수첩·엑셀·유료 CRM 없이, 내 폰에서 버튼 세 개로 끝내는 고객관리 — 카톡 223건 발송 뒤 미니앱과 구글 시트를 한 번에 만든 실전 사례",
     description:
@@ -45,7 +45,7 @@ export const COURSES: Course[] = [
     parts: ["1부 · 왜 미니앱일까요", "2부 · 주문하고 내 폰에서 찾기", "3부 · 버튼 세 개와 구글 시트", "4부 · 우리 가게와 신년 인사"],
     badge: "영상 임베드 · 7강",
     highlights: [
-      "원본 유튜브 Shorts 임베드 — 유료 고객관리 프로그램 없이, 피클 미니앱으로 223명 고객관리·신년 인사 끝!",
+      "가로 16:9 상세 강의 영상 임베드(2분 55초) — 피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기",
       "왜 엑셀 대신 '피클 미니앱'인가요 — 수첩·엑셀과 한눈에 비교",
       "실제 사례 — 2026-12-21 카톡 223건(단톡방 141곳 + 1:1 82명) 발송 뒤 미니앱과 구글 시트를 한 번에 완성",
       "1단계: 피클에게 한 마디로 주문하기 — 그대로 복사해 쓰는 프롬프트 2-1",
