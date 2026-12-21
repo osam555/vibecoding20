@@ -314,6 +314,35 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
           </div>
         </section>
       )}
+
+      {/* Course CTA — 2027 대충영어 작심 3개월 과정 */}
+      {course === "kakao-5years-story" && (
+        <section className="mt-16 rounded-2xl border-2 border-accent bg-accent-soft/60 p-6 sm:p-8">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">
+            <span>🎓</span> 2027 대충영어 작심 3개월 과정
+          </div>
+          <h2 className="mt-3 text-2xl font-black tracking-tight">
+            이 AI 자동화, 「2027 대충영어 작심 3개월 과정」에서 함께 배웁니다
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">
+            대충영어 · 청각회춘 · AI 자동화를 함께 배우는 과정입니다. 이 강좌에서 다룬
+            카톡 리스트업·팀채팅 개설·순차 발송 같은 AI 자동화 실습도 과정 안에서 이어집니다.
+          </p>
+          <ul className="mt-4 grid gap-1.5 text-sm">
+            <li>📅 사전 시작 12/27(일) · 정식 오픈 1/3(일)</li>
+            <li>🗓 월 3회 — 1·2·3주차 일요일 밤 9시, 4주차 휴강</li>
+            <li>💳 기존 남은 분 무료 / 지난 분 10만 원 / 신규 특별가 30만 원</li>
+          </ul>
+          <a
+            href="https://brain-hz.com/classes"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
+          >
+            2027 대충영어 작심 3개월 과정 보기 →
+          </a>
+        </section>
+      )}
     </div>
   );
 }

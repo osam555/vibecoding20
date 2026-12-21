@@ -42,6 +42,7 @@ const SHORTS_PROGRAM_ORDER = [
 ] as const;
 
 const KAKAO_ORDER = [
+  "kakao-5years-story",
   "kakao-droidpod",
   "kakao-joyride",
   "kakao-personal-automation",

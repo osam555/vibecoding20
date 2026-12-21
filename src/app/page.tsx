@@ -161,6 +161,49 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2027 대충영어 작심 3개월 과정 홍보 */}
+      <section id="jaksim-2027" className="mx-auto max-w-5xl px-4 pt-10">
+        <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-6 sm:p-8">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-black text-white">
+            <span>✨</span> 2027 새해 특별 모집 · 정원 50명
+          </div>
+          <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+            2027 대충영어 작심 3개월 과정
+          </h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+            대충영어 · 청각회춘 · AI 자동화까지 한 번에! 5년치 카톡 정리부터 쇼츠·홈피 자동화까지 직접 배워 보세요.
+          </p>
+          <ul className="mt-5 grid gap-2 text-sm sm:text-base">
+            <li className="flex gap-2">
+              <span aria-hidden>📅</span>
+              <span>12/27(일) 사전 시작 · 1/3(일) 정식 오픈 · 월 3회(1·2·3주차 일요일 밤 9시, 4주차 휴강)</span>
+            </li>
+            <li className="flex gap-2">
+              <span aria-hidden>💳</span>
+              <span>기존 남은 분 무료 · 지난 분 10만 원 · 신규 특별가 30만 원</span>
+            </li>
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://brain-hz.com/classes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
+            >
+              과정 자세히 보기 · 신청 →
+            </a>
+            <a
+              href="https://invite.kakao.com/tc/DmvByIH9Hq"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-accent bg-card px-5 py-3 font-bold text-accent transition hover:bg-accent hover:text-white"
+            >
+              대충영어2027 팀채팅 입장 →
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="start" className="mx-auto max-w-5xl px-4 py-14">
         <h2 className="text-2xl font-black tracking-tight sm:text-3xl">어디서 시작할까요?</h2>
         <p className="mt-2 text-muted">지금 상황에 맞는 갈래부터 고르세요. 순서대로 따라가면 됩니다.</p>
