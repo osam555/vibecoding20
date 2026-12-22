@@ -8,6 +8,7 @@ import { Markdown } from "@/components/Markdown";
 import { OsSwitch } from "@/components/OsSwitch";
 import { LessonPromptToc } from "@/components/LessonPromptToc";
 import { PromptCopyHandler } from "@/components/PromptCopyHandler";
+import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 
 type Params = { course: string; slug: string };
 
@@ -94,6 +95,12 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           <p className="mt-2 text-xs text-muted">예상 소요 시간 약 {lesson.minutes}분</p>
         </div>
       </header>
+
+      {course === "miniapp-crm" && slug === "lesson-01" && (
+        <div className="mt-8">
+          <DroidPodInstallNotice />
+        </div>
+      )}
 
       {/* Prompt TOC — 이 강의에서 사용하는 프롬프트 목차 */}
       <LessonPromptToc
