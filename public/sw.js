@@ -2,7 +2,7 @@
 // 원칙: 네트워크 우선(Network-First).
 // 온라인일 때는 항상 서버의 최신 응답을 받아오고, 캐시는 오프라인일 때만 대체용으로 쓴다.
 // (배포 후 옛 화면이 남는 캐시 문제를 막기 위해 HTML·RSC·정적 파일을 가리지 않고 네트워크가 먼저다.)
-const CACHE_NAME = "daechung-coding-pwa-v1";
+const CACHE_NAME = "daechung-coding-pwa-v2";
 
 // 캐시하면 안 되는 경로(비밀번호 게이트·API·서비스 워커 자신)
 function isCacheable(url) {
