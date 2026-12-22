@@ -1,13 +1,15 @@
 ---
 title: 5년치 카톡 특강·강사방 전수 정리 & 183건 자동 발송 실전 요약
-updated: '2026-12-21'
+updated: '2026-12-22'
 ---
 
-## 원본 영상 — 유튜브 Shorts
+## 상세 강의 영상 — 2분 59초 가로 전체 강의
 
-<div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:1rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/CPDXVCrFNYM" title="5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리했습니다" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;width:100%;aspect-ratio:16/9;margin:1.25rem auto;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/qhPCTJI-qCE" title="5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리·발송하기 (실전 가이드 · 3분 완성)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
-▶ [유튜브에서 보기 — 5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리했습니다](https://youtube.com/shorts/CPDXVCrFNYM) · 영어듣기 대충영어 (@brain-hzcom) · Shorts
+▶ [유튜브에서 보기 — 5년 넘게 쌓인 카톡방, AI 비서로 하루 만에 183건 정리·발송하기 (실전 가이드 · 3분 완성)](https://www.youtube.com/watch?v=qhPCTJI-qCE) · 영어듣기 대충영어 (@brain-hzcom) · 2분 59초 가로 상세 강의 영상
+
+▶ 75초 세로 쇼츠로 빠르게 보기: [유튜브 Shorts](https://youtube.com/shorts/CPDXVCrFNYM)
 
 ## 이 과정에서 배우는 것
 
