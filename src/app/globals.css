@@ -592,6 +592,9 @@ html[data-os="mac"] [data-os-block="windows"] {
 
 .hero-image-wrapper {
   perspective: 800px;
+  /* aspect-ratio + min-height on .hero-visual gives a 426px min-content width;
+     allow the grid column to shrink on narrow (390px) screens instead of clipping. */
+  min-width: 0;
 }
 
 .hero-image {
@@ -711,6 +714,69 @@ html[data-os="mac"] [data-os-block="windows"] {
 @keyframes hv-glow-pulse {
   0%,100% { opacity: .6; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ── Mouse-reactive globe: 3D tilt stage + pointer light ── */
+.hv-tilt {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: perspective(900px);
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hv-rim,
+.hv-sheen {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) translate3d(0, 0, 0);
+  transition: opacity .5s ease;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+/* Soft green/blue halo that slides toward the cursor behind the globe */
+.hv-rim {
+  width: 74%;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(95, 201, 139, .34) 0%,
+    rgba(76, 175, 160, .16) 34%,
+    rgba(86, 150, 255, .08) 52%,
+    transparent 70%
+  );
+}
+
+/* Gentle surface highlight (specular sheen) that follows the cursor over the globe */
+.hv-sheen {
+  width: 58%;
+  z-index: 4;
+  background: radial-gradient(
+    circle,
+    rgba(214, 255, 234, .22) 0%,
+    rgba(120, 225, 176, .10) 30%,
+    transparent 62%
+  );
+}
+
+.hero-visual.hv-interactive .hv-rim { opacity: 1; }
+.hero-visual.hv-interactive .hv-sheen { opacity: .9; }
+
+/* Let the particle canvas receive the pointer so the built-in particle field reacts too */
+.hero-visual .nh-hero { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-tilt { transform: none !important; }
+  .hv-rim,
+  .hv-sheen { display: none; }
 }
 
 /* ── Main image ── */
