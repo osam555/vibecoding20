@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,6 +6,7 @@ import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
+import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/react";
 
 const sans = Noto_Sans_KR({
@@ -27,6 +28,24 @@ export const metadata: Metadata = {
   },
   description:
     "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "대충영어 코딩스쿨",
+  },
+  // Next 16은 appleWebApp.capable을 mobile-web-app-capable로만 출력하므로
+  // 구형 iOS Safari 홈 화면 전체 화면용 레거시 태그를 함께 넣는다.
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+  },
   openGraph: {
     title: "대충영어 코딩스쿨",
     description: "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
@@ -43,6 +62,10 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2f8f5b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -132,6 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FooterStats />
           </div>
         </footer>
+        <PwaRegister />
         <Analytics />
       </body>
     </html>
