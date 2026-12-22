@@ -55,9 +55,9 @@ export function DroidPodInstallNotice() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-black text-white">
               {index + 1}
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="text-lg font-black leading-snug sm:text-xl">{step.title}</div>
-              <div className="mt-1 text-base leading-relaxed text-muted sm:text-lg">
+              <div className="mt-1 break-words text-base leading-relaxed text-muted sm:text-lg">
                 {step.body}
               </div>
             </div>
@@ -68,7 +68,7 @@ export function DroidPodInstallNotice() {
       <div className="mt-6">
         <Link
           href="/lectures/kakao-droidpod/lesson-02"
-          className="inline-flex w-full items-center justify-center rounded-xl bg-accent px-6 py-4 text-lg font-black text-white transition hover:opacity-90 sm:w-auto sm:text-xl"
+          className="inline-flex w-full items-center justify-center rounded-xl bg-accent px-6 py-4 text-center text-lg font-black leading-snug text-white transition hover:opacity-90 sm:w-auto sm:text-xl"
         >
           DroidPod 설치 5단계 자세히 보기 →
         </Link>
