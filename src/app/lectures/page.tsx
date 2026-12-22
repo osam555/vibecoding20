@@ -127,7 +127,7 @@ const KAKAO_COMPARE = [
 
 function KakaoCompare() {
   return (
-    <details open className="mb-8 rounded-2xl border border-line bg-card p-5 sm:p-6">
+    <details className="mb-8 rounded-2xl border border-line bg-card p-5 sm:p-6">
       <summary className="cursor-pointer text-xl font-black tracking-tight">
         카톡 자동화, 뭐부터 할까?
         <span className="ml-2 text-sm font-bold text-muted">네 가지 방법 비교 (눌러서 접기/펴기)</span>
