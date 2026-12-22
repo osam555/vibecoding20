@@ -9,6 +9,7 @@ import { getCoursePrompts, groupByLesson } from "@/lib/course-prompts";
 import { LessonCard } from "@/components/LessonCard";
 import { Markdown } from "@/components/Markdown";
 import { CoursePromptList } from "@/components/CoursePromptList";
+import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 
 type Params = { course: string };
 
@@ -169,6 +170,12 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
           </Link>
         )}
       </header>
+
+      {course === "miniapp-crm" && (
+        <div className="mt-10">
+          <DroidPodInstallNotice />
+        </div>
+      )}
 
       {courseSampleData && (
         <section id="samples" className="mt-12 scroll-mt-20 rounded-2xl border border-line bg-card p-6 sm:p-8 shadow-xs">
