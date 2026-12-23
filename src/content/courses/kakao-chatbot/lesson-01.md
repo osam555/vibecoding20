@@ -63,3 +63,68 @@ part: 1부 · 준비
 - [ ] 공식 방법으로 안 되는 이유와 알림 답장 방식을 설명할 수 있다
 - [ ] 부계정과 공기계를 쓰는 이유 두 가지를 말할 수 있다
 - [ ] 제재를 막을 수는 없고 위험을 줄일 수만 있다는 것을 이해했다
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 위험 먼저 확인
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 위험 먼저 확인</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+카톡 오픈채팅 챗봇의 약관·계정 제한 위험을 초보자 눈높이로 설명해줘. 부계정과 공기계를 쓰는 이유도 알려줘.
+
+</div>
+</div>
+
+### STEP 2. 첫 응답 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 첫 응답 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+호출어 [예: 오쌤]으로 부를 때만 답하는 첫 응답을 만들어줘. 답은 짧게, 실패하면 침묵하게 해줘.
+
+</div>
+</div>
+
+### STEP 3. 지식 팩 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 지식 팩 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+내 자료를 300~800자 조각으로 나누어 지식 팩을 만들어줘. 자료: [안내문 붙여넣기]
+
+</div>
+</div>
+
+### STEP 4. 정정표 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 정정표 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+틀린 답을 고치는 정정표를 만들어줘. 확정 답을 최우선으로 두고, 질문과 확정 답을 표로 정리해줘.
+
+</div>
+</div>
+
+### STEP 5. 규칙표 정하기
+
+<div class="prompt-box not-prose" data-prompt="1-5" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 규칙표 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+내 방 챗봇 규칙표를 만들어줘. 동의, 광고 표시, 개인정보, 비용, 멈추는 방법을 넣어줘.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다

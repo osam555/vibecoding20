@@ -37,3 +37,12 @@ updated: '2026-12-19'
 - HTML 교안 한 장(아티팩트): https://claude.ai/artifact/LbvWbcNnA29mJUMeAjRHeD
 - 완성 영상: [롱폼](https://youtu.be/-oPT-wjEeVs) · [쇼츠 1](https://youtu.be/aTjn_b7aUOc) · [쇼츠 2](https://youtu.be/-tWnd0H_eF8) · [쇼츠 3](https://youtu.be/bsZgkhEVd1U)
 - 톤 출처: Ai-Con Lab [「클로드로 만든 모션그래픽 20가지 톤, 전부 코드로 그렸습니다」](https://youtu.be/oCRQP5S-900)
+
+## 🌱 초보자는 이것부터 — 핵심 프롬프트 순서
+
+프롬프트가 많아도 처음에는 아래 순서만 따라 하세요. 각 강 프롬프트 모아보기에서 해당 단계 프롬프트를 복사해 `[대괄호]`만 바꿔 쓰면 됩니다. 한 단계 결과를 확인한 뒤 다음으로 넘어가세요.
+
+1. **STEP 1.** 주제 정하기
+2. **STEP 2.** 훅 문장 만들기
+3. **STEP 3.** 장면·자막 구성하기
+4. **STEP 4.** 완성본 검수하기

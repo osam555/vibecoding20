@@ -23,3 +23,60 @@ part: 1부 · 채널 연결과 게시 준비
 - 예: **제목: 60대도 들리는 영어 / 내일 저녁 9시 예약 / 비공개로 올려줘** 라고 적으면 폼이 채워집니다.
 - 3번 릴팩에서 내려받은 영상 파일을 고르고, 미리보기로 길이와 세로 여부를 확인합니다.
 - 제목·설명·태그·공개 상태·카테고리·언어를 맞춥니다. 처음에는 비공개로 올리는 쪽이 안전합니다.
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 게시 정보 채우기
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 게시 정보 채우기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+아래 영상의 제목, 설명, 고정 댓글을 만들어줘.
+주제: [주제]
+링크: [측정/신청 링크]
+AI 음성 고지도 넣어줘.
+
+</div>
+</div>
+
+### STEP 2. 검수 체크리스트
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 검수 체크리스트</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+업로드 전 검수 체크리스트를 만들어줘. 제목, 자막, 저작권, 사실 확인, 공개 상태, 예약 시간을 넣어줘.
+
+</div>
+</div>
+
+### STEP 3. 예약 시간 정하기
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 예약 시간 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+내 시청자가 많이 보는 시간 기준으로 예약 게시 시간을 제안해줘. 채널 주제: [주제]
+
+</div>
+</div>
+
+### STEP 4. 게시 기록 정리
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 게시 기록 정리</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+게시한 영상 목록을 표로 정리해줘. 날짜, 제목, 링크, 조회수를 적는 칸을 넣어줘.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다

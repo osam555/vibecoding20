@@ -46,3 +46,12 @@ updated: '2026-10-06'
 - 필요하면 어드민·로그인·예약 같은 백엔드 기능의 구조를 이해하고 붙여 볼 수 있다
 
 > 🔎 같은 방식으로 만든 실제 사이트는 [홈페이지 1강 "실제 사례로 보는 홈페이지"](/lectures/homepage/lesson-01)에서 볼 수 있습니다: <a href="https://makeupforl.co.kr" target="_blank" rel="noopener noreferrer">makeupforl.co.kr</a> · <a href="https://www.punolchi.com" target="_blank" rel="noopener noreferrer">punolchi.com</a> · <a href="https://mp3-free.org" target="_blank" rel="noopener noreferrer">mp3-free.org</a>
+
+## 🌱 초보자는 이것부터 — 핵심 프롬프트 순서
+
+프롬프트가 많아도 처음에는 아래 순서만 따라 하세요. 각 강 프롬프트 모아보기에서 해당 단계 프롬프트를 복사해 `[대괄호]`만 바꿔 쓰면 됩니다. 한 단계 결과를 확인한 뒤 다음으로 넘어가세요.
+
+1. **STEP 1.** 홈페이지 설명하기
+2. **STEP 2.** 계획 읽고 확인하기
+3. **STEP 3.** 수정 지시하기
+4. **STEP 4.** 배포하고 주소 확인하기

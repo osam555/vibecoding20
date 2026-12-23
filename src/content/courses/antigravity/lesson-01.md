@@ -58,3 +58,68 @@ part: 1부 · 알아보기
 ---
 
 <small>출처(확인일 2026-10-06): [antigravity.google](https://antigravity.google/) · [Docs 홈](https://antigravity.google/docs/home) · [2.0 개요](https://antigravity.google/docs/overview) · [요금](https://antigravity.google/pricing). 공식 문서가 영어라서 번역해 적었어요.</small>
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 첫 지시 하기
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 첫 지시 하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+한 페이지 소개 사이트를 만들어줘. 주제: [내 소개/가게]. 메뉴는 소개, 내용, 문의로 하고 휴대폰에서도 잘 보이게 해줘. 먼저 계획을 보여주고 내 확인 뒤에 진행해줘.
+
+</div>
+</div>
+
+### STEP 2. 계획 읽고 수정
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 계획 읽고 수정</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+방금 계획을 초보자 눈높이로 설명해줘. [바꾸고 싶은 부분]은 이렇게 바꿔줘: [내용].
+
+</div>
+</div>
+
+### STEP 3. 결과 확인하기
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 결과 확인하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+만든 사이트를 브라우저로 열어 확인해줘. 글자 잘림, 버튼, 휴대폰 화면을 점검하고 캡처로 보여줘.
+
+</div>
+</div>
+
+### STEP 4. 되돌리기
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 되돌리기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+방금 변경이 마음에 안 들어. 이전 상태로 되돌리고 무엇이 바뀌었는지 알려줘.
+
+</div>
+</div>
+
+### STEP 5. 깃에 저장하기
+
+<div class="prompt-box not-prose" data-prompt="1-5" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 깃에 저장하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+지금 결과를 깃에 저장(커밋)해줘. 저장 메시지는 한 줄로 쉽게 써줘.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다

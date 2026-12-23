@@ -49,3 +49,12 @@ updated: '2026-12-19'
 ## 기초지식 연결
 
 [버셀 기초](/basics/vercel-basics) · [도메인 기초](/basics/domain-basics) · [프롬프트 패턴](/basics/vibe-prompt-patterns) · [막혔을 때 보는 순서](/basics/vibe-troubleshooting-flow) · [배포 후 확인과 흔한 실패](/basics/deploy-troubleshooting)
+
+## 🌱 초보자는 이것부터 — 핵심 프롬프트 순서
+
+프롬프트가 많아도 처음에는 아래 순서만 따라 하세요. 각 강 프롬프트 모아보기에서 해당 단계 프롬프트를 복사해 `[대괄호]`만 바꿔 쓰면 됩니다. 한 단계 결과를 확인한 뒤 다음으로 넘어가세요.
+
+1. **STEP 1.** 만들 홈페이지 설명하기
+2. **STEP 2.** 스타일 링크 주기
+3. **STEP 3.** 첫 화면 확인하고 수정하기
+4. **STEP 4.** 배포해서 주소 받기
