@@ -26,6 +26,34 @@ export type Course = {
 
 export const COURSES: Course[] = [
   {
+    slug: "muse-homepage-vercel",
+    needs: "뮤즈 계정, 버쎌 계정, 만들고 싶은 홈페이지 아이디어",
+    track: "pickle-muse",
+    uploadedAt: "2026-12-23",
+    ogImage: "https://i.ytimg.com/vi/H86FJ4h8XZE/maxresdefault.jpg",
+    ogImageWidth: 1280,
+    ogImageHeight: 720,
+    youtubeUrl: "https://youtu.be/H86FJ4h8XZE",
+    title: "뮤즈로 홈페이지 만들고 버쎌로 배포하기",
+    tagline: "말로 지시하면 홈페이지 완성, 스타일 링크 주면 그대로 구현",
+    description:
+      "코딩 없이 뮤즈에게 말로 지시해 홈페이지를 만들고, 버쎌로 배포해 주소를 받는 전 과정을 보여줍니다. 원하는 스타일 사이트 링크를 주면 그 스타일을 쉽게 구현하는 방법과, 수정 지시 후 다시 배포하는 방법까지 다룹니다. 원본 영상을 강좌 안에 임베드해 보면서 따라 할 수 있습니다.",
+    level: "완전 초보",
+    audience: "코딩을 몰라도 내 가게·소개·모임 홈페이지를 직접 만들고 싶은 사람",
+    outcome: "말로 지시해 만든 홈페이지 1개 + 버쎌 배포 주소 + 수정·재배포 방법",
+    parts: ["홈페이지 제작·배포"],
+    badge: "영상 임베드 · 1강",
+    highlights: [
+      "원본 유튜브 영상 임베드 — 강좌 안에서 바로 시청",
+      "만들고 싶은 홈페이지를 말로 설명하기",
+      "마음에 드는 스타일 사이트 링크를 주면 그 스타일로 구현",
+      "버쎌로 배포하면 바로 접속 주소 생성",
+      "글자·색·사진 수정은 말로 지시하면 다시 배포",
+      "가진 도메인 연결해 내 주소로 열기",
+    ],
+    relatedSkills: ["prompt-writing"],
+  },
+  {
     slug: "pickle-100x",
     needs: "피클(AI 비서) 앱이 설치된 스마트폰 — 원하는 사례 하나만 골라 시작해도 됩니다",
     track: "pickle-muse",
