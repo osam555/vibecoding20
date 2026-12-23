@@ -28,6 +28,13 @@ npm run build    # 배포 전 확인
 
 GitHub에 push 후 Vercel에서 저장소를 import하면 됩니다.
 
+필요 없는 빌드는 건너뜁니다. `vercel.json`의 `ignoreCommand`가 `scripts/vercel-ignore-build.mjs`를 실행합니다(시험: `npm run test:vercel-ignore`).
+
+- 운영(`main`): 마지막 성공 배포 뒤로 사이트 파일이 바뀌었으면 언제나 빌드합니다. `scripts/`, 루트의 `.md`, `eslint.config.mjs`, 도구 폴더(`.omc` 등)만 바뀌면 건너뜁니다.
+- 미리보기: 보이는 화면(페이지·강의 본문·컴포넌트·`src/lib`·스타일·`public`)이 바뀐 브랜치만 빌드합니다. API, `robots.ts`, `sitemap.ts`, 의존성만 바꾼 PR에서 미리보기가 필요하면 커밋 메시지에 `[preview]`를 넣습니다.
+- 환경변수만 바꿨으면 지금 운영 중인 배포를 재배포합니다. 건너뛴 배포를 재배포하면 또 건너뛸 수 있습니다.
+- 사이트 빌드가 `scripts/` 같은 제외 경로를 읽게 되면 스크립트의 `UNUSED` 목록을 고칩니다.
+
 환경변수는 하나입니다.
 
 | 이름 | 용도 | 없으면 |
