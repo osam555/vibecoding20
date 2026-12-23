@@ -14,8 +14,8 @@ export const PICKLE100X_VIDEO: {
   youtubeUrl: string;
   title: string;
 } = {
-  youtubeId: "THMz7HDsoOI",
-  youtubeUrl: "https://www.youtube.com/watch?v=THMz7HDsoOI",
+  youtubeId: "bCPBp51mWjE",
+  youtubeUrl: "https://www.youtube.com/watch?v=bCPBp51mWjE",
   title:
     "피클 100배 사용하기 — 피클끼리 6분 만에 약속 잡은 실화부터 실전 사례 10+1 (가로 16:9 강의 영상)",
 };
