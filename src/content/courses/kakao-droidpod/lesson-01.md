@@ -98,3 +98,68 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 - [ ] 상시 충전 위치와 와이파이를 정했다
 - [ ] 한 개 폰으로 할 경우 두 번째 번호와 두 번째 카카오톡을 분리했다
 :::
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 읽기만 시험
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 읽기만 시험</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+전용 폰의 새 알림이 무엇인지 읽기만 해서 알려줘. 답장은 보내지 마.
+
+</div>
+</div>
+
+### STEP 2. 초안만 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 초안만 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+[채팅방] 답장 초안만 만들어 보여줘. 보내지 말고 내 확인을 기다려줘.
+
+</div>
+</div>
+
+### STEP 3. 승인 뒤 보내기
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 승인 뒤 보내기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+내가 승인한 문장만 [채팅방]에 보내줘. 보낸 뒤 화면으로 결과를 확인해줘.
+
+</div>
+</div>
+
+### STEP 4. 예약 찾기
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 예약 찾기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+어제 한 예약을 찾아 시간, 인원, 주소를 정리해줘. 공유는 내 승인 뒤에만 해줘.
+
+</div>
+</div>
+
+### STEP 5. 안전 규칙
+
+<div class="prompt-box not-prose" data-prompt="1-5" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 안전 규칙</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+은행·결제·인증 앱은 건드리지 말고, 돈이 나가는 일은 결제 직전에 멈추는 규칙을 지켜줘.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다

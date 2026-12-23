@@ -62,3 +62,68 @@ part: 1부 · 준비와 첫 수집
 - [ ] 수집·판단·바깥 쓰기를 누가 하는지 설명할 수 있다
 - [ ] 접근성 수집이 읽음 처리를 일으킨다는 것을 이해했다
 - [ ] 계정 제재 위험은 없앨 수 없고 줄일 수만 있다는 것을 이해했다
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 모을 채널 정하기
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 모을 채널 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+카톡·문자·메일·홈페이지 문의 중 처음 모을 채널 하나를 고르는 기준을 알려줘. 내 상황: [상황]. 외부로 보내면 안 되는 정보도 정해줘.
+
+</div>
+</div>
+
+### STEP 2. 첫 수집 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 첫 수집 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+[채널] 연락을 한곳에 모으는 수집기를 만들어줘. 본문은 보여주지 말고 건수와 최신 시각만 확인하게 해줘.
+
+</div>
+</div>
+
+### STEP 3. 사람 대조 검증
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 사람 대조 검증</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+수집 결과 최근 12건을 내가 직접 맞춰 볼 수 있게 표로 보여줘. 틀린 곳을 표시하면 고쳐줘.
+
+</div>
+</div>
+
+### STEP 4. 일정·할 일 뽑기
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 일정·할 일 뽑기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+모인 연락에서 일정·할 일·미답장을 뽑아 한 표로 정리해줘. 캘린더 등록은 내 승인 뒤에만 해줘.
+
+</div>
+</div>
+
+### STEP 5. 보드 화면 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-5" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 보드 화면 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+일정·할 일·미답장·경고를 한 화면에 보여주는 보드를 만들어줘. 본문은 숨기고 승인 버튼만 넣어줘.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다

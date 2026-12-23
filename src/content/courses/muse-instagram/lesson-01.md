@@ -38,3 +38,68 @@ part: 1부 · 이해
 
 - [ ] 뮤즈가 챗봇과 무엇이 다른지 한 줄로 말할 수 있다
 - [ ] 릴스와 캐러셀 중 내게 맞는 수익 구조를 골랐다
+
+## 📋 프롬프트 모아보기 — 복사해서 바로 쓰기
+
+초보자는 아래 순서대로 하나씩 쓰면 됩니다. 파란 상자의 **📋 복사 버튼**을 누르고 `[대괄호]` 부분만 내 내용으로 바꿔 보내세요. 한 단계가 끝나면 결과를 확인하고 다음으로 넘어가세요.
+
+### STEP 1. 잘되는 계정 찾기
+
+<div class="prompt-box not-prose" data-prompt="1-1" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 잘되는 계정 찾기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+[주제] 인스타그램에서 잘되는 계정을 찾는 기준을 세워줘. 팔로워 대비 조회수, 소재, 첫 화면 훅을 봐줘.
+
+</div>
+</div>
+
+### STEP 2. 릴스 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-2" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 릴스 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+[상품/주제] 릴스를 만들어줘. 첫 3초 훅, 자막, AI 성우, 제목, 해시태그까지 준비하고 업로드 전 내 확인을 받아줘.
+
+</div>
+</div>
+
+### STEP 3. 캐러셀 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-3" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 캐러셀 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+같은 소재로 인스타 캐러셀 5~6장을 만들어줘. 첫 장은 궁금하게, 마지막 장은 저장·공유 문구로 해줘.
+
+</div>
+</div>
+
+### STEP 4. 세팅 파일 만들기
+
+<div class="prompt-box not-prose" data-prompt="1-4" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 세팅 파일 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+앞으로 릴스를 만들 때 지킬 세팅 파일을 만들어줘. 말투, 자막 크기, 훅 방식, 금지 표현을 넣어줘.
+
+</div>
+</div>
+
+### STEP 5. 업로드 전 검수
+
+<div class="prompt-box not-prose" data-prompt="1-5" data-level="beginner">
+<div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 업로드 전 검수</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
+<div class="prompt-box-body">
+
+업로드 전에 정책, 표시 의무, 링크, 오타를 검수해줘. 최종 승인은 내가 할게.
+
+</div>
+</div>
+
+## 오늘의 체크리스트
+
+- [ ] 프롬프트를 순서대로 하나씩 써 봤다
+- [ ] 결과를 확인하고 다음 단계로 넘어갔다
+- [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다
