@@ -30,9 +30,9 @@ export const COURSES: Course[] = [
     needs: "피클(AI 비서) 앱이 설치된 스마트폰 — 원하는 사례 하나만 골라 시작해도 됩니다",
     track: "pickle-muse",
     uploadedAt: "2026-12-23",
-    ogImage: "/images/lectures/pickle-100x-og-1200x630.jpg",
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
+    ogImage: "/images/lectures/pickle-100x-og-1280x720.jpg",
+    ogImageWidth: 1280,
+    ogImageHeight: 720,
     title: "피클 100배 사용하기",
     tagline: "피클끼리 6분 만에 약속 잡은 실화부터, 복사해서 바로 시키는 실전 사례 10+1 — 전화·예약·결제는 나한테 먼저 묻고, 나머지는 피클이 알아서",
     description:
@@ -47,7 +47,7 @@ export const COURSES: Course[] = [
     highlights: [
       "맨 위 고정 「안전 설정 한 줄」 — 원클릭 복사",
       "오늘의 실화 — 피클끼리 6분 만에 약속 잡기 (08:06 → 08:12)",
-      "가로 16:9 유튜브 영상 임베드 자리 (타임라인 미리보기)",
+      "가로 16:9 유튜브 강의 영상 임베드",
       "실전 사례 10+1 카드 — 상황 · 복사할 한마디 · 피클이 하는 일 · 주의 한 줄",
       "보너스 — 카톡 200건 발송 + 고객관리 미니앱 자동화",
       "「2027 대충영어 작심 3개월 과정」 ③ AI 자동화 안내",
