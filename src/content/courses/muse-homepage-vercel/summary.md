@@ -5,9 +5,9 @@ updated: '2026-12-23'
 
 ## 원본 영상
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0"><iframe src="https://www.youtube.com/embed/H86FJ4h8XZE" title="말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0"><iframe src="https://www.youtube.com/embed/l9X4z-XSa80" title="초보자도 말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
-원본: [말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기](https://youtu.be/H86FJ4h8XZE) (약 1분)
+원본: [초보자도 말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기](https://youtu.be/l9X4z-XSa80) (약 1분)
 
 ## 이 과정에서 배우는 것
 
@@ -28,4 +28,4 @@ updated: '2026-12-23'
 - 12월 27일 밤 9시 사전 설명회
 - 1월 3일 밤 9시 개강, 줌수업
 - 신규 30만원, 소개받으면 27만원
-- 신청: https://brain-hz.com/jaksim?ref=muse-homepage-1223
+- 신청: https://brain-hz.com/hearing-age?ref=muse-vercel-beginner-1223

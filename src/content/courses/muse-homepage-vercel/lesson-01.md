@@ -9,7 +9,7 @@ part: 홈페이지 제작·배포
 
 ## 영상 먼저 보기
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0"><iframe src="https://www.youtube.com/embed/H86FJ4h8XZE" title="말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0"><iframe src="https://www.youtube.com/embed/l9X4z-XSa80" title="초보자도 말로 지시하면 홈페이지 완성 | 뮤즈로 만들고 버쎌로 배포하기" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 ## 핵심 흐름
 
