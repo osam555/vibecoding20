@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 const PICKLE_MUSE_ORDER = [
+  "pickle-100x",
   "pickle-ai-assistant",
   "muse-instagram",
   "overseas-shorts-automation",
@@ -230,6 +231,25 @@ export default async function LecturesPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
+      <Link
+        href="/lectures/pickle-100x"
+        className="group mb-8 flex flex-col gap-2 rounded-2xl border-2 border-amber-300/70 bg-[#06120e] px-5 py-4 text-[#eef5ef] transition hover:border-amber-300 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+      >
+        <span className="min-w-0">
+          <span className="mr-2 inline-block rounded-full bg-amber-300 px-2.5 py-0.5 align-middle text-xs font-black text-[#1f1700]">
+            NEW
+          </span>
+          <span className="align-middle text-lg font-black tracking-tight sm:text-xl">
+            피클 100배 사용하기 — 실전 사례 10+1
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-emerald-50/80 sm:text-base">
+            피클끼리 6분 만에 약속 잡은 실화부터 — 복사해서 바로 시키는 활용법
+          </span>
+        </span>
+        <span className="shrink-0 text-sm font-black text-amber-300 group-hover:underline sm:text-base">
+          보러 가기 →
+        </span>
+      </Link>
       <SectionHeader eyebrow="Courses" title="강좌" description={active.description} />
       <nav aria-label="강좌 분류" className="mb-8 flex flex-wrap gap-3">
         {TABS.map((t) => {

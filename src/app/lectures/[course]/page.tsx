@@ -10,6 +10,7 @@ import { LessonCard } from "@/components/LessonCard";
 import { Markdown } from "@/components/Markdown";
 import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
+import { Pickle100xGuide } from "@/components/Pickle100xGuide";
 
 type Params = { course: string };
 
@@ -21,16 +22,20 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { course } = await params;
   const c = getCourse(course);
   if (!c) return {};
+  const isPickle100x = c.slug === "pickle-100x";
   const title = `${c.title} · 대충영어 코딩스쿨`;
   const url = `/lectures/${c.slug}`;
   const ogImage = courseOgImage(c);
+  const description = isPickle100x
+    ? "피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻고, 나머지는 피클이 알아서. 복사해서 그대로 시키는 실전 사례 10+1."
+    : c.tagline;
   return {
     title: c.title,
     description: c.tagline,
     alternates: { canonical: url },
     openGraph: {
-      title,
-      description: c.tagline,
+      title: isPickle100x ? `${c.title} — 실전 사례 10+1 · 대충영어 코딩스쿨` : title,
+      description,
       url,
       siteName: "대충영어 코딩스쿨",
       locale: "ko_KR",
@@ -51,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     twitter: {
       card: ogImage ? "summary_large_image" : "summary",
       title,
-      description: c.tagline,
+      description,
       ...(ogImage ? { images: [ogImage] } : {}),
     },
   };
@@ -132,6 +137,12 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const { course } = await params;
   const c = getCourse(course);
   if (!c) notFound();
+
+  // 「피클 100배 사용하기」는 시니어 친화 큰 글씨의 전용 업그레이드 페이지로 보여 준다.
+  if (course === "pickle-100x") {
+    return <Pickle100xGuide />;
+  }
+
   const lessons = getAllLessons(course);
   const total = lessons.reduce((s, l) => s + l.minutes, 0);
   const first = lessons[0];
