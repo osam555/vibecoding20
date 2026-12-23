@@ -161,6 +161,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 피클 100배 사용하기 — 실전 사례 10+1 */}
+      <section id="pickle-100x" className="mx-auto max-w-5xl px-4 pt-10">
+        <Link
+          href="/lectures/pickle-100x"
+          className="group relative block overflow-hidden rounded-3xl border-2 border-amber-300/70 bg-[#06120e] p-6 text-[#eef5ef] transition hover:border-amber-300 sm:p-8"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse at top right, rgba(52,211,153,0.20), transparent 55%), radial-gradient(ellipse at bottom left, rgba(246,196,83,0.10), transparent 55%)",
+            }}
+          />
+          <span className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="min-w-0">
+              <span className="flex flex-wrap items-center gap-2 text-xs font-black">
+                <span className="rounded-full bg-amber-300 px-3 py-1 text-[#1f1700]">
+                  NEW · 실전 사례 10+1
+                </span>
+                <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
+                  원클릭 복사 프롬프트
+                </span>
+                <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
+                  08:06 → 08:12 · 6분 실화
+                </span>
+              </span>
+              <span className="mt-3 block text-2xl font-black tracking-tight text-white sm:text-3xl">
+                피클 100배 사용하기
+              </span>
+              <span className="mt-2 block max-w-xl text-base leading-relaxed text-emerald-50/85 sm:text-lg">
+                피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻게 해 두고,
+                피클에게 일을 맡기는 실전 사례 10+1.
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-amber-300 px-5 py-3.5 text-base font-black text-[#1f1700] transition group-hover:bg-amber-200 sm:text-lg">
+              강좌 보기 →
+            </span>
+          </span>
+        </Link>
+      </section>
+
       {/* 2027 대충영어 작심 3개월 과정 홍보 */}
       <section id="jaksim-2027" className="mx-auto max-w-5xl px-4 pt-10">
         <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-6 sm:p-8">

@@ -29,9 +29,13 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
               <span className="absolute bottom-2 left-2 rounded-full bg-accent px-3 py-1 text-xs font-black text-white">
                 🛠 프로그램 · 클릭하면 바로 실행
               </span>
-            ) : (
+            ) : course.youtubeUrl ? (
               <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white">
                 ▶ 영상 포함
+              </span>
+            ) : (
+              <span className="absolute bottom-2 left-2 rounded-full bg-amber-300 px-2.5 py-1 text-xs font-black text-[#1f1700]">
+                ✦ 실전 사례 10+1
               </span>
             )}
           </span>
@@ -44,7 +48,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           {course.badge && (
             <span className="rounded-full border border-line px-2 py-0.5 font-bold text-muted">{course.badge}</span>
           )}
-          <span className="text-muted">{lessonCount}강</span>
+          {lessonCount > 0 && <span className="text-muted">{lessonCount}강</span>}
           {course.uploadedAt && <span className="text-muted">업로드 {course.uploadedAt}</span>}
         </div>
         <h3 className="mt-3 text-xl font-black tracking-tight group-hover:text-accent">{course.title}</h3>
