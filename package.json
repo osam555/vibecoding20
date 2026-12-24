@@ -8,9 +8,11 @@
     "start": "next start",
     "check:thumbs": "node scripts/check-motion-thumbs.mjs",
     "test:vercel-ignore": "node --test scripts/vercel-ignore-build.test.mjs",
+    "test:presence": "node --test scripts/presence.test.mjs",
     "lint": "eslint"
   },
   "dependencies": {
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "cobe": "^2.0.1",
     "glob": "^13.0.6",

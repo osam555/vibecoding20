@@ -1,20 +1,35 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HEARTBEAT_MS, type Stats } from "@/lib/presence";
 
-type Stats = { online: number; today: number; total: number };
+const VISITOR_KEY = "vibecoding-visitor";
+
+/** 브라우저마다 임의의 번호 하나. 탭을 여러 개 열거나 다시 와도 하루에 한 번만 세기 위해 쓴다. */
+function visitorId(): string {
+  try {
+    const saved = localStorage.getItem(VISITOR_KEY);
+    if (saved) return saved;
+    const created = crypto.randomUUID();
+    localStorage.setItem(VISITOR_KEY, created);
+    return created;
+  } catch {
+    // 저장소를 막은 브라우저는 이 화면이 열려 있는 동안만 같은 번호를 쓴다.
+    return crypto.randomUUID();
+  }
+}
 
 export function FooterStats() {
   const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
-    let id = sessionStorage.getItem("vibecoding-session");
-    if (!id) {
-      id = crypto.randomUUID();
-      sessionStorage.setItem("vibecoding-session", id);
-    }
+    const id = visitorId();
     let stopped = false;
+    let lastBeat = 0;
+    // 보이지 않는 탭은 신호를 보내지 않는다.
     const beat = async () => {
+      if (document.hidden) return;
+      lastBeat = Date.now();
       try {
         const response = await fetch("/api/presence", {
           method: "POST",
@@ -27,11 +42,16 @@ export function FooterStats() {
         // 측정 실패 시 숫자를 지어내지 않고 측정 중으로 둡니다.
       }
     };
+    const onVisible = () => {
+      if (Date.now() - lastBeat >= HEARTBEAT_MS) void beat();
+    };
     void beat();
-    const timer = setInterval(() => void beat(), 30_000);
+    const timer = setInterval(() => void beat(), HEARTBEAT_MS);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       stopped = true;
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
@@ -65,7 +85,7 @@ export function FooterStats() {
       </div>
       <p className="text-xs text-muted">
         {stats
-          ? "접속자 수는 측정 시작 이후 집계됩니다."
+          ? "누적은 2026년 9월 22일부터의 방문자 수입니다."
           : "접속자 수를 측정하는 중입니다."}
       </p>
     </div>

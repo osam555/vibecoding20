@@ -1,85 +1,47 @@
+import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
+import { readStats, recordVisit, type Stats } from "@/lib/presence";
 
 export const dynamic = "force-dynamic";
 
-// 측정 시작 이후의 실제 접속 세션을 집계합니다.
-// 서버 인스턴스 메모리에 보관되므로 재배포·재시작 시 누적은 다시 시작됩니다.
-type PresenceStore = {
-  startedAt: string;
-  lastSeen: Map<string, number>;
-  todayDate: string;
-  todayIds: Set<string>;
-  totalIds: Set<string>;
-};
+const NO_STORE = { "Cache-Control": "no-store" };
 
-const globalStore = globalThis as typeof globalThis & {
-  __vibecodingPresence?: PresenceStore;
-};
-
-function kstDate(now = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
+// 방문자 수는 Upstash Redis(Vercel Marketplace, 무료 요금제)에 저장합니다. 재배포·재시작에도 남습니다.
+// 환경변수는 운영에만 있습니다. 미리보기·로컬 방문이 실제 숫자를 올리지 않게 하기 위해서입니다.
+function connect(): Redis | null {
+  const url = process.env.KV_REST_API_URL;
+  const token = process.env.KV_REST_API_TOKEN;
+  return url && token ? new Redis({ url, token, retry: { retries: 1 } }) : null;
 }
 
-function store(): PresenceStore {
-  if (!globalStore.__vibecodingPresence) {
-    globalStore.__vibecodingPresence = {
-      startedAt: new Date().toISOString(),
-      lastSeen: new Map(),
-      todayDate: kstDate(),
-      todayIds: new Set(),
-      totalIds: new Set(),
-    };
+/** 저장소가 없거나 실패하면 숫자를 지어내지 않고 503 을 냅니다. */
+async function respond(load: (redis: Redis) => Promise<Stats>) {
+  const redis = connect();
+  if (!redis) {
+    return NextResponse.json({ error: "store not configured" }, { status: 503, headers: NO_STORE });
   }
-  const current = globalStore.__vibecodingPresence;
-  const today = kstDate();
-  if (current.todayDate !== today) {
-    current.todayDate = today;
-    current.todayIds = new Set();
+  try {
+    return NextResponse.json(await load(redis), { headers: NO_STORE });
+  } catch (error) {
+    console.error("[presence] 방문자 저장소 오류", error);
+    return NextResponse.json({ error: "store unavailable" }, { status: 503, headers: NO_STORE });
   }
-  return current;
-}
-
-function snapshot() {
-  const current = store();
-  const cutoff = Date.now() - 90_000;
-  for (const [id, seen] of current.lastSeen) {
-    if (seen < cutoff) current.lastSeen.delete(id);
-  }
-  return {
-    online: current.lastSeen.size,
-    today: current.todayIds.size,
-    total: current.totalIds.size,
-    startedAt: current.startedAt,
-  };
 }
 
 export async function GET() {
-  return NextResponse.json(snapshot(), {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return respond((redis) => readStats(redis));
 }
 
 export async function POST(request: Request) {
   let id = "";
   try {
-    const body = (await request.json()) as { id?: unknown };
-    if (typeof body.id === "string") id = body.id;
+    const body = (await request.json()) as { id?: unknown } | null;
+    if (typeof body?.id === "string") id = body.id;
   } catch {
     // 잘못된 본문은 아래에서 거부합니다.
   }
   if (!/^[A-Za-z0-9-]{16,80}$/.test(id)) {
-    return NextResponse.json({ error: "invalid session" }, { status: 400 });
+    return NextResponse.json({ error: "invalid visitor" }, { status: 400 });
   }
-  const current = store();
-  if (current.totalIds.size < 100_000) current.totalIds.add(id);
-  if (current.todayIds.size < 100_000) current.todayIds.add(id);
-  current.lastSeen.set(id, Date.now());
-  return NextResponse.json(snapshot(), {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return respond((redis) => recordVisit(redis, id));
 }
