@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
-import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
+import { COURSES, getCourse } from "@/lib/courses";
 import { getAllLessons, getLesson, lessonHref } from "@/lib/lessons";
 import { getPromptsByLesson } from "@/lib/course-prompts";
 import { Markdown } from "@/components/Markdown";
@@ -10,6 +10,7 @@ import { OsSwitch } from "@/components/OsSwitch";
 import { LessonPromptToc } from "@/components/LessonPromptToc";
 import { PromptCopyHandler } from "@/components/PromptCopyHandler";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
+import { lessonShareImage, shareMetadata } from "@/lib/share";
 
 type Params = { course: string; slug: string };
 
@@ -21,41 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { course, slug } = await params;
   const c = getCourse(course);
   const lesson = getLesson(course, slug);
-  if (!lesson) return {};
+  const image = lesson && lessonShareImage(lesson);
+  if (!c || !lesson || !image) return {};
   const title = `${lesson.number}강 ${lesson.title}`;
-  const ogTitle = c ? `${title} · ${c.title} · 대충영어 코딩스쿨` : title;
   const url = `/lectures/${course}/${slug}`;
-  const ogImage = c ? courseOgImage(c) : undefined;
   return {
     title,
     description: lesson.subtitle,
     alternates: { canonical: url },
-    openGraph: {
-      title: ogTitle,
-      description: lesson.subtitle,
-      url,
-      siteName: "대충영어 코딩스쿨",
-      locale: "ko_KR",
-      type: "website",
-      ...(ogImage
-        ? {
-            images: [
-              {
-                url: ogImage,
-                width: c?.ogImageWidth ?? 1280,
-                height: c?.ogImageHeight ?? 720,
-                alt: c?.title ?? title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
-      title: ogTitle,
-      description: lesson.subtitle,
-      ...(ogImage ? { images: [ogImage] } : {}),
-    },
+    ...shareMetadata({ title: `${title} · ${c.title}`, description: lesson.subtitle, path: url, image }),
   };
 }
 

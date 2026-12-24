@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import { loadCollection, type Tip } from "@/lib/content";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Markdown } from "@/components/Markdown";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "짧은 팁";
+const description =
+  "막혔을 때 1분 안에 읽고 해결하는 짧은 팁";
 
 export const metadata: Metadata = {
-  title: "짧은 팁",
-  description: "막혔을 때 1분 안에 읽고 해결하는 짧은 팁",
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/tips", image: PAGE_IMAGES.tips }),
 };
 
 export default function TipsPage() {

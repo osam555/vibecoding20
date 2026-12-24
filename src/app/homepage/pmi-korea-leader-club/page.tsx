@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { CASE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈피 구축사례 · PMI Korea Leader Club — FitLine 영양 루틴 안내";
+const description =
+  "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 PMI Korea Leader Club 사이트.";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례 · PMI Korea Leader Club — FitLine 영양 루틴 안내",
-  description: "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 PMI Korea Leader Club 사이트.",
-  openGraph: {
-    images: [{ url: "https://pmi-korea-leader-club.vercel.app/products/power-cocktail/opengraph-image", width: 1200, height: 630, alt: "FitLine 파워칵테일 제품 사진" }],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage/pmi-korea-leader-club", image: CASE_IMAGES["pmi-korea-leader-club"], alt: "FitLine 파워칵테일 제품 사진" }),
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {

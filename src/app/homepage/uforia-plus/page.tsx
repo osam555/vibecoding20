@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { CASE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈피 구축사례 · 유포리아 플러스 — 고급 화장품 명품 분위기 3개 언어 홈페이지";
+const description =
+  "일본 도쿄의 뷰티·웰니스 기업 유포리아 플러스 홈페이지를 명품 화장품 분위기로 새로 만들고, 일본어 기본·한국어·영어 서브도메인으로 나눈 구축사례.";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례 · 유포리아 플러스 — 고급 화장품 명품 분위기 3개 언어 홈페이지",
-  description: "일본 도쿄의 뷰티·웰니스 기업 유포리아 플러스 홈페이지를 명품 화장품 분위기로 새로 만들고, 일본어 기본·한국어·영어 서브도메인으로 나눈 구축사례.",
-  openGraph: {
-    images: [{ url: "https://uforia-plus-renewal.vercel.app/og-light-v2.jpg", width: 1200, height: 630, alt: "유포리아 플러스 홈페이지" }],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage/uforia-plus", image: CASE_IMAGES["uforia-plus"], alt: "유포리아 플러스 홈페이지" }),
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {

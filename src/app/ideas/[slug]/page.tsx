@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type Idea } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 type Params = { slug: string };
 
@@ -14,7 +15,12 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const doc = loadDoc<Idea>("ideas", slug);
-  return doc ? { title: doc.title, description: doc.summary } : {};
+  if (!doc) return {};
+  return {
+    title: doc.title,
+    description: doc.summary,
+    ...shareMetadata({ title: doc.title, description: doc.summary, path: `/ideas/${slug}`, image: PAGE_IMAGES.ideas }),
+  };
 }
 
 export default async function IdeaPage({ params }: { params: Promise<Params> }) {

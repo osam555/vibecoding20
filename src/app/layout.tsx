@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/react";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 const sans = Noto_Sans_KR({
   variable: "--font-sans-kr",
@@ -46,22 +47,12 @@ export const metadata: Metadata = {
   other: {
     "apple-mobile-web-app-capable": "yes",
   },
-  openGraph: {
+  ...shareMetadata({
     title: "대충영어 코딩스쿨",
     description: "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
-    url: "https://vibecoding20.vercel.app",
-    siteName: "대충영어 코딩스쿨",
-    images: [
-      {
-        url: "/hero-globe.jpg",
-        width: 1200,
-        height: 630,
-        alt: "대충영어 코딩스쿨",
-      },
-    ],
-    locale: "ko_KR",
-    type: "website",
-  },
+    path: "/",
+    image: PAGE_IMAGES.home,
+  }),
 };
 
 export const viewport: Viewport = {

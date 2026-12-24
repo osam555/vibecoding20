@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { loadCollection, type Idea } from "@/lib/content";
 import { SectionHeader } from "@/components/SectionHeader";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "프로젝트 아이디어";
+const description =
+  "20일 안에 완성할 수 있는 크기로 기획해둔 프로젝트 아이디어";
 
 export const metadata: Metadata = {
-  title: "프로젝트 아이디어",
-  description: "20일 안에 완성할 수 있는 크기로 기획해둔 프로젝트 아이디어",
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/ideas", image: PAGE_IMAGES.ideas }),
 };
 
 export default function IdeasPage() {

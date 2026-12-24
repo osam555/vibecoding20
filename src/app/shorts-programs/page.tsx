@@ -3,25 +3,16 @@ import { COURSES } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
 import { SectionHeader } from "@/components/SectionHeader";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "쇼츠 자동화 프로그램";
+const description =
+  "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램";
 
 export const metadata: Metadata = {
-  title: "쇼츠 자동화 프로그램",
-  description: "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램",
-  openGraph: {
-    title: "쇼츠 자동화 프로그램 · 대충영어 코딩스쿨",
-    description: "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램",
-    url: "https://vibecoding20.vercel.app/shorts-programs",
-    siteName: "대충영어 코딩스쿨",
-    images: [{ url: "/hero-shorts.jpg", width: 1200, height: 630, alt: "쇼츠 자동화 프로그램" }],
-    locale: "ko_KR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "쇼츠 자동화 프로그램 · 대충영어 코딩스쿨",
-    description: "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램",
-    images: ["/hero-shorts.jpg"],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/shorts-programs", image: PAGE_IMAGES.shortsPrograms }),
 };
 
 const ORDER = ["shorts-hunter", "script-writer", "reelpack", "auto-upload"] as const;

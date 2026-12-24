@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { CASE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈피 구축사례 · 24아워즈 기능성신발 홈페이지 — 발 측정·무료 착화 체험 예약";
+const description =
+  "서서 일하는 사람을 위한 기능성 워킹화 24아워즈 사이트. 1분 발 상담, 브랜드 이야기, 40분 무료 체험 예약과 제품 소개.";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례 · 24아워즈 기능성신발 홈페이지 — 발 측정·무료 착화 체험 예약",
-  description: "서서 일하는 사람을 위한 기능성 워킹화 24아워즈 사이트. 1분 발 상담, 브랜드 이야기, 40분 무료 체험 예약과 제품 소개.",
-  openGraph: {
-    images: [{ url: "https://24hrs-site.vercel.app/images/hero-3581.jpg", width: 1200, height: 630, alt: "24아워즈 데일리 워킹화 3581 블랙" }],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage/24hrs", image: CASE_IMAGES["24hrs"], alt: "24아워즈 데일리 워킹화 3581 블랙" }),
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {

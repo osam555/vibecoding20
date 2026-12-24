@@ -15,8 +15,6 @@ export type Course = {
   extraTracks?: readonly Track[];
   uploadedAt?: string;
   ogImage?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
   youtubeUrl?: string;
   programUrl?: string;
   needs?: string;
@@ -31,8 +29,6 @@ export const COURSES: Course[] = [
     track: "pickle-muse",
     uploadedAt: "2026-12-23",
     ogImage: "https://i.ytimg.com/vi/l9X4z-XSa80/maxresdefault.jpg",
-    ogImageWidth: 1280,
-    ogImageHeight: 720,
     youtubeUrl: "https://youtu.be/l9X4z-XSa80",
     title: "뮤즈로 홈페이지 만들고 버쎌로 배포하기",
     tagline: "초보자도 말로 지시하면 홈페이지 완성, 스타일 링크 주면 그대로 구현",
@@ -59,8 +55,6 @@ export const COURSES: Course[] = [
     track: "pickle-muse",
     uploadedAt: "2026-12-23",
     ogImage: "/images/lectures/pickle-100x-og-1280x720.jpg",
-    ogImageWidth: 1280,
-    ogImageHeight: 720,
     title: "피클 100배 사용하기",
     tagline: "피클끼리 6분 만에 약속 잡은 실화부터, 복사해서 바로 시키는 실전 사례 10+1 — 전화·예약·결제는 나한테 먼저 묻고, 나머지는 피클이 알아서",
     description:
@@ -91,8 +85,6 @@ export const COURSES: Course[] = [
     extraTracks: ["pickle-muse"],
     uploadedAt: "2026-12-22",
     ogImage: "/images/lectures/miniapp-crm-og-1200x630.jpg",
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
     youtubeUrl: "https://www.youtube.com/watch?v=Cos4SkOxTJg",
     title: "피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기",
     tagline: "수첩·엑셀·유료 CRM 없이, 내 폰에서 버튼 세 개로 끝내는 고객관리 — 카톡 223건 발송 뒤 미니앱과 구글 시트를 한 번에 만든 실전 사례",
@@ -128,8 +120,6 @@ export const COURSES: Course[] = [
     track: "kakao",
     uploadedAt: "2026-12-21",
     ogImage: "/images/lectures/kakao-5years-story-og-1280x720.jpg",
-    ogImageWidth: 1280,
-    ogImageHeight: 720,
     youtubeUrl: "https://www.youtube.com/watch?v=qhPCTJI-qCE",
     title: "5년치 카톡 특강·강사방 전수 정리 & 183건 자동 발송 실전",
     tagline: "혼자 하면 며칠 걸릴 카톡방 리스트업·중복 제거·팀채팅 개설·순차 발송을 피클 AI 비서로 하루 만에 끝낸 실제 과정",
@@ -415,8 +405,6 @@ export const COURSES: Course[] = [
     track: "pickle-muse",
     uploadedAt: "2026-12-19",
     ogImage: "/images/lectures/agent-homepage-og.png",
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
     title: "에이전트로 홈피 구축",
     tagline: "챗GPT·제미나이로 설계도를 만들고, 뮤즈·피클 같은 에이전트로 홈페이지를 만들어 버셀로 올리기",
     description:
@@ -1076,15 +1064,4 @@ export const COURSES: Course[] = [
 
 export function getCourse(slug: string) {
   return COURSES.find((c) => c.slug === slug);
-}
-
-export function youtubeThumbnail(youtubeUrl?: string): string | undefined {
-  if (!youtubeUrl) return undefined;
-  const m = youtubeUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
-  return m ? `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` : undefined;
-}
-
-/** 썸네일 있는 강좌는 공유 메타에도 같은 썸네일이 들어가게 한다. */
-export function courseOgImage(course: Course): string | undefined {
-  return course.ogImage ?? youtubeThumbnail(course.youtubeUrl);
 }

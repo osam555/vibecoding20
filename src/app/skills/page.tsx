@@ -9,10 +9,16 @@ import { SectionHeader } from "@/components/SectionHeader";
 import PackShowcase from "@/components/PackShowcase";
 import SkillThumb from "@/components/SkillThumb";
 import { renderedThumbSrc } from "@/content/motionThumbs";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "모션 그래픽 스킬";
+const description =
+  "모션 그래픽 스킬 85개(iArt 56개와 영상 에이전트 스킬 29종)와 AI 코딩 도구 실전 가이드";
 
 export const metadata: Metadata = {
-  title: "모션 그래픽 스킬",
-  description: "모션 그래픽 스킬 85개(iArt 56개와 영상 에이전트 스킬 29종)와 AI 코딩 도구 실전 가이드",
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/skills", image: PAGE_IMAGES.skills }),
 };
 
 const TABS = [

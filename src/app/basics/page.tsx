@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
 import { loadCollection } from "@/lib/content";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 type Basics = { title: string; summary: string; updated: string; order?: number };
 
+const title = "바이브 코딩 기초지식";
+const description =
+  "클로드, 깃·깃허브, 버셀, 배포, 도메인까지. 바이브 코딩에 필요한 기초를 간단하게 정리했어요.";
+
 export const metadata: Metadata = {
-  title: "바이브 코딩 기초지식",
-  description: "클로드, 깃·깃허브, 버셀, 배포, 도메인까지. 바이브 코딩에 필요한 기초를 간단하게 정리했어요.",
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/basics", image: PAGE_IMAGES.basics }),
 };
 
 // claude-basics 는 frontmatter 에 order 가 없으므로 맨 앞에 고정한다.

@@ -4,35 +4,16 @@ import Image from "next/image";
 import { WindowBar } from "@/components/scene/WindowBar";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CASES } from "@/lib/cases";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈페이지 구축사례";
+const description =
+  "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.";
 
 export const metadata: Metadata = {
-  title: "홈페이지 구축사례",
-  description:
-    "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
-  openGraph: {
-    title: "홈페이지 구축사례 · 대충영어 코딩스쿨",
-    description:
-      "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
-    url: "https://vibecoding20.vercel.app/homepage",
-    siteName: "대충영어 코딩스쿨",
-    images: [
-      {
-        url: "/cases/youngliving/og.png",
-        width: 1200,
-        height: 630,
-        alt: "영리빙 오일 사업자 홈페이지 구축사례",
-      },
-    ],
-    locale: "ko_KR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "홈페이지 구축사례 · 대충영어 코딩스쿨",
-    description:
-      "대충영어 코딩스쿨의 도구로 실제 사업자에게 만들어 드린 홈페이지 구축사례. 무엇을, 왜, 어떻게 만들었는지.",
-    images: ["/cases/youngliving/og.png"],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage", image: PAGE_IMAGES.homepage }),
 };
 
 export default function CasesPage() {

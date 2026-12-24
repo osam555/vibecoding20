@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type RepoDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
 import { WeeklyBookmarkList, type WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 type Params = { slug: string };
 
@@ -21,25 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: doc.title,
     description: doc.summary,
-    ...(doc.ogImage
-      ? {
-          openGraph: {
-            title: doc.title,
-            description: doc.summary,
-            url: `https://vibecoding20.vercel.app/github/${doc.slug}`,
-            siteName: "대충영어 코딩스쿨",
-            images: [{ url: doc.ogImage, width: 1280, height: 720, alt: doc.title }],
-            locale: "ko_KR",
-            type: "article",
-          },
-          twitter: {
-            card: "summary_large_image",
-            title: doc.title,
-            description: doc.summary,
-            images: [doc.ogImage],
-          },
-        }
-      : {}),
+    ...shareMetadata({
+      title: doc.title,
+      description: doc.summary,
+      path: `/github/${doc.slug}`,
+      image: doc.ogImage ? { url: doc.ogImage, width: 1280, height: 720 } : PAGE_IMAGES.github,
+    }),
   };
 }
 

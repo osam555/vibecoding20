@@ -3,10 +3,16 @@ import Link from "next/link";
 import { PROMPTS, PROMPT_CATEGORIES } from "@/content/prompts";
 import { PromptLibrary } from "@/components/PromptLibrary";
 import { SectionHeader } from "@/components/SectionHeader";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "프롬프트 골라 쓰기";
+const description =
+  "복사해서 붙여넣고 [대괄호]만 바꾸면 되는 프롬프트 모음";
 
 export const metadata: Metadata = {
-  title: "프롬프트 골라 쓰기",
-  description: "복사해서 붙여넣고 [대괄호]만 바꾸면 되는 프롬프트 모음",
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/prompts", image: PAGE_IMAGES.prompts }),
 };
 
 export default function PromptsPage() {

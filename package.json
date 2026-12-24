@@ -9,6 +9,7 @@
     "check:thumbs": "node scripts/check-motion-thumbs.mjs",
     "test:vercel-ignore": "node --test scripts/vercel-ignore-build.test.mjs",
     "test:hero": "node --test scripts/hero-scene.test.mjs",
+    "test:share": "node --test scripts/share-images.test.mjs",
     "test:presence": "node --test scripts/presence.test.mjs",
     "lint": "eslint"
   },

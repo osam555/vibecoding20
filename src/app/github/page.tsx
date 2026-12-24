@@ -7,25 +7,16 @@ import { RepoIndex, type RepoIndexItem } from "@/components/RepoIndex";
 import { SectionHeader } from "@/components/SectionHeader";
 import { OssaemRecommend } from "@/components/OssaemRecommend";
 import { WeeklyBookmarkList, type WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "GitHub 추천 오픈소스";
+const description =
+  "오쌤 추천, 주간 GitHub Top 10 아카이브, GitHub Top 100 전용 페이지. 북마크 모아보기와 GitHub 주소 추가, 제목·내용·태그 검색과 카테고리·태그·주제별 분류 색인 포함";
 
 export const metadata: Metadata = {
-  title: "GitHub 추천 오픈소스",
-  description: "오쌤 추천, 주간 GitHub Top 10 아카이브, GitHub Top 100 전용 페이지. 북마크 모아보기와 GitHub 주소 추가, 제목·내용·태그 검색과 카테고리·태그·주제별 분류 색인 포함",
-  openGraph: {
-    title: "GitHub 추천 오픈소스 · 대충영어 코딩스쿨",
-    description: "오쌤 추천, 주간 GitHub Top 10 아카이브, GitHub Top 100 전용 페이지. 북마크 모아보기와 GitHub 주소 추가, 제목·내용·태그 검색과 카테고리·태그·주제별 분류 색인 포함",
-    url: "https://vibecoding20.vercel.app/github",
-    siteName: "대충영어 코딩스쿨",
-    images: [{ url: "/hero-webapp.jpg", width: 1200, height: 630, alt: "대충영어 코딩스쿨 GitHub 추천 오픈소스" }],
-    locale: "ko_KR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "GitHub 추천 오픈소스 · 대충영어 코딩스쿨",
-    description: "오쌤 추천, 주간 GitHub Top 10 아카이브, GitHub Top 100 전용 페이지. 북마크 모아보기와 GitHub 주소 추가, 제목·내용·태그 검색과 카테고리·태그·주제별 분류 색인 포함",
-    images: ["/hero-webapp.jpg"],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/github", image: PAGE_IMAGES.github }),
 };
 
 export default function GithubPage() {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
+import { COURSES, getCourse } from "@/lib/courses";
 import { getAllLessons, getCourseSummary, lessonHref } from "@/lib/lessons";
 import { loadCollection, type Skill } from "@/lib/content";
 import { getCoursePrompts, groupByLesson } from "@/lib/course-prompts";
@@ -12,6 +12,7 @@ import { Markdown } from "@/components/Markdown";
 import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { Pickle100xGuide } from "@/components/Pickle100xGuide";
+import { courseShareImage, shareMetadata } from "@/lib/share";
 
 type Params = { course: string };
 
@@ -24,9 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const c = getCourse(course);
   if (!c) return {};
   const isPickle100x = c.slug === "pickle-100x";
-  const title = `${c.title} · 대충영어 코딩스쿨`;
   const url = `/lectures/${c.slug}`;
-  const ogImage = courseOgImage(c);
   const description = isPickle100x
     ? "피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻고, 나머지는 피클이 알아서. 복사해서 그대로 시키는 실전 사례 10+1."
     : c.tagline;
@@ -34,32 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: c.title,
     description: c.tagline,
     alternates: { canonical: url },
-    openGraph: {
-      title: isPickle100x ? `${c.title} — 실전 사례 10+1 · 대충영어 코딩스쿨` : title,
+    ...shareMetadata({
+      title: isPickle100x ? `${c.title} — 실전 사례 10+1` : c.title,
       description,
-      url,
-      siteName: "대충영어 코딩스쿨",
-      locale: "ko_KR",
-      type: "website",
-      ...(ogImage
-        ? {
-            images: [
-              {
-                url: ogImage,
-                width: c.ogImageWidth ?? 1280,
-                height: c.ogImageHeight ?? 720,
-                alt: c.title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
-      title,
-      description,
-      ...(ogImage ? { images: [ogImage] } : {}),
-    },
+      path: url,
+      image: courseShareImage(c),
+      alt: c.title,
+    }),
   };
 }
 

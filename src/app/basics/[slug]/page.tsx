@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 type Basics = { title: string; summary: string; updated: string; order?: number };
 type Params = { slug: string };
@@ -15,7 +16,12 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const doc = loadDoc<Basics>("basics", slug);
-  return doc ? { title: doc.title, description: doc.summary } : {};
+  if (!doc) return {};
+  return {
+    title: doc.title,
+    description: doc.summary,
+    ...shareMetadata({ title: doc.title, description: doc.summary, path: `/basics/${slug}`, image: PAGE_IMAGES.basics }),
+  };
 }
 
 export default async function BasicsDocPage({ params }: { params: Promise<Params> }) {
