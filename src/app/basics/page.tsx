@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { loadCollection } from "@/lib/content";
 
 type Basics = { title: string; summary: string; updated: string; order?: number };
@@ -21,19 +22,19 @@ export default function BasicsPage() {
       <nav className="text-sm text-muted">
         <Link href="/" className="hover:text-foreground">← 홈</Link>
       </nav>
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader scene="notes" className="mt-6">
         <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Basics</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">바이브 코딩 기초지식</h1>
         <p className="mt-3 text-lg text-muted">
           클로드로 만들고, 깃으로 저장하고, 깃허브에 올리고, 버셀로 배포하는 데 필요한 기초예요. 한 페이지씩 가볍게 읽어요.
         </p>
-      </header>
+      </PageHeader>
       <ol className="mt-8 grid gap-4 sm:grid-cols-2">
         {docs.map((d, i) => (
-          <li key={d.slug}>
+          <li key={d.slug} className="min-w-0">
             <Link
               href={`/basics/${d.slug}`}
-              className="group block h-full rounded-xl border border-line bg-card p-5 transition hover:border-accent hover:shadow-sm"
+              className="sc-card group block h-full rounded-xl border border-line bg-card p-5 hover:border-accent"
             >
               <div className="text-[11px] font-bold uppercase tracking-wide text-accent">{i + 1}</div>
               <h2 className="mt-1 text-lg font-black break-keep group-hover:text-accent">{d.title}</h2>

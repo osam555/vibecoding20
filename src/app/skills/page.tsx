@@ -5,6 +5,7 @@ import { MOTION_PACKS, MOTION_SKILL_COUNT } from "@/content/motion";
 import MotionSkillThumb from "@/components/MotionSkillThumb";
 import { MOTION_REPO_CATEGORIES, MOTION_REPO_COUNT } from "@/content/motionRepos";
 import MotionRepoThumb from "@/components/MotionRepoThumb";
+import { SectionHeader } from "@/components/SectionHeader";
 import PackShowcase from "@/components/PackShowcase";
 import SkillThumb from "@/components/SkillThumb";
 import { renderedThumbSrc } from "@/content/motionThumbs";
@@ -30,7 +31,13 @@ export default async function SkillsPage({
   const skills = loadCollection<Skill>("skills");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6">
+    <div className="mx-auto max-w-5xl px-4 py-12">
+      <SectionHeader
+        scene="skills"
+        eyebrow="Skills"
+        title="스킬"
+        description="모션 그래픽 스킬과 AI 코딩 도구 실전 가이드를 모았습니다."
+      />
       {/* 메인 탭: 모션 그래픽 / 기타 스킬 */}
       <div className="mb-10 flex gap-2 border-b border-line" role="tablist" aria-label="스킬 주제">
         {TABS.map((t) => (
@@ -115,7 +122,7 @@ export default async function SkillsPage({
               <p className="mb-4 text-sm text-muted">{cat.subtitle}</p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {cat.items.map((item) => (
-                  <article key={item.repo} className="overflow-hidden rounded-xl border border-line bg-card">
+                  <article key={item.repo} className="sc-card overflow-hidden rounded-xl border border-line bg-card">
                     <a href={`https://github.com/${item.repo}`} target="_blank" rel="noopener noreferrer" className="block aspect-[8/3] w-full overflow-hidden bg-slate-900 outline-offset-[-3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" aria-label={`${item.name} GitHub 열기`}>
                       <MotionRepoThumb name={item.name} repo={item.repo} motif={item.motif} category={cat.title} />
                     </a>
@@ -165,7 +172,7 @@ export default async function SkillsPage({
                 {pack.skills.map((s) => (
                   <article
                     key={`${pack.slug}-${s.name}`}
-                    className="overflow-hidden rounded-xl border border-line bg-card"
+                    className="sc-card overflow-hidden rounded-xl border border-line bg-card"
                   >
                     <div className="aspect-[8/3] w-full overflow-hidden bg-slate-900">
                       {(() => {
@@ -210,7 +217,7 @@ export default async function SkillsPage({
                     <Link
                       key={s.slug}
                       href={`/skills/${s.slug}`}
-                      className="group rounded-xl border border-line bg-card p-5 transition hover:border-accent hover:shadow-sm"
+                      className="sc-card group rounded-xl border border-line bg-card p-5 hover:border-accent"
                     >
                       <h3 className="font-bold group-hover:text-accent">{s.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.summary}</p>

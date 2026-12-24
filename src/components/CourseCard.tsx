@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
+import { WindowBar } from "@/components/scene/WindowBar";
 import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
@@ -11,13 +12,14 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
   const [expanded, setExpanded] = useState(false);
   return (
     <article
-      className={`group flex flex-col rounded-2xl border bg-card p-6 transition hover:border-accent hover:shadow-sm ${
+      className={`sc-card group flex flex-col rounded-2xl border bg-card p-6 hover:border-accent ${
         isProgram ? "border-accent ring-1 ring-accent/40" : "border-line"
       }`}
     >
       <Link href={course.programUrl ?? `/lectures/${course.slug}`} className="flex flex-col">
         {course.ogImage && (
-          <span className="relative mb-4 block overflow-hidden rounded-xl border border-line">
+          <span className="sc-thumb relative mb-4 block">
+            <WindowBar />
             <Image
               src={course.ogImage}
               alt={`${course.title} 썸네일`}

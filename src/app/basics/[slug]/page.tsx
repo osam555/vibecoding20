@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -26,12 +27,12 @@ export default async function BasicsDocPage({ params }: { params: Promise<Params
       <nav className="text-sm text-muted">
         <Link href="/basics" className="hover:text-foreground">← 바이브 코딩 기초지식</Link>
       </nav>
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader className="mt-6">
         <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent">Basics</p>
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-lg text-muted">{doc.summary}</p>
         <p className="mt-2 text-xs text-muted">확인일 {doc.updated}</p>
-      </header>
+      </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>
       </div>

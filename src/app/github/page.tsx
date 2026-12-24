@@ -84,21 +84,22 @@ export default function GithubPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
+        scene="github"
         eyebrow="GitHub"
         title="추천 오픈소스"
         description="강의에서 실제로 쓰는 도구와, 20강 이후 필요해질 도구를 골랐습니다. 오쌤 추천, 매주 쌓이는 주간 Top 10, 찾아보기 좋은 Top 100으로 나눠 정리했습니다. 주간 Top 10과 Top 100에서 북마크한 항목은 오쌤 추천에 모이고, GitHub 주소를 넣어 직접 추가할 수도 있습니다."
       />
 
       <nav aria-label="GitHub 섹션" className="mb-12 grid gap-3 sm:grid-cols-3">
-        <a href="#tools" className="rounded-2xl border border-line bg-card p-5 transition hover:border-accent">
+        <a href="#tools" className="sc-card rounded-2xl border border-line bg-card p-5 hover:border-accent">
           <p className="font-black">오쌤 추천</p>
           <p className="mt-1 text-sm text-muted">북마크 모아보기·주소 추가와 강의에서 쓰는 오픈소스 {items.length}개</p>
         </a>
-        <a href="#weekly" className="rounded-2xl border border-line bg-card p-5 transition hover:border-accent">
+        <a href="#weekly" className="sc-card rounded-2xl border border-line bg-card p-5 hover:border-accent">
           <p className="font-black">주간 Top 10</p>
           <p className="mt-1 text-sm text-muted">매주 스타가 많이 늘어난 저장소 아카이브 {weeklyDocs.length}편</p>
         </a>
-        <Link href="/github/top100" className="rounded-2xl border border-line bg-card p-5 transition hover:border-accent">
+        <Link href="/github/top100" className="sc-card rounded-2xl border border-line bg-card p-5 hover:border-accent">
           <p className="font-black">GitHub Top 100</p>
           <p className="mt-1 text-sm text-muted">
             {TOP100_CATEGORIES.length}개 분류 {TOP100.length}개, 분류 탭·검색·스타 정렬 ({TOP100_UPDATED} 확인)

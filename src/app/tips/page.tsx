@@ -14,6 +14,7 @@ export default function TipsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <SectionHeader
+        scene="notes"
         eyebrow="Tips"
         title="짧은 팁"
         description="강의 중 자주 막히는 지점만 골라 답을 적어뒀습니다. 제목을 누르면 펼쳐집니다."

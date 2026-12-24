@@ -16,6 +16,7 @@ export default function Top100Page() {
         <Link href="/github" className="hover:text-foreground">← GitHub</Link>
       </nav>
       <SectionHeader
+        scene="github"
         eyebrow="GitHub Top 100"
         title="GitHub Top 100"
         description={`바이브코딩·AI 에이전트·개발 도구 관련 저장소 100개를 12개 분류로 나눴습니다. 순위는 스타 수 기준이고, 확인일은 ${TOP100_UPDATED} (KST)입니다. 선정 기준은 스타 수와 최근 성장, 관련성을 함께 봤고 홍보성 저장소와 단순 목록형(awesome-*)은 제외했습니다.`}

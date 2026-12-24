@@ -13,6 +13,7 @@ export default function IdeasPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
+        scene="notes"
         eyebrow="Ideas"
         title="프로젝트 아이디어"
         description="무엇을 만들지 정하지 못했다면 여기서 고르세요. 각 아이디어는 6강 기획서 형식으로 이미 정리되어 있어 PLAN.md에 바로 옮길 수 있습니다."
@@ -22,7 +23,7 @@ export default function IdeasPage() {
           <Link
             key={i.slug}
             href={`/ideas/${i.slug}`}
-            className="group flex flex-col rounded-xl border border-line bg-card p-5 transition hover:border-accent hover:shadow-sm"
+            className="sc-card group flex flex-col rounded-xl border border-line bg-card p-5 hover:border-accent"
           >
             <div className="flex items-center gap-2 text-xs">
               <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{i.level}</span>

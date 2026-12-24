@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
 import { getAllLessons, getLesson, lessonHref } from "@/lib/lessons";
@@ -85,7 +86,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
         <span>{lesson.part}</span>
       </nav>
 
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader className="mt-6">
         <div className="font-mono text-sm font-bold text-accent">LESSON {String(lesson.number).padStart(2, "0")}</div>
         <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{lesson.title}</h1>
         <p className="mt-3 text-lg text-muted">{lesson.subtitle}</p>
@@ -94,7 +95,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           <p className="mt-1 leading-relaxed">{lesson.goal}</p>
           <p className="mt-2 text-xs text-muted">예상 소요 시간 약 {lesson.minutes}분</p>
         </div>
-      </header>
+      </PageHeader>
 
       {course === "miniapp-crm" && slug === "lesson-01" && (
         <div className="mt-8">

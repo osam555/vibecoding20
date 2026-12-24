@@ -250,7 +250,7 @@ export default async function LecturesPage({
           보러 가기 →
         </span>
       </Link>
-      <SectionHeader eyebrow="Courses" title="강좌" description={active.description} />
+      <SectionHeader scene="courses" eyebrow="Courses" title="강좌" description={active.description} />
       <nav aria-label="강좌 분류" className="mb-8 flex flex-wrap gap-3">
         {TABS.map((t) => {
           const isActive = t.id === activeTab;

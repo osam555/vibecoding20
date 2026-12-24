@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { WindowBar } from "@/components/scene/WindowBar";
 import { SectionHeader } from "@/components/SectionHeader";
 import { CASES } from "@/lib/cases";
 
@@ -38,6 +39,7 @@ export default function CasesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
+        scene="cases"
         eyebrow="Cases"
         title="홈페이지 구축 사례"
         description="강의에서 쓰는 도구 그대로, 실제 사업자에게 만들어 드린 것들입니다. 화면 몇 장과 함께 요구부터 배운 점까지 적어 두었으니, 여러분의 프로젝트를 기획할 때 견본으로 쓰세요."
@@ -47,8 +49,9 @@ export default function CasesPage() {
           <Link
             key={c.slug}
             href={`/homepage/${c.slug}`}
-            className="group overflow-hidden rounded-xl border border-line bg-card transition hover:border-accent hover:shadow-sm"
+            className="sc-card group overflow-hidden rounded-xl border border-line bg-card hover:border-accent"
           >
+            <WindowBar />
             <div className="relative flex aspect-[1200/630] w-full items-center justify-center bg-accent-soft p-6 text-center">
               {c.cover ? (
                 <Image src={c.cover} alt={c.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />

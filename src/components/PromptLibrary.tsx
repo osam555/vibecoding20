@@ -75,7 +75,7 @@ export function PromptLibrary({ prompts, categories }: { prompts: Prompt[]; cate
           const displayText = currentMode === "example" && p.example ? p.example : p.body;
 
           return (
-            <article key={p.id} id={p.id} className="flex flex-col rounded-xl border border-line bg-card overflow-hidden">
+            <article key={p.id} id={p.id} className="sc-card flex flex-col rounded-xl border border-line bg-card overflow-hidden">
               <div className="flex items-start justify-between gap-3 p-5 pb-3">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wide text-accent">{p.category}</div>

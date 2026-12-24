@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type Idea } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -25,7 +26,7 @@ export default async function IdeaPage({ params }: { params: Promise<Params> }) 
       <nav className="text-sm text-muted">
         <Link href="/ideas" className="hover:text-foreground">← 프로젝트 아이디어</Link>
       </nav>
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader className="mt-6">
         <div className="flex items-center gap-2 text-xs">
           <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{doc.level}</span>
           <span className="text-muted">약 {doc.days}일</span>
@@ -37,7 +38,7 @@ export default async function IdeaPage({ params }: { params: Promise<Params> }) 
             <span key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">{s}</span>
           ))}
         </div>
-      </header>
+      </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>
       </div>

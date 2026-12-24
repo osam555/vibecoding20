@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type Skill } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -27,10 +28,10 @@ export default async function SkillPage({ params }: { params: Promise<Params> })
         <span className="mx-2">·</span>
         <span>{doc.category}</span>
       </nav>
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader className="mt-6">
         <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-lg text-muted">{doc.summary}</p>
-      </header>
+      </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>
       </div>

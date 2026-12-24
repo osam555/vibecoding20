@@ -33,6 +33,7 @@ export default function ShortsProgramsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <SectionHeader
+        scene="programs"
         eyebrow="Shorts Programs"
         title="쇼츠 자동화 프로그램"
         description="쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램입니다."
