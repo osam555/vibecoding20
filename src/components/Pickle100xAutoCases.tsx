@@ -602,9 +602,22 @@ export function Pickle100xAutoCases() {
         2026년 12월 23~24일 실제로 돌린{" "}
         <strong className="font-black text-white">홈피 신청 → 입장 승인 → 환영 자동화</strong>와{" "}
         <strong className="font-black text-white">AI 두 명에게 일 시키는 법(뮤즈 ↔ 피클 분업)</strong>
-        을 이름만 가리고 그대로 담았습니다. 두 편의 가로 16:9 영상은{" "}
-        <strong className="font-black text-amber-200">12월 25일 유튜브 공개 예정</strong>이고, 지금은
-        글로 먼저 보실 수 있습니다.
+        을 이름만 가리고 그대로 담았습니다.{" "}
+        {welcomeVideoId && museVideoId ? (
+          <>두 편 모두 아래에서 영상으로 바로 보실 수 있습니다.</>
+        ) : welcomeVideoId || museVideoId ? (
+          <>
+            영상이 올라온 편은 영상으로, 나머지 편은{" "}
+            <strong className="font-black text-amber-200">유튜브 공개 예정</strong>으로 글로 먼저 보실
+            수 있습니다.
+          </>
+        ) : (
+          <>
+            두 편의 가로 16:9 영상은{" "}
+            <strong className="font-black text-amber-200">12월 25일 유튜브 공개 예정</strong>이고, 지금은
+            글로 먼저 보실 수 있습니다.
+          </>
+        )}
       </p>
 
       <div className="mt-6 space-y-5 sm:space-y-6">
