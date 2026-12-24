@@ -3,7 +3,7 @@ import { Noto_Sans_KR, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
 import "./globals.css";
-import { NavLinks } from "@/components/NavLinks";
+import { MobileNav, NavLinks } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
-          <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-12">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-12">
             <div className="flex shrink-0 items-center gap-3">
               <Link
                 href="/"
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 href="https://brain-hz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group hidden h-9 items-center gap-2 rounded-full border border-line bg-card pl-1.5 pr-3.5 shadow-sm transition-colors hover:border-accent/40 hover:bg-accent-soft md:flex"
+                className="group hidden h-9 items-center gap-2 rounded-full border border-line bg-card pl-1.5 pr-3.5 shadow-sm transition-colors hover:border-accent/40 hover:bg-accent-soft md:flex lg:hidden xl:flex"
                 title="대충영어 (brain-hz.com)"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm transition-transform group-hover:scale-105" aria-hidden="true">
@@ -119,11 +119,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="text-[10px] font-bold leading-none text-muted">↗</span>
               </a>
             </div>
-            <div className="flex min-w-0 items-center gap-4 sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <NavLinks />
               <ThemeToggle />
+              <MobileNav />
             </div>
-          </nav>
+          </div>
         </header>
         <main className="flex-1">{children}</main>
         <footer className="border-t border-line">
