@@ -20,6 +20,29 @@ export const PICKLE100X_VIDEO: {
     "피클 100배 사용하기 — 피클끼리 6분 만에 약속 잡은 실화부터 실전 사례 10+1 (가로 16:9 강의 영상)",
 };
 
+/**
+ * ── 🎬 실전 자동화 사례 ② · ③ — 12/25 유튜브 공개 예정 영상 ID (교체 포인트) ──────────
+ * 2026-12-24 YouTube 하루 업로드 한도로 보류된 가로 16:9 영상 2편입니다.
+ * 2026-12-25 11:45 업로드가 끝나면 아래 null 두 곳에만 유튜브 ID(11자리, 또는 유튜브 URL)를
+ * 넣어 주세요. /lectures/pickle-100x 의 「📺 가로 영상 12/25 유튜브 공개 예정」 자리표시
+ * 카드가 그 자리에서 16:9 유튜브 임베드로 바뀝니다. (다른 파일은 고칠 필요 없음)
+ *   예) export const VIDEO_ID_WELCOME_FLOW: string | null = "xxxxxxxxxxx";
+ *       export const VIDEO_ID_MUSE_COLLAB: string | null = "yyyyyyyyyyy";
+ */
+export const VIDEO_ID_WELCOME_FLOW: string | null = null; // 📺 자리표시 1 — 홈피 신청 → 입장 승인 → 환영 자동화 (v5 · 2분 6초)
+export const VIDEO_ID_MUSE_COLLAB: string | null = null; // 📺 자리표시 2 — AI 두 명에게 일 시키는 법 · 뮤즈 ↔ 피클 분업 자동화 (v5 · 2분 4초)
+
+/** 자리표시 영상 ID 정리: 11자리 ID 또는 유튜브 URL 을 받아 임베드용 ID 만 돌려준다. 비었으면 빈 문자열. */
+export function pickle100xEmbedId(raw: string | null | undefined): string {
+  const v = (raw ?? "").trim();
+  if (!v) return "";
+  if (/^[\w-]{11}$/.test(v)) return v;
+  const m = v.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/,
+  );
+  return m ? m[1] : "";
+}
+
 /** 영상 ID 추출: youtubeId 가 비어 있으면 youtubeUrl 에서 읽는다. 없으면 빈 문자열. */
 export function pickle100xVideoId(): string {
   const id = PICKLE100X_VIDEO.youtubeId.trim();

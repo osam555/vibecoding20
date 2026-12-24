@@ -179,10 +179,13 @@ export default function Home() {
             <span className="min-w-0">
               <span className="flex flex-wrap items-center gap-2 text-xs font-black">
                 <span className="rounded-full bg-amber-300 px-3 py-1 text-[#1f1700]">
-                  NEW · 실전 사례 10+1
+                  NEW · 실전 자동화 2편
+                </span>
+                <span className="rounded-full border border-amber-300/60 px-3 py-1 text-amber-200">
+                  실전 사례 10+1
                 </span>
                 <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
-                  원클릭 복사 프롬프트
+                  원클릭 복사 프롬프트 15개
                 </span>
                 <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
                   08:06 → 08:12 · 6분 실화
@@ -193,7 +196,7 @@ export default function Home() {
               </span>
               <span className="mt-2 block max-w-xl text-base leading-relaxed text-emerald-50/85 sm:text-lg">
                 피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻게 해 두고,
-                피클에게 일을 맡기는 실전 사례 10+1.
+                피클에게 일을 맡기는 실전 사례 10+1과 실제로 돌아간 자동화 2편.
               </span>
             </span>
             <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-amber-300 px-5 py-3.5 text-base font-black text-[#1f1700] transition group-hover:bg-amber-200 sm:text-lg">

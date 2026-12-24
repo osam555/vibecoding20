@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { Pickle100xAutoCases } from "@/components/Pickle100xAutoCases";
 import {
   PICKLE100X_CASES,
   PICKLE100X_SAFETY_LINE,
@@ -168,7 +169,7 @@ export function Pickle100xGuide() {
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <span className="rounded-full bg-amber-300 px-3 py-1 font-black text-[#1f1700]">
-            실전 사례 10+1
+            실전 사례 10+1 · 자동화 2편
           </span>
           <span className="rounded-full border border-emerald-300/40 px-3 py-1 font-bold text-emerald-200">
             시니어도 따라 하는 큰 글씨
@@ -200,7 +201,7 @@ export function Pickle100xGuide() {
           {[
             { num: "10+1", label: "복사해서 바로 쓰는 실전 사례" },
             { num: "6분", label: "피클끼리 약속이 잡힌 시간" },
-            { num: "11개", label: "원클릭 복사 프롬프트" },
+            { num: "15개", label: "원클릭 복사 프롬프트" },
           ].map((s) => (
             <div
               key={s.num}
@@ -416,6 +417,9 @@ export function Pickle100xGuide() {
           </div>
         )}
       </section>
+
+      {/* ── 실전 자동화 사례 ② · ③ (12/25 영상 공개 예정 자리표시 포함) ── */}
+      <Pickle100xAutoCases />
 
       {/* ── 함께 보면 좋은 강좌 ── */}
       <section className="relative mx-auto max-w-5xl px-4 pt-12 sm:pt-16">
