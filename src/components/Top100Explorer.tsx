@@ -28,7 +28,7 @@ function UsageText({ text }: { text: string }) {
         index % 2 === 1 ? (
           <code
             key={index}
-            className="rounded bg-background px-1.5 py-0.5 font-mono text-[13px] font-bold text-foreground"
+            className="rounded bg-background px-1.5 py-0.5 [overflow-wrap:anywhere] font-mono text-[13px] font-bold text-foreground"
           >
             {part}
           </code>
@@ -348,7 +348,7 @@ export function Top100Explorer() {
                         <span className="mt-0.5 w-24 shrink-0 rounded bg-accent px-1.5 py-0.5 text-center text-xs font-black text-white">
                           {label}
                         </span>
-                        <p className="text-sm leading-relaxed">
+                        <p className="min-w-0 text-sm leading-relaxed">
                           <UsageText text={text} />
                         </p>
                       </div>
