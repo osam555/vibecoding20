@@ -3,7 +3,7 @@ import Image from "next/image";
 import { COURSES } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
-import { HeroVisual } from "@/components/HeroVisual";
+import { HeroScene } from "@/components/scene/HeroScene";
 
 const MORE = [
   { href: "/skills", tag: "Skills", title: "스킬", desc: "Claude Code의 승인 모드, 계획 모드, 규칙 파일, 외부 연결까지 실전 가이드 6편." },
@@ -45,7 +45,7 @@ export default function Home() {
   return (
     <>
       {/* ── Premium Hero ── */}
-      <section className="hero-section relative overflow-hidden">
+      <section className="hero-section sc-dark relative overflow-hidden">
         {/* Background layers */}
         <div className="hero-bg-gradient" />
         <div className="hero-bg-grid" />
@@ -89,9 +89,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right: Animated Hero Visual */}
-            <div className="hero-image-wrapper relative mx-auto w-full max-w-lg lg:max-w-none">
-              <HeroVisual />
+            {/* Right: 한마디 요청이 홈페이지·앱·쇼츠가 되는 장면 */}
+            <div className="relative mx-auto w-full min-w-0 max-w-lg lg:max-w-none">
+              <HeroScene />
             </div>
           </div>
 
@@ -279,7 +279,7 @@ export default function Home() {
             <Link
               key={path.step}
               href={path.href}
-              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:border-accent hover:shadow-sm"
+              className="sc-card group flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-accent"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-base font-black text-white">
                 {path.step}
@@ -294,7 +294,7 @@ export default function Home() {
 
       <section id="basics" className="border-t border-line bg-card">
         <div className="mx-auto max-w-5xl px-4 py-12">
-          <Link href="/basics" className="group block rounded-xl border border-line bg-background p-6 transition hover:border-accent hover:shadow-sm">
+          <Link href="/basics" className="sc-card group block rounded-xl border border-line bg-background p-6 hover:border-accent">
             <div className="text-[11px] font-bold uppercase tracking-wide text-accent">Basics</div>
             <h2 className="mt-1 text-xl font-black group-hover:text-accent">바이브 코딩 기초지식</h2>
             <p className="mt-2 leading-relaxed text-muted">
@@ -321,7 +321,7 @@ export default function Home() {
           <p className="mt-2 text-muted">막혔을 때, 다음 단계가 궁금할 때, 무엇을 만들지 모를 때.</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MORE.map(({ href, title, desc, tag }) => (
-              <Link key={href} href={href} className="group rounded-xl border border-line bg-background p-5 transition hover:border-accent hover:shadow-sm">
+              <Link key={href} href={href} className="sc-card group rounded-xl border border-line bg-background p-5 hover:border-accent">
                 <div className="text-[11px] font-bold uppercase tracking-wide text-accent">{tag}</div>
                 <h3 className="mt-1 font-bold group-hover:text-accent">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{desc}</p>
