@@ -29,8 +29,8 @@ export const PICKLE100X_VIDEO: {
  *   예) export const VIDEO_ID_WELCOME_FLOW: string | null = "xxxxxxxxxxx";
  *       export const VIDEO_ID_MUSE_COLLAB: string | null = "yyyyyyyyyyy";
  */
-export const VIDEO_ID_WELCOME_FLOW: string | null = null; // 📺 자리표시 1 — 홈피 신청 → 입장 승인 → 환영 자동화 (v5 · 2분 6초)
-export const VIDEO_ID_MUSE_COLLAB: string | null = null; // 📺 자리표시 2 — AI 두 명에게 일 시키는 법 · 뮤즈 ↔ 피클 분업 자동화 (v5 · 2분 4초)
+export const VIDEO_ID_WELCOME_FLOW: string | null = "-1_ZQIdFU3o"; // 📺 자리표시 1 — 홈피 신청 → 입장 승인 → 환영 자동화 (v5 · 2분 6초)
+export const VIDEO_ID_MUSE_COLLAB: string | null = "Dt-K-t9EiZk"; // 📺 자리표시 2 — AI 두 명에게 일 시키는 법 · 뮤즈 ↔ 피클 분업 자동화 (v5 · 2분 4초)
 
 /** 자리표시 영상 ID 정리: 11자리 ID 또는 유튜브 URL 을 받아 임베드용 ID 만 돌려준다. 비었으면 빈 문자열. */
 export function pickle100xEmbedId(raw: string | null | undefined): string {
