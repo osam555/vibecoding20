@@ -1,4 +1,5 @@
-import ReactMarkdown, { type Components } from "react-markdown";
+import ReactMarkdown, { type Components, type Options } from "react-markdown";
+import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 
@@ -34,6 +35,13 @@ function injectSeqBadge(html: string, seqMap?: PromptSeqMap): string {
   );
 }
 
+/**
+ * remarkCjkFriendly: 표준 마크다운은 `**깃(Git)**은`처럼 괄호·따옴표 뒤에 한글 조사가 붙으면 굵은 글씨로 보지 않는다.
+ * singleTilde: `1~4단계 … 5~8단계`의 물결표 두 개를 취소선으로 읽지 않게 한다. 취소선은 `~~`로만 쓴다.
+ * 시험: npm run build && npm run test:content
+ */
+const REMARK_PLUGINS: Options["remarkPlugins"] = [[remarkGfm, { singleTilde: false }], remarkCjkFriendly];
+
 /** 넓은 표는 페이지가 아니라 표 안에서만 옆으로 민다. */
 const COMPONENTS: Components = {
   table: ({ children }) => (
@@ -54,7 +62,7 @@ export function Markdown({
 
   return (
     <div className="prose-lesson">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={COMPONENTS}>
+      <ReactMarkdown remarkPlugins={REMARK_PLUGINS} rehypePlugins={[rehypeRaw]} components={COMPONENTS}>
         {processed}
       </ReactMarkdown>
     </div>
