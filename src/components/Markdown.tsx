@@ -1,4 +1,4 @@
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 
@@ -34,6 +34,15 @@ function injectSeqBadge(html: string, seqMap?: PromptSeqMap): string {
   );
 }
 
+/** 넓은 표는 페이지가 아니라 표 안에서만 옆으로 민다. */
+const COMPONENTS: Components = {
+  table: ({ children }) => (
+    <div className="overflow-x-auto">
+      <table>{children}</table>
+    </div>
+  ),
+};
+
 export function Markdown({
   children,
   seqMap,
@@ -45,7 +54,7 @@ export function Markdown({
 
   return (
     <div className="prose-lesson">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={COMPONENTS}>
         {processed}
       </ReactMarkdown>
     </div>

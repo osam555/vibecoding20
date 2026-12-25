@@ -6,7 +6,7 @@ export function LessonCard({ lesson }: { lesson: LessonMeta }) {
   return (
     <Link
       href={lessonHref(lesson.course, lesson.slug)}
-      className="group flex gap-4 rounded-xl border border-line bg-card p-4 transition hover:border-accent hover:shadow-sm"
+      className="sc-card group flex gap-4 rounded-xl border border-line bg-card p-4 hover:border-accent"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft font-mono text-sm font-bold text-accent">
         {String(lesson.number).padStart(2, "0")}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type RepoDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
 import { WeeklyBookmarkList, type WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 type Params = { slug: string };
 
@@ -20,25 +22,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: doc.title,
     description: doc.summary,
-    ...(doc.ogImage
-      ? {
-          openGraph: {
-            title: doc.title,
-            description: doc.summary,
-            url: `https://vibecoding20.vercel.app/github/${doc.slug}`,
-            siteName: "대충영어 코딩스쿨",
-            images: [{ url: doc.ogImage, width: 1280, height: 720, alt: doc.title }],
-            locale: "ko_KR",
-            type: "article",
-          },
-          twitter: {
-            card: "summary_large_image",
-            title: doc.title,
-            description: doc.summary,
-            images: [doc.ogImage],
-          },
-        }
-      : {}),
+    ...shareMetadata({
+      title: doc.title,
+      description: doc.summary,
+      path: `/github/${doc.slug}`,
+      image: doc.ogImage ? { url: doc.ogImage, width: 1280, height: 720 } : PAGE_IMAGES.github,
+    }),
   };
 }
 
@@ -60,7 +49,7 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
         <span className="mx-2">·</span>
         <span>{doc.category}</span>
       </nav>
-      <header className="mt-6 border-b border-line pb-8">
+      <PageHeader className="mt-6">
         <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-lg text-muted">{doc.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -84,7 +73,7 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
             </a>
           )}
         </div>
-      </header>
+      </PageHeader>
       {youtubeId && (
         <section aria-label="원본 영상" className="mt-8">
           <p className="mb-3 rounded-xl border border-line bg-card px-4 py-3 text-sm leading-relaxed">

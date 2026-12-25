@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/scene/PageHeader";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { COURSES, courseOgImage, getCourse } from "@/lib/courses";
+import { COURSES, getCourse } from "@/lib/courses";
 import { getAllLessons, getCourseSummary, lessonHref } from "@/lib/lessons";
 import { loadCollection, type Skill } from "@/lib/content";
 import { getCoursePrompts, groupByLesson } from "@/lib/course-prompts";
@@ -11,6 +12,7 @@ import { Markdown } from "@/components/Markdown";
 import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { Pickle100xGuide } from "@/components/Pickle100xGuide";
+import { courseShareImage, shareMetadata } from "@/lib/share";
 
 type Params = { course: string };
 
@@ -23,9 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const c = getCourse(course);
   if (!c) return {};
   const isPickle100x = c.slug === "pickle-100x";
-  const title = `${c.title} · 대충영어 코딩스쿨`;
   const url = `/lectures/${c.slug}`;
-  const ogImage = courseOgImage(c);
   const description = isPickle100x
     ? "피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻고, 나머지는 피클이 알아서. 복사해서 그대로 시키는 실전 사례 10+1."
     : c.tagline;
@@ -33,32 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: c.title,
     description: c.tagline,
     alternates: { canonical: url },
-    openGraph: {
-      title: isPickle100x ? `${c.title} — 실전 사례 10+1 · 대충영어 코딩스쿨` : title,
+    ...shareMetadata({
+      title: isPickle100x ? `${c.title} — 실전 사례 10+1` : c.title,
       description,
-      url,
-      siteName: "대충영어 코딩스쿨",
-      locale: "ko_KR",
-      type: "website",
-      ...(ogImage
-        ? {
-            images: [
-              {
-                url: ogImage,
-                width: c.ogImageWidth ?? 1280,
-                height: c.ogImageHeight ?? 720,
-                alt: c.title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
-      title,
-      description,
-      ...(ogImage ? { images: [ogImage] } : {}),
-    },
+      path: url,
+      image: courseShareImage(c),
+      alt: c.title,
+    }),
   };
 }
 
@@ -161,7 +142,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       <nav className="text-sm text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
       </nav>
-      <header className="mt-4">
+      <PageHeader scene="courses" className="mt-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{c.level}</span>
           {c.badge && <span className="rounded-full border border-line px-2 py-0.5 font-bold text-muted">{c.badge}</span>}
@@ -180,7 +161,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
             1강부터 시작하기
           </Link>
         )}
-      </header>
+      </PageHeader>
 
       {course === "miniapp-crm" && (
         <div className="mt-10">
@@ -209,7 +190,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
             {courseSampleData.items.map((sample) => (
               <div
                 key={sample.title}
-                className="group flex flex-col justify-between rounded-xl border border-line bg-surface/50 p-4 transition duration-200 hover:border-accent hover:shadow-md"
+                className="sc-card group flex flex-col justify-between rounded-xl border border-line bg-surface/50 p-4 hover:border-accent"
               >
                 <div>
                   <a
@@ -317,7 +298,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               <Link
                 key={skill.slug}
                 href={`/skills/${skill.slug}`}
-                className="group flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 transition hover:border-accent hover:shadow-sm"
+                className="sc-card group flex flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:border-accent"
               >
                 <span className="text-xs font-bold text-accent">{skill.category}</span>
                 <span className="font-bold leading-snug group-hover:text-accent">{skill.title}</span>

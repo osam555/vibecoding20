@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { CASE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈피 구축사례 · 푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학";
+const description =
+  "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상, 아카데미 코칭 과정, 책 소개와 갤러리.";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례 · 푸놀치 마음밥상 홈페이지 — 하루 5분, 밥상 위의 심리학",
-  description: "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상, 아카데미 코칭 과정, 책 소개와 갤러리.",
-  openGraph: {
-    images: [{ url: "https://www.punolchi.com/gallery/gamsa-sarang-namu.jpg", width: 1200, height: 630, alt: "케일 잎과 새싹으로 표현한 감사사랑나무" }],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage/punolchi", image: CASE_IMAGES.punolchi, alt: "케일 잎과 새싹으로 표현한 감사사랑나무" }),
 };
 
 function H2({ num, children }: { num: string; children: React.ReactNode }) {

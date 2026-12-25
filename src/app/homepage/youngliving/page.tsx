@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { CASE_IMAGES, shareMetadata } from "@/lib/share";
+
+const title = "홈피 구축사례 · 영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + 카드뉴스";
+const description =
+  "60대 오일 사업자를 위해 Next.js·Vercel·Claude Code로 만든 홈페이지, 지식 조각 76개로 답하는 챗봇, 카드뉴스 자동 생성까지. 이렇게 만들었고, 여러분도 만들 수 있습니다.";
 
 export const metadata: Metadata = {
-  title: "홈피 구축사례 · 영리빙 오일 사업자 홈페이지 + 24시간 챗봇 + 카드뉴스",
-  description:
-    "60대 오일 사업자를 위해 Next.js·Vercel·Claude Code로 만든 홈페이지, 지식 조각 76개로 답하는 챗봇, 카드뉴스 자동 생성까지. 이렇게 만들었고, 여러분도 만들 수 있습니다.",
-  openGraph: {
-    images: [{ url: "/cases/youngliving/og.png", width: 1200, height: 630, alt: "박도유 영리빙 오일 상담 OG 카드" }],
-  },
+  title,
+  description,
+  ...shareMetadata({ title, description, path: "/homepage/youngliving", image: CASE_IMAGES.youngliving, alt: "박도유 영리빙 오일 상담 OG 카드" }),
 };
 
 const TOOLS = [

@@ -8,6 +8,7 @@
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # 배포 전 확인
+npm run test:hero # 빌드 뒤 실행: 홈 첫 화면 장면이 다른 페이지에 다녀와도 남는지 확인
 ```
 
 ## 구조
@@ -20,6 +21,7 @@ npm run build    # 배포 전 확인
 - `src/content/{skills,tips,ideas}/*.md`, `src/content/{prompts,repos}.ts` — 부가 섹션
 - `src/lib/lessons.ts` — 마크다운 로더
 - `src/app/page.tsx` — 홈 (커리큘럼 + FAQ)
+- `src/app/scene.css`, `src/components/scene/` — 홈·메뉴·목록·상세가 함께 쓰는 입체 스타일(깊이·기울기·창틀·움직임)과 부품. CSS 3D 만 쓰고 캔버스는 쓰지 않습니다
 - `src/app/lectures/[course]/` — 과정 페이지와 개별 강의 페이지
 
 강의를 추가·수정하려면 `src/content/courses/<과정>/`의 마크다운만 편집하면 됩니다. 새 과정은 `courses.ts`에 등록하고 폴더를 만들면 됩니다.

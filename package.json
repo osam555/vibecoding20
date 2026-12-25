@@ -8,13 +8,14 @@
     "start": "next start",
     "check:thumbs": "node scripts/check-motion-thumbs.mjs",
     "test:vercel-ignore": "node --test scripts/vercel-ignore-build.test.mjs",
+    "test:hero": "node --test scripts/hero-scene.test.mjs",
+    "test:share": "node --test scripts/share-images.test.mjs",
     "test:presence": "node --test scripts/presence.test.mjs",
     "lint": "eslint"
   },
   "dependencies": {
     "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
-    "cobe": "^2.0.1",
     "glob": "^13.0.6",
     "gray-matter": "^4.0.3",
     "next": "16.4.6",
