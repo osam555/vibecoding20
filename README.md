@@ -9,6 +9,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # 배포 전 확인
 npm run test:hero # 빌드 뒤 실행: 홈 첫 화면 장면이 다른 페이지에 다녀와도 남는지 확인
+npm run test:content # 빌드 뒤 실행: 깨진 글자(�)와 화면에 그대로 보이는 ** 기호가 없는지 확인
 ```
 
 ## 구조

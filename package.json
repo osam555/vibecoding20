@@ -10,6 +10,7 @@
     "test:vercel-ignore": "node --test scripts/vercel-ignore-build.test.mjs",
     "test:hero": "node --test scripts/hero-scene.test.mjs",
     "test:share": "node --test scripts/share-images.test.mjs",
+    "test:content": "node --test scripts/content-text.test.mjs",
     "test:presence": "node --test scripts/presence.test.mjs",
     "lint": "eslint"
   },
@@ -23,6 +24,7 @@
     "react-dom": "19.2.8",
     "react-markdown": "^10.1.0",
     "rehype-raw": "^7.0.0",
+    "remark-cjk-friendly": "2.3.4",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
