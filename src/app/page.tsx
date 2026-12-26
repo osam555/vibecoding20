@@ -72,10 +72,10 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/lectures/homepage#samples"
+                  href="/homepage"
                   className="hero-cta-primary rounded-xl bg-accent px-6 py-3.5 font-bold text-white transition"
                 >
-                  홈페이지 샘플 보기 ↗
+                  홈피 구축사례 보기 ↗
                 </Link>
                 <Link
                   href="/lectures/landing-page#samples"
