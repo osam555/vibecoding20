@@ -3,11 +3,17 @@ title: 인스타 광고 인기 영상 분석 과정 요약
 updated: '2026-12-26'
 ---
 
-## 가로 영상 (제작 중)
+## 가로 영상 — 뮤즈 직접 제작 (71초, 1920×1080)
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#111827;color:#fff"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem"><div style="font-size:1.4rem;font-weight:900">▶ 가로 영상 준비 중</div><div>인스타 광고, 잘되는 영상은 첫 3초가 다릅니다</div><div style="opacity:.8">1920×1080 · 100~120초 · 완성 후 이 자리에 유튜브 영상이 들어갑니다</div></div></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1OTFmIhKP3FGnxtsVyd6qDo6u7Ei0APy4/preview" title="인스타 광고 가로 강의 영상 (뮤즈 직접 제작, 71초)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
 
-영상 기획안과 대본은 3강에 전문이 들어 있습니다. 제작은 피클, 검수·강좌 교체는 뮤즈가 맡습니다. 승인 전에는 배포하지 않습니다.
+위 영상을 눌러 바로 재생할 수 있습니다. 음성은 AI 음성입니다. 장면별 대본은 3강에 전문이 들어 있습니다.
+
+## 직접 제작한 광고 영상 — 세로 9:16 (22초)
+
+컨셉 A 청각나이 테스트형을 실제 광고 영상으로 제작한 것입니다. 테스트 소리(8,000·12,000·15,000Hz)가 작게 들어가 있으니 볼륨을 너무 높이지 마세요. 의료 측정이 아닌 맛보기입니다.
+
+<div style="max-width:400px;margin:1rem auto"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px;background:#000"><iframe src="https://drive.google.com/file/d/1xJeeXXFlDNr46aenZRIRPRXyOdymp1as/preview" title="청각나이 광고 영상 세로 9:16 (뮤즈 직접 제작, 22초)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
 
 ## 이 과정에서 배우는 것
 
