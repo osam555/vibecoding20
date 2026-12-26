@@ -1,18 +1,18 @@
 ---
 number: 3
 title: 가로 영상 대본과 제작 순서
-subtitle: 1920×1080 · 100~120초
+subtitle: 1920×1080 · 71초 · 실제 영상 포함
 goal: 가로 강의 영상의 장면별 대본을 확인합니다.
 minutes: 25
 part: 3부 · 제작
 ---
 
-## 가로 영상 자리
+## 가로 영상 — 뮤즈 직접 제작 (71초)
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#111827;color:#fff"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem"><div style="font-size:1.4rem;font-weight:900">▶ 가로 영상 준비 중</div><div>인스타 광고, 잘되는 영상은 첫 3초가 다릅니다</div><div style="opacity:.8">완성 후 이 자리에 유튜브 영상이 들어갑니다</div></div></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1OTFmIhKP3FGnxtsVyd6qDo6u7Ei0APy4/preview" title="인스타 광고 가로 강의 영상 (뮤즈 직접 제작, 71초)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
 
 제목: **인스타 광고, 잘되는 영상은 첫 3초가 다릅니다 | 작심·청각회춘 광고 컨셉 3개**
-규격: 가로 1920×1080, 100~120초, 자연 속도 음성, -15.5 LUFS, 자막 필수, 썸네일 A/B 2종.
+규격: 가로 1920×1080, 71초, 자연 속도 AI 음성, -15.5 LUFS, 자막 포함. 위 영상을 눌러 바로 재생할 수 있습니다.
 
 ## 장면별 대본
 
@@ -37,12 +37,18 @@ part: 3부 · 제작
 **1:45~2:00 검증·마무리** — 24시간·72시간 측정 카드, 양자택일 질문
 > 광고부터 켜지 않습니다. 먼저 자연 게시로 평균 시청 3초 이상과 링크 이동을 확인하고, 통과한 소재만 광고 후보로 올립니다. 여러분은 테스트형과 미니 수업형 중 어느 쪽이 더 궁금하신가요?
 
+## 직접 제작한 광고 영상 — 세로 9:16 (22초)
+
+컨셉 A를 실제 광고 영상으로 제작한 것입니다. 테스트 소리가 작게 들어가 있으니 볼륨을 너무 높이지 마세요. 의료 측정이 아닌 맛보기이며, 마지막에 별점·후기 요청 장면이 들어 있습니다.
+
+<div style="max-width:400px;margin:1rem auto"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px;background:#000"><iframe src="https://drive.google.com/file/d/1xJeeXXFlDNr46aenZRIRPRXyOdymp1as/preview" title="청각나이 광고 영상 세로 9:16 (뮤즈 직접 제작, 22초)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+
 ## 제작·검수 순서
 
-1. 기획안·대본을 시트로 피클에게 넘깁니다.
-2. 피클이 영상·음성을 제작하고 드라이브로 넘깁니다.
-3. 뮤즈가 훅·발음·자막·구도·음성을 검수합니다.
-4. 승인된 버전만 유튜브에 올리고 이 강좌 영상 자리를 교체합니다.
+1. 기획안·대본을 정합니다.
+2. 음성을 만들고 장면을 렌더링합니다.
+3. 훅·발음·자막·구도·음성을 프레임으로 검수합니다.
+4. 라이브에서 실제 재생되는지 확인한 뒤에만 완료라고 말합니다.
 
 
 <div class="tip-box"><div class="tip-box-title">✅ 이 강에서 해야 할 일</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>STEP 1.</strong> 위 내용을 읽고 내 상품에 맞는 한 가지를 고른다</li><li><strong>STEP 2.</strong> 아래 프롬프트를 복사해 [대괄호]만 바꿔 보낸다</li><li><strong>STEP 3.</strong> 결과를 확인하고 다음 강으로 넘어간다</li></ol></div>
