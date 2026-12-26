@@ -72,16 +72,16 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/lectures/homepage#samples"
+                  href="/homepage"
                   className="hero-cta-primary rounded-xl bg-accent px-6 py-3.5 font-bold text-white transition"
                 >
-                  홈페이지 샘플 보기 ↗
+                  홈피 구축사례 보기 ↗
                 </Link>
                 <Link
-                  href="/lectures/landing-page#samples"
+                  href="/lectures?tab=kakao"
                   className="rounded-xl border border-accent/40 bg-accent-soft px-5 py-3.5 font-bold text-accent transition hover:bg-accent hover:text-white hover:border-accent hover:shadow-md"
                 >
-                  랜딩페이지 샘플 보기 ↗
+                  카톡 자동화 ↗
                 </Link>
                 <Link href="/lectures" className="rounded-xl border border-line bg-card/80 px-6 py-3.5 font-bold backdrop-blur-sm transition hover:border-accent">
                   전체 강좌 보기
