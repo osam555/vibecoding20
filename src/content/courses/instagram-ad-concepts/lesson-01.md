@@ -19,6 +19,25 @@ part: 1부 · 분석
 - 교육 광고는 강의에서 떼어낸 미니 수업(한 가지 팁, 같은 문장 전/후)이 잘 통합니다.
 - 차가운 사람에게는 유료 판매보다 무료 맛보기 같은 작은 첫 단계가 맞습니다.
 
+
+## 실제 인기 광고 예시 (브랜드·훅·배울 점)
+
+> 아래는 실제 브랜드 광고와 오래 집행된 광고 사례입니다. 오래 집행됐다는 것은 매출이 공개됐다는 뜻이 아니므로, 훅과 구성만 참고합니다.
+
+| 브랜드 / 광고 | 첫 화면 훅 | 왜 통했나 | 작심·청각회춘 적용 |
+|---|---|---|---|
+| Dakota Hearing — “Try This Free Online Hearing Test” (Meta 광고 라이브러리 기준 1,258일 집행) | 무료 온라인 청력 테스트 한 줄 | 상품 설명보다 “내 상태 확인”이 먼저 | 컨셉 A: “이 소리, 어디까지 들리세요?” 1분 맛보기 |
+| Philips Hearing Solutions USA — “Try the online hearing test” (255일) | 테스트 초대 문구 | 큰 약속 없이 작은 첫 단계 | 가격·과정보다 hearing-age 맛보기 먼저 |
+| Connect Hearing Canada — “Hear Clearly Again – Take the Quiz!” (72~83일) | 퀴즈로 시작 | 질문에 답하는 행동이 클릭 이유 | 결과 숫자 + 양자택일 질문으로 댓글 유도 |
+| Duolingo — 부엉이 마스코트 밈 영상 | 캐릭터가 바로 사고를 침 | 기능 설명 없이 기억에 남는 얼굴 | 대표 얼굴을 고정 캐릭터처럼 반복 노출 |
+| Fenty Beauty — 창업자 Rihanna의 셀피형 시연 | 창업자가 직접 발라 보여줌 | 광고보다 실제 사용 장면 | 컨셉 C: 대표가 앱 화면을 직접 눌러 시연 |
+| Dollar Shave Club — 창업자가 걸으며 말하는 한 장면 | 창업자 얼굴 + 한 문장 약속 | 낮은 제작비, 높은 신뢰 | 대표 한 문장 훅 + 실제 앱 화면 교차 |
+| Gymshark — “Expectation vs. Reality” | 기대와 현실 대비 | 전/후 비교가 1초에 이해됨 | 컨셉 B: 같은 문장 1배속→2배속→다시 1배속 |
+| Nike — 세로 9:16 전용 “Sleep Well, NY” | 첫 프레임부터 폰 화면 맞춤 | 가로 광고를 자른 느낌이 없음 | 처음부터 1080×1920으로 촬영·편집 |
+
+- 청력 테스트 광고 12개 브랜드·1,137개 광고 분석에서는 무료 3~5분 온라인 테스트를 입구로 쓰고, 그 뒤에 상품을 파는 구조가 반복됐습니다. 우리도 맛보기 → 브리핑 → 신청 순서가 맞습니다.
+- 출처: [청력 테스트 광고 실제 사례](https://www.sprites.ai/hearing-test-app-ads) · [청력 테스트 영상 광고 사례](https://www.sprites.ai/hearing-test-video-ads) · [인스타 영상 광고 예시 15개](https://www.moonb.io/blog/instagram-video-ads-examples) · [바이럴 릴스 광고 예시](https://shortadslab.com/10-viral-instagram-reels-ad-examples-and-why-they-work/)
+
 ## 심사 주의
 
 "60대인데 귀가 안 들리세요?"처럼 나이·건강을 지목하는 문구와 기간 내 결과 보장은 위험합니다. 광고에서는 측정·훈련 과정을 팔고, 효과 숫자는 조건·개인차와 함께 랜딩에서 설명합니다.
