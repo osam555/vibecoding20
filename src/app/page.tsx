@@ -78,10 +78,10 @@ export default function Home() {
                   홈피 구축사례 보기 ↗
                 </Link>
                 <Link
-                  href="/lectures/landing-page#samples"
+                  href="/lectures?tab=kakao"
                   className="rounded-xl border border-accent/40 bg-accent-soft px-5 py-3.5 font-bold text-accent transition hover:bg-accent hover:text-white hover:border-accent hover:shadow-md"
                 >
-                  랜딩페이지 샘플 보기 ↗
+                  카톡 자동화 ↗
                 </Link>
                 <Link href="/lectures" className="rounded-xl border border-line bg-card/80 px-6 py-3.5 font-bold backdrop-blur-sm transition hover:border-accent">
                   전체 강좌 보기
