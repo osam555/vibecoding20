@@ -1060,6 +1060,31 @@ export const COURSES: Course[] = [
       "plan-mode-and-context",
     ],
   },
+  {
+    slug: "talking-3d-character",
+    needs: "노트북, Blender(무료), ffmpeg, 캐릭터 그림 한 장, Rhubarb Lip Sync",
+    track: "video",
+    uploadedAt: "2026-12-22",
+    title: "Flow 없이 말하는 3D 캐릭터 회화 영상 만들기",
+    tagline: "캐릭터 3D를 한 번 만들고, 문장마다 목소리·입모양을 붙여 영어·한국어 회화 영상을 내 컴퓨터에서 뽑기",
+    description:
+      "영상 생성 서비스(Google Flow 등)는 문장마다 크레딧이 듭니다. 이 과정은 캐릭터 그림을 이미지→3D로 바꾸고 Blender에서 입 모양키 9개와 눈 깜빡임 키를 만든 뒤, 문장마다 TTS(WAV)와 Rhubarb Lip Sync 입모양 시각표로 Blender 파이썬이 프레임을 그리고 ffmpeg가 720×1280 세로 영상으로 묶는 흐름을 다룹니다. 무료 VoxCPM2 중심으로 영어·한국어 목소리를 만들고, 한국어 입모양의 한계와 대안, 두 캐릭터 회화 일괄 처리, AI에게 맡기는 프롬프트까지 담았습니다. 가이드의 시간·비용은 추정치로 밝히고, 직접 실행해 확인한 범위와 미검증 범위를 본문에 적었습니다(초안).",
+    level: "중급",
+    audience: "같은 캐릭터가 말하는 영어·한국어 회화 영상을 문장 수 많게 만들고 싶은데 영상 생성 크레딧이 부담인 크리에이터",
+    outcome: "입 모양키가 있는 캐릭터 3D 파일 + 문장별 WAV·입모양 JSON + 문장 목록으로 돌리는 렌더·합치기 스크립트 + 두 캐릭터 회화 영상",
+    parts: ["1부 · 왜, 무엇을", "2부 · 재료 만들기", "3부 · 영상 만들기"],
+    badge: "초안 · 일부 미검증",
+    highlights: [
+      "영상 생성 크레딧 vs 3D 재사용: 비용 구조와 가이드 추정치(출처 표시)",
+      "Blender 모양키 9개(A~H·X)와 눈 깜빡임 키를 단계별로 만들고 시험 렌더로 확인",
+      "무료 VoxCPM2로 영어·한국어 목소리, 같은 참조 음성으로 목소리 고정",
+      "Rhubarb: 영어는 대사 글과 함께, 한국어는 phonetic과 한계·대안",
+      "A·X 닫힌 입 2프레임 이상, 같은 입·눈 상태는 한 번만 그려 재사용",
+      "Blender 파이썬 + ffmpeg 예시 스크립트(실행 확인 범위 명시)",
+      "두 캐릭터·영어+한국어 문장 목록 일괄 처리와 복사용 프롬프트",
+    ],
+    relatedSkills: ["permissions-and-safety", "prompt-writing"],
+  },
 ];
 
 export function getCourse(slug: string) {
