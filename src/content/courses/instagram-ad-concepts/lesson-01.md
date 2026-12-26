@@ -38,6 +38,43 @@ part: 1부 · 분석
 - 청력 테스트 광고 12개 브랜드·1,137개 광고 분석에서는 무료 3~5분 온라인 테스트를 입구로 쓰고, 그 뒤에 상품을 파는 구조가 반복됐습니다. 우리도 맛보기 → 브리핑 → 신청 순서가 맞습니다.
 - 출처: [청력 테스트 광고 실제 사례](https://www.sprites.ai/hearing-test-app-ads) · [청력 테스트 영상 광고 사례](https://www.sprites.ai/hearing-test-video-ads) · [인스타 영상 광고 예시 15개](https://www.moonb.io/blog/instagram-video-ads-examples) · [바이럴 릴스 광고 예시](https://shortadslab.com/10-viral-instagram-reels-ad-examples-and-why-they-work/)
 
+## 실제 사례 영상 바로 보기 (공식 임베드)
+
+아래 영상은 파일을 복사한 것이 아니라 각 브랜드 공식 채널 영상을 임베드한 것입니다. 눌러서 바로 재생해 첫 3초 훅을 확인하세요.
+
+### 1. Dollar Shave Club — 창업자가 걸으며 한 문장
+
+창업자 얼굴과 한 문장 약속만으로 시작한 대표 사례입니다. 우리 적용은 대표 한 문장 훅 + 실제 앱 화면 교차입니다.
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/ZUG9qYTJMsI" title="Dollar Shave Club 실제 광고 영상" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+원본: [Dollar Shave Club 공식 유튜브](https://www.youtube.com/watch?v=ZUG9qYTJMsI)
+
+### 2. Duolingo — 캐릭터 얼굴을 고정 노출
+
+기능 설명 없이 마스코트 캐릭터가 바로 등장해 기억에 남는 사례입니다. 우리 적용은 대표 얼굴을 고정 캐릭터처럼 반복 노출하는 것입니다.
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/8wc83qX6oNM" title="Duolingo Push 실제 광고 영상" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+원본: [Duolingo 공식 유튜브](https://www.youtube.com/watch?v=8wc83qX6oNM) · 인스타 릴스 원본: [Duolingo 인스타그램 릴스](https://www.instagram.com/reel/DRQPArwE04F/)
+
+### 3. Fenty Beauty — 창업자가 직접 시연
+
+창업자가 직접 발라 보여주는 셀피형 시연 사례입니다. 우리 적용은 컨셉 C, 대표가 앱 화면을 직접 눌러 시연하는 것입니다.
+
+<div style="max-width:400px;margin:1rem auto"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px;background:#000"><iframe src="https://www.instagram.com/reel/DL2nHLZRQs3/embed" title="Fenty Beauty 실제 인스타 광고 릴스" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+
+원본: [Fenty Beauty 공식 인스타그램 릴스](https://www.instagram.com/reel/DL2nHLZRQs3/)
+
+### 4. 청력 테스트 광고 — Meta 광고 라이브러리에서 직접 확인
+
+Dakota Hearing·Philips·Connect Hearing 같은 청력 테스트 광고는 광고 라이브러리에서 실제 집행 중인 소재를 그대로 볼 수 있습니다. 파일 복사가 아니라 원본 광고 페이지로 연결합니다.
+
+- [Meta 광고 라이브러리에서 청력 테스트 광고 검색하기](https://www.facebook.com/ads/library/)
+- [청력 테스트 영상 광고 실제 사례 모음](https://www.sprites.ai/hearing-test-app-video-ads)
+
+볼 때는 첫 화면 한 줄이 상품 설명인지, 내 상태 확인 초대인지 구분하세요. 우리 컨셉 A는 후자입니다.
+
 ## 심사 주의
 
 "60대인데 귀가 안 들리세요?"처럼 나이·건강을 지목하는 문구와 기간 내 결과 보장은 위험합니다. 광고에서는 측정·훈련 과정을 팔고, 효과 숫자는 조건·개인차와 함께 랜딩에서 설명합니다.
