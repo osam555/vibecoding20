@@ -130,6 +130,14 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-base text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
+        {course === "jaksim-special" && (
+          <>
+            <span className="mx-2">·</span>
+            <Link href="/jaksim" className="font-bold text-accent hover:underline">
+              작심 3개월 시리즈 코너 보기 →
+            </Link>
+          </>
+        )}
       </nav>
       <PageHeader scene="courses" className="mt-4">
         <div className="flex flex-wrap items-center gap-2 text-[13px]">

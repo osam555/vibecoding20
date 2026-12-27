@@ -18,7 +18,7 @@ const ICONS = {
 } as const;
 
 type SubItem = { href: string; label: string; desc: string; icon: keyof typeof ICONS };
-type NavItem = { href: string; label: string; groups?: { title: string; items: SubItem[] }[] };
+type NavItem = { href: string; label: string; highlight?: boolean; groups?: { title: string; items: SubItem[] }[] };
 
 const NAV: NavItem[] = [
   {
@@ -44,6 +44,11 @@ const NAV: NavItem[] = [
         ],
       },
     ],
+  },
+  {
+    href: "/jaksim",
+    label: "작심 3개월",
+    highlight: true,
   },
   {
     href: "/skills",
@@ -139,7 +144,13 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
         <Link
           href={item.href}
           aria-current={pathname === item.href ? "page" : undefined}
-          className={`block whitespace-nowrap rounded-lg px-2.5 py-1.5 transition ${active ? "bg-accent-soft" : ""} ${tone} ${FOCUS}`}
+          className={`block whitespace-nowrap rounded-lg px-2.5 py-1.5 transition ${
+            item.highlight
+              ? active
+                ? "bg-accent font-bold text-white"
+                : "bg-accent-soft font-bold text-accent hover:bg-accent hover:text-white"
+              : `${active ? "bg-accent-soft" : ""} ${tone}`
+          } ${FOCUS}`}
         >
           {item.label}
         </Link>
@@ -269,7 +280,9 @@ export function MobileNav() {
                   onClick={close}
                   aria-current={pathname === item.href ? "page" : undefined}
                   className={`flex min-h-11 items-center justify-between rounded-xl px-2.5 text-base font-black ${
-                    isActive(pathname, item.href) ? "bg-accent-soft text-accent" : "text-foreground"
+                    isActive(pathname, item.href) || item.highlight
+                      ? "bg-accent-soft text-accent"
+                      : "text-foreground"
                   } ${FOCUS}`}
                 >
                   {item.label}

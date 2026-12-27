@@ -59,6 +59,14 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
       <PromptCopyHandler />
       {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-sm text-muted">
+        {course === "jaksim-special" && (
+          <>
+            <Link href="/jaksim" className="hover:text-foreground">
+              작심 3개월 시리즈
+            </Link>
+            <span className="mx-2">·</span>
+          </>
+        )}
         <Link href={`/lectures/${course}`} className="hover:text-foreground">← {c.title}</Link>
         <span className="mx-2">·</span>
         <span>{lesson.part}</span>

@@ -6,6 +6,7 @@ import { CourseCard } from "@/components/CourseCard";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
+import { jaksimSeries, JAKSIM_STATUS_STYLE } from "@/lib/jaksim";
 
 const MORE = [
   { href: "/skills", tag: "Skills", title: "스킬", desc: "말로 시키는 AI(Claude Code)의 승인 모드, 계획 모드, 규칙 파일까지 실전 가이드 6편." },
@@ -180,6 +181,98 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2027 대충영어 작심 3개월 — 시리즈 코너 */}
+      <section id="jaksim-2027" className="mx-auto max-w-5xl px-4 pt-10">
+        <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-black text-white">
+              <span>✨</span> 2027 새해 특별 모집 · 정원 50명
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-card px-3 py-1 text-xs font-black text-accent">
+              12/28(월) ~ 1/3(일) · 7일 배포표
+            </span>
+          </div>
+          <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+            2027 대충영어 작심 3개월 <span className="text-accent">시리즈 코너</span>
+          </h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+            대충영어 · 청각회춘 · AI 자동화까지 한 번에! 12/28(월) 1화 전체 요약부터 12/30(수)
+            2화 1강 청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화까지
+            하루 1편씩 7일 배포표로 올라오고, 1/3(일) 밤 9시 정식 오픈·1차 측정으로 이어집니다.
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {jaksimSeries().map((ep) => {
+              const card =
+                "flex items-start gap-2.5 rounded-xl border border-line bg-card px-3 py-2.5 transition hover:border-accent hover:bg-background";
+              const href = ep.href.startsWith("#") ? `/jaksim${ep.href}` : ep.href;
+              const content = (
+                <>
+                  <span className="font-mono text-lg font-black leading-none text-accent">
+                    {ep.number}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-bold leading-tight text-muted">
+                      {ep.date}
+                    </span>
+                    <span className="mt-0.5 block text-sm font-black leading-snug">
+                      {ep.short}
+                    </span>
+                  </span>
+                  <span
+                    className={`shrink-0 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-black ${JAKSIM_STATUS_STYLE[ep.status]}`}
+                  >
+                    {ep.badge}
+                  </span>
+                </>
+              );
+              return ep.external ? (
+                <a
+                  key={ep.number}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={card}
+                >
+                  {content}
+                </a>
+              ) : (
+                <Link key={ep.number} href={href} className={card}>
+                  {content}
+                </Link>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-base font-bold leading-relaxed">
+            📅 12/27(일) 사전 시작 · 🎬 12/28(월)~1/3(일) 하루 1편 롱폼 · 🗓 1/3(일) 밤 9시 정식 오픈
+            <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 10만 원 · 신규 30만 원</span>
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/jaksim"
+              className="rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
+            >
+              작심 3개월 시리즈 보기 →
+            </Link>
+            <a
+              href="https://brain-hz.com/classes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-accent bg-card px-5 py-3 font-bold text-accent transition hover:bg-accent hover:text-white"
+            >
+              과정 자세히 보기 · 신청 →
+            </a>
+            <a
+              href="https://invite.kakao.com/tc/DmvByIH9Hq"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-line bg-card px-5 py-3 font-bold text-accent transition hover:border-accent"
+            >
+              대충영어2027 팀채팅 입장 →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 피클 100배 사용하기 — 실전 사례 10+1 */}
       <section id="pickle-100x" className="mx-auto max-w-5xl px-4 pt-10">
         <Link
@@ -217,43 +310,6 @@ export default function Home() {
             </span>
           </span>
         </Link>
-      </section>
-
-      {/* 2027 대충영어 작심 3개월 과정 홍보 */}
-      <section id="jaksim-2027" className="mx-auto max-w-5xl px-4 pt-10">
-        <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-5 sm:p-6">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-black text-white">
-            <span>✨</span> 2027 새해 특별 모집 · 정원 50명
-          </div>
-          <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
-            2027 대충영어 작심 3개월 과정
-          </h2>
-          <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-            대충영어 · 청각회춘 · AI 자동화까지 한 번에! 5년치 카톡 정리부터 쇼츠·홈피 자동화까지 직접 배워 보세요.
-          </p>
-          <p className="mt-3 text-base font-bold leading-relaxed">
-            📅 12/27(일) 사전 시작 · 1/3(일) 정식 오픈 · 월 3회 일요일 밤 9시
-            <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 10만 원 · 신규 30만 원</span>
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="https://brain-hz.com/classes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
-            >
-              과정 자세히 보기 · 신청 →
-            </a>
-            <a
-              href="https://invite.kakao.com/tc/DmvByIH9Hq"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-accent bg-card px-5 py-3 font-bold text-accent transition hover:bg-accent hover:text-white"
-            >
-              대충영어2027 팀채팅 입장 →
-            </a>
-          </div>
-        </div>
       </section>
 
       <section id="start" className="mx-auto max-w-5xl px-4 py-14">

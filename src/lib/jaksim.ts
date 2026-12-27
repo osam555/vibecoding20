@@ -1,0 +1,248 @@
+/**
+ * 「2027 대충영어 작심 3개월」 시리즈 코너(/jaksim)에서 쓰는 설정과 회차 데이터.
+ * 최종 확정 7일 배포표(12/28 월 ~ 1/3 일):
+ *   - 1화 전체 요약: 12/28(월) 영상 → 12/29(화) 영상+강좌 개요
+ *   - 2화 1강 청각회춘: 12/30(수) 영상 → 12/31(목) 영상+1강
+ *   - 3화 2강 대충영어: 1/1(금) 영상 → 1/2(토) 영상+2강 (D-1)
+ *   - 4화 3강 AI 자동화: 1/3(일) 오전 영상+3강
+ *   - 정식 오픈 · 1차 측정: 1/3(일) 밤 9시
+ * 기존 특강 강좌(/lectures/jaksim-special)와 각 강의 URL은 그대로 연결만 합니다.
+ */
+
+export type JaksimVideoKey = "01" | "02" | "03" | "04";
+
+/**
+ * ── 🎬 하루 1편 롱폼 영상(1화~4화) — 교체 포인트 ────────────────────────────
+ * 12/28(월) 1화부터 1/3(일) 4화까지 7일 배포표대로 유튜브에 올라오는 가로 16:9 롱폼 영상입니다.
+ * 영상이 공개되면 아래 JAKSIM_VIDEO_IDS 의 해당 회차에만 유튜브 ID(11자리) 또는 유튜브 주소를
+ * 넣어 주세요. /jaksim 의 해당 카드 상태 배지가 바뀌고, 「롱폼 영상 시리즈」 자리의
+ * 자리표시가 16:9 유튜브 임베드로 바뀝니다. 다른 파일은 고칠 필요 없습니다.
+ *   예) "01": "xxxxxxxxxxx",                  // 1화 (12/28 월) 전체 요약
+ *       "02": "https://youtu.be/yyyyyyyyyyy", // 2화 (12/30 수) 1강 청각회춘
+ */
+export const JAKSIM_VIDEO_IDS: Record<JaksimVideoKey, string | null> = {
+  "01": null, // 1화 (12/28 월 영상 · 12/29 화 영상+강좌 개요) — 전체 요약
+  "02": null, // 2화 (12/30 수 영상 · 12/31 목 영상+1강) — 1강 청각회춘
+  "03": null, // 3화 (1/1 금 영상 · 1/2 토 영상+2강 D-1) — 2강 대충영어
+  "04": null, // 4화 (1/3 일 오전 영상+3강) — 3강 AI 자동화
+};
+
+/** 회차별 롱폼 영상 제목 — 유튜브에 올린 제목에 맞춰 바꿔 주세요. */
+export const JAKSIM_VIDEO_TITLES: Record<JaksimVideoKey, string> = {
+  "01": "2027 대충영어 작심 3개월 특강 — 1화 전체 요약 (가로 16:9 롱폼 영상)",
+  "02": "2화 1강 청각회춘 — 소리오염 · 8~13kHz 청각나이 테스트 (가로 16:9 롱폼 영상)",
+  "03": "3화 2강 대충영어 — 음질·가격표 · MP3 vs WAV · 원리와 사례 (가로 16:9 롱폼 영상)",
+  "04": "4화 3강 AI 자동화 — 나만의 AI 비서 (가로 16:9 롱폼 영상)",
+};
+
+/** 자리표시 영상 값 정리: 11자리 ID 또는 유튜브 주소를 받아 임베드용 ID만 돌려준다. 비었으면 빈 문자열. */
+export function jaksimEmbedId(raw: string | null | undefined): string {
+  const v = (raw ?? "").trim();
+  if (!v) return "";
+  if (/^[\w-]{11}$/.test(v)) return v;
+  const m = v.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{6,})/,
+  );
+  return m ? m[1] : "";
+}
+
+/** 회차 롱폼 영상 유튜브 ID. 아직 공개 전이면 빈 문자열. */
+export function jaksimVideoId(key: JaksimVideoKey): string {
+  return jaksimEmbedId(JAKSIM_VIDEO_IDS[key]);
+}
+
+/** 자주 쓰는 바깥 주소 */
+export const JAKSIM_LINKS = {
+  course: "/lectures/jaksim-special",
+  classes: "https://brain-hz.com/classes",
+  hearingAge: "https://brain-hz.com/hearing-age",
+  kakaoRoom: "https://invite.kakao.com/tc/DmvByIH9Hq",
+} as const;
+
+export type JaksimStatus = "open" | "producing" | "article" | "upcoming";
+
+export type JaksimEpisode = {
+  /** 회차 번호 — 카드에 크게 보여 줄 두 자리 숫자 (00 ~ 05) */
+  number: string;
+  /** 날짜·편수 표시 — 예: "강좌 자료", "1화 · 12/28(월)~12/29(화)" */
+  date: string;
+  /** 앞에 붙는 짧은 이름 — 예: "강좌 자료", "1화", "정식 오픈" */
+  label: string;
+  /** 홈 화면 회차 칩에 쓰는 아주 짧은 제목 */
+  short: string;
+  /** 회차 제목 */
+  title: string;
+  /** 괄호 안 주제 요약 (없으면 빈 문자열) */
+  topic: string;
+  /** 카드 설명 한두 줄 */
+  description: string;
+  /** 7일 배포표의 날짜별 일정 — 예: ["12/28(월) 영상", "12/29(화) 영상+강좌 개요"] */
+  schedule: string[];
+  /** 이동할 주소 — 내부(/lectures/...), 페이지 안(#longform), 바깥(https://...) */
+  href: string;
+  external?: boolean;
+  status: JaksimStatus;
+  /** 상태 배지 문구 */
+  badge: string;
+  /** 카드 안 버튼 문구 */
+  cta: string;
+  /** 카드 썸네일 그림 (없으면 자리표시) */
+  image?: string;
+  imageAlt?: string;
+  /** 썸네일을 여백과 함께 통째로 보여 줄 때 (도표·일정 이미지) */
+  imageContain?: boolean;
+  /** 1화~4화 롱폼 영상 회차 키. 없으면 영상 없는 카드 */
+  videoKey?: JaksimVideoKey;
+};
+
+/** 회차별 카드. 1화~4화는 JAKSIM_VIDEO_IDS 에 유튜브 링크가 채워지면 자동으로 「공개」로 바뀐다. */
+export function jaksimSeries(): JaksimEpisode[] {
+  const v1 = jaksimVideoId("01");
+  const v2 = jaksimVideoId("02");
+  const v3 = jaksimVideoId("03");
+  const v4 = jaksimVideoId("04");
+  const articleBadge = (v: string) => (v ? "글 · 영상 공개" : "글 공개 · 영상 예정");
+
+  return [
+    {
+      number: "00",
+      date: "강좌 자료",
+      label: "강좌 자료",
+      short: "오쌤 프로필 & 핵심 요약",
+      title: "오쌤 프로필 & 핵심 요약",
+      topic: "특강 강좌 전체 · 최종 슬라이드 8장",
+      description:
+        "오승종(오쌤) 강사 소개 — 서울대·외교관·특허, 앱 5개·저서 5권. 「들리는 귀 · 영어 · AI 비서」 3대 축 전체 요약과 발표 슬라이드 8장, 특강에서 바로 여는 링크를 한곳에 모았습니다.",
+      schedule: ["강좌 자료 · 지금 공개"],
+      href: "/lectures/jaksim-special",
+      status: "open",
+      badge: "공개",
+      cta: "특강 강좌 전체 보기 →",
+      image: "/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png",
+      imageAlt: "2027 대충영어 작심 3개월 전체 요약 — 들리는 귀 · 영어 · AI 비서",
+    },
+    {
+      number: "01",
+      date: "12/28(월) ~ 12/29(화)",
+      label: "1화",
+      short: "1화 전체 요약",
+      title: "전체 요약",
+      topic: "가로 16:9 롱폼 · 영상 + 강좌 개요",
+      description:
+        "오쌤 프로필, 소리오염, MP3 vs WAV 가격표, 대충영어 원리와 사례, AI 자동화, 1/3 정식 오픈 안내까지 특강 전체를 한 편으로 정리한 가로 16:9 롱폼 영상입니다. 12/29(화)에는 영상과 함께 강좌 개요가 올라옵니다.",
+      schedule: ["12/28(월) 영상", "12/29(화) 영상+강좌 개요"],
+      href: v1 ? `https://www.youtube.com/watch?v=${v1}` : "#longform",
+      external: Boolean(v1),
+      status: v1 ? "open" : "producing",
+      badge: v1 ? "공개" : "제작 중",
+      cta: v1 ? "유튜브에서 영상 보기 ↗" : "영상 자리 보기 →",
+      videoKey: "01",
+    },
+    {
+      number: "02",
+      date: "12/30(수) ~ 12/31(목)",
+      label: "2화",
+      short: "2화 1강 청각회춘",
+      title: "1강 청각회춘",
+      topic: "소리오염 · 8~13kHz 테스트",
+      description:
+        "산업화가 남긴 세 가지 오염(소리오염)과 8,000~13,000Hz 청각나이 맛보기 테스트. 실제 2·3·4배속을 체험하고, 2주간 3번 측정해 청각나이 변화와 영어 듣기 변화를 비교합니다.",
+      schedule: ["12/30(수) 영상", "12/31(목) 영상+1강"],
+      href: "/lectures/jaksim-special/lesson-01",
+      status: v2 ? "open" : "article",
+      badge: articleBadge(v2),
+      cta: "1강 청각회춘 보기 →",
+      image: "/images/jaksim-special/jaksim-sound-pollution-16x9.png",
+      imageAlt: "01 청각회춘 1/2 — 산업화가 남긴 세 가지 오염(소리오염)",
+      videoKey: "02",
+    },
+    {
+      number: "03",
+      date: "1/1(금) ~ 1/2(토)",
+      label: "3화",
+      short: "3화 2강 대충영어",
+      title: "2강 대충영어",
+      topic: "음질·가격표 · MP3/WAV · 원리·사례",
+      description:
+        "소리 품질의 비밀 MP3 vs WAV와 음원별 1곡 판매 가격표(MP3·AAC·FLAC 16/24bit·ALAC·WAV)를 맨 앞에서 다루고, 같은 문장 전/후 체험과 50% 룰, 기록으로 남은 세 사람의 변화 사례를 봅니다.",
+      schedule: ["1/1(금) 영상", "1/2(토) 영상+2강 (D-1)"],
+      href: "/lectures/jaksim-special/lesson-02",
+      status: v3 ? "open" : "article",
+      badge: articleBadge(v3),
+      cta: "2강 대충영어 보기 →",
+      image: "/images/jaksim-special/jaksim-audio-formats-16x9.png",
+      imageAlt: "소리 품질의 비밀 — MP3 vs WAV, 음원별 1곡 판매 가격표 비교",
+      videoKey: "03",
+    },
+    {
+      number: "04",
+      date: "1/3(일) 오전",
+      label: "4화",
+      short: "4화 3강 AI 자동화",
+      title: "3강 AI 자동화",
+      topic: "나만의 AI 비서",
+      description:
+        "내 일정·홍보·고객관리를 AI 비서에게 맡깁니다. AI 비서 협업, 카톡·고객관리 자동화, 홈페이지·쇼츠·인스타 홍보까지 실제 사례를 보고, 이어서 1/3(일) 밤 9시 정식 오픈과 1차 측정 안내로 이어집니다.",
+      schedule: ["1/3(일) 오전 영상+3강"],
+      href: "/lectures/jaksim-special/lesson-03",
+      status: v4 ? "open" : "article",
+      badge: articleBadge(v4),
+      cta: "3강 AI 자동화 보기 →",
+      image: "/images/jaksim-special/jaksim-pillar-03-ai-16x9.png",
+      imageAlt: "03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게 맡깁니다",
+      videoKey: "04",
+    },
+    {
+      number: "05",
+      date: "1/3(일) 밤 9시",
+      label: "정식 오픈",
+      short: "정식 오픈 · 1차 측정",
+      title: "정식 오픈 · 1차 측정",
+      topic: "1/3(일) 밤 9시 · brain-hz.com/classes",
+      description:
+        "작심 3개월 과정 정식 오픈과 1차 측정일입니다. 일정·가격·신청 안내는 brain-hz.com/classes에서 확인하세요.",
+      schedule: ["1/3(일) 밤 9시 정식 오픈 · 1차 측정"],
+      href: JAKSIM_LINKS.classes,
+      external: true,
+      status: "upcoming",
+      badge: "예정",
+      cta: "brain-hz.com/classes 안내 보기 ↗",
+      image: "/images/jaksim-special/schedule.svg",
+      imageAlt: "작심 3개월 일정 — 12월 27일 사전 브리핑, 1월 3일 정식 오픈, 월 3회 총 9회",
+      imageContain: true,
+    },
+  ];
+}
+
+/** 7일 배포표(12/28 월 ~ 1/3 일) — 하루에 무엇이 올라오는지 */
+export type JaksimDay = {
+  date: string;
+  items: string[];
+  /** 그날 올라오는 회차 번호 — 카드(#ep-00)로 바로 가는 링크 */
+  episodes: string[];
+  /** 정식 오픈 날 강조 */
+  highlight?: boolean;
+};
+
+export const JAKSIM_DAILY_PLAN: JaksimDay[] = [
+  { date: "12/28(월)", items: ["1화 영상 · 전체 요약"], episodes: ["01"] },
+  { date: "12/29(화)", items: ["1화 영상+강좌 개요"], episodes: ["01"] },
+  { date: "12/30(수)", items: ["2화 영상 · 1강 청각회춘"], episodes: ["02"] },
+  { date: "12/31(목)", items: ["2화 영상+1강"], episodes: ["02"] },
+  { date: "1/1(금)", items: ["3화 영상 · 2강 대충영어"], episodes: ["03"] },
+  { date: "1/2(토)", items: ["3화 영상+2강 (D-1)"], episodes: ["03"] },
+  {
+    date: "1/3(일)",
+    items: ["오전 · 4화 영상+3강", "밤 9시 · 정식 오픈 · 1차 측정"],
+    episodes: ["04", "05"],
+    highlight: true,
+  },
+];
+
+/** 상태 배지 색 — 공개는 초록, 제작 중은 노랑, 글 공개(영상 예정)는 초록 테두리, 예정은 파랑 */
+export const JAKSIM_STATUS_STYLE: Record<JaksimStatus, string> = {
+  open: "bg-accent text-white",
+  producing: "bg-amber-300 text-[#1f1700]",
+  article: "border border-accent/50 bg-accent-soft text-accent",
+  upcoming: "bg-sky-600 text-white",
+};
