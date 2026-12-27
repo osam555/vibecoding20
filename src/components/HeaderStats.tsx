@@ -41,11 +41,11 @@ export function HeaderStats() {
       className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 text-[11px] font-bold leading-none text-muted sm:gap-2 sm:px-3 sm:text-xs"
     >
       <span className="whitespace-nowrap">
-        오늘 <span className="font-black text-foreground">{today}</span>
+        오늘 [<span className="font-black text-foreground">{today}</span>]명
       </span>
       <span aria-hidden="true" className="h-3 w-px bg-line" />
       <span className="whitespace-nowrap">
-        전체 <span className="font-black text-foreground">{total}</span>
+        전체 [<span className="font-black text-foreground">{total}</span>]명
       </span>
     </div>
   );
