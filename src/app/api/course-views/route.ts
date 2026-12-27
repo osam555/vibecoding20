@@ -1,11 +1,15 @@
 import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
 import { TOP10_COURSE_SLUGS, type CourseViews } from "@/lib/course-views";
+import { COURSES } from "@/lib/courses";
+import { kstDate } from "@/lib/presence";
 
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const KEY = "course-views";
+const DAILY_KEY = "course-views:daily";
+const VALID_SLUGS = new Set(COURSES.map((c) => c.slug));
 
 // 강좌 조회수는 방문자 카운터와 같은 Upstash Redis에 저장한다.
 // 환경변수는 운영에만 있어 미리보기·로컬 방문은 실제 숫자를 올리지 않는다.
@@ -47,7 +51,7 @@ export async function POST(request: Request) {
   } catch {
     // 잘못된 본문은 아래에서 거부합니다.
   }
-  if (!(TOP10_COURSE_SLUGS as readonly string[]).includes(slug)) {
+  if (!VALID_SLUGS.has(slug)) {
     return NextResponse.json({ error: "invalid course" }, { status: 400 });
   }
   const redis = connect();
@@ -55,7 +59,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "store not configured" }, { status: 503, headers: NO_STORE });
   }
   try {
-    const views = await redis.hincrby(KEY, slug, 1);
+    // 전체 조회수와 일자별 조회수(어드민 통계)를 한 번에 올린다.
+    const pipeline = redis.pipeline();
+    pipeline.hincrby(KEY, slug, 1);
+    pipeline.hincrby(DAILY_KEY, `${kstDate(Date.now())}|${slug}`, 1);
+    const [views] = (await pipeline.exec()) as [number, number];
     return NextResponse.json({ slug, views }, { headers: NO_STORE });
   } catch (error) {
     console.error("[course-views] 조회수 저장소 오류", error);
