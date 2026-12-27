@@ -298,6 +298,15 @@ export function MobileNav() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/admin"
+            onClick={close}
+            data-admin-button
+            aria-label="어드민 대시보드 (관리자 전용)"
+            className={`mt-2 flex min-h-11 items-center justify-between rounded-xl border border-line px-3 text-sm font-black text-foreground ${FOCUS}`}
+          >
+            어드민 대시보드 <span aria-hidden="true" className="text-muted">→</span>
+          </Link>
           <a
             href="https://brain-hz.com/"
             target="_blank"
