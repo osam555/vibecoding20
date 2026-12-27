@@ -4,6 +4,8 @@ import { COURSES } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
 import { HeroScene } from "@/components/scene/HeroScene";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
 
 const MORE = [
   { href: "/skills", tag: "Skills", title: "스킬", desc: "말로 시키는 AI(Claude Code)의 승인 모드, 계획 모드, 규칙 파일까지 실전 가이드 6편." },
@@ -56,6 +58,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQ)} />
       {/* ── Premium Hero ── */}
       <section className="hero-section sc-dark relative overflow-hidden">
         {/* Background layers */}
