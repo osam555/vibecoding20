@@ -9,6 +9,8 @@ part: 1부 · 청각회춘
 
 ## 이 소리, 어디까지 들리세요?
 
+<img src="/images/jaksim-special/frequency.svg" alt="8,000Hz부터 13,000Hz까지 1,000Hz 간격 소리 단계" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
 8,000Hz부터 13,000Hz까지 1,000Hz 간격으로 소리가 지나갑니다. 들린 마지막 숫자가 청각나이의 힌트입니다. 의료 측정이 아닌 맛보기이며, 기기와 볼륨에 따라 달라집니다.
 
 👉 **지금 바로 해보기:** https://brain-hz.com/hearing-age
@@ -24,6 +26,8 @@ part: 1부 · 청각회춘
 <iframe width="100%" height="560" src="https://www.youtube.com/embed/VpXI-tApdHQ" title="작심·청각회춘 쇼츠" frameborder="0" allowfullscreen style="border-radius:12px;max-width:360px"></iframe>
 
 ## 약속은 하나, 숫자로 비교합니다
+
+<img src="/images/jaksim-special/measure.svg" alt="2주간 3번 측정해 청각나이 변화와 영어듣기 변화를 비교하는 그래프 예시" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
 
 의사가 아니니 치료를 약속하지 않습니다. 대신 **2주간 3번 측정해서 청각나이 변화와 영어듣기 변화를 비교합니다.**
 
