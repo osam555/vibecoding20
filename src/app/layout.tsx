@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import "./globals.css";
 import { MobileNav, NavLinks } from "@/components/NavLinks";
+import { LogoAdminLink } from "@/components/LogoAdminLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
 import { HeaderStats } from "@/components/HeaderStats";
@@ -92,11 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-12">
             <div className="flex shrink-0 items-center gap-3">
-              <Link
-                href="/"
-                aria-label="대충영어 코딩스쿨 홈"
-                className="-ml-2.5 inline-flex h-9 items-center gap-2 rounded-xl border border-transparent px-2.5 outline-none transition-colors hover:border-line hover:bg-card/60 focus-visible:ring-2 focus-visible:ring-emerald-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
+              <LogoAdminLink>
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                   <span className="text-[15px] font-extrabold leading-none tracking-[-0.02em] text-foreground sm:text-[17px]">
                     대충영어
@@ -109,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     코딩스쿨
                   </span>
                 </span>
-              </Link>
+              </LogoAdminLink>
               <a
                 href="https://brain-hz.com/"
                 target="_blank"
@@ -160,6 +157,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               . All rights reserved.
             </p>
             <FooterStats />
+            <p className="mt-6">
+              <Link
+                href="/admin"
+                data-admin-button
+                aria-label="어드민 대시보드 (관리자 전용)"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-line bg-card px-5 text-sm font-black text-foreground shadow-sm transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                어드민 대시보드
+              </Link>
+            </p>
           </div>
         </footer>
         <a
