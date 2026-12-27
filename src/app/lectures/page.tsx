@@ -6,9 +6,9 @@ import { CourseCard } from "@/components/CourseCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
-const title = "강좌";
+const title = "바이브코딩 강좌";
 const description =
-  "피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화 강좌";
+  "대충영어 코딩스쿨(대충코딩)의 바이브코딩 강좌 목록. 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화를 코딩 몰라도 따라 할 수 있게 안내합니다.";
 
 export const metadata: Metadata = {
   title,
@@ -71,7 +71,7 @@ const TABS = [
   },
   {
     id: "vibe",
-    label: "바이브 코딩",
+    label: "바이브코딩",
     description:
       "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '네이버 블로그·SNS' 강좌 중 내 채널에 맞는 것부터.",
   },
