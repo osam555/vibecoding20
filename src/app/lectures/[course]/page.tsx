@@ -14,6 +14,8 @@ import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { Pickle100xGuide } from "@/components/Pickle100xGuide";
 import { courseShareImage, shareMetadata } from "@/lib/share";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
 
 type Params = { course: string };
 
@@ -91,12 +93,25 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   if (!c) notFound();
 
   // 「피클 100배 사용하기」는 시니어 친화 큰 글씨의 전용 업그레이드 페이지로 보여 준다.
-  if (course === "pickle-100x") {
-    return <Pickle100xGuide />;
-  }
-
   const lessons = getAllLessons(course);
   const total = lessons.reduce((s, l) => s + l.minutes, 0);
+  const jsonLd = [
+    courseJsonLd(c, lessons.length, total, courseShareImage(c).url),
+    breadcrumbJsonLd([
+      { name: "홈", path: "/" },
+      { name: "강좌", path: "/lectures" },
+      { name: c.title, path: `/lectures/${c.slug}` },
+    ]),
+  ];
+
+  if (course === "pickle-100x") {
+    return (
+      <>
+        <JsonLd data={jsonLd} />
+        <Pickle100xGuide />
+      </>
+    );
+  }
   const first = lessons[0];
 
   // Load related skills
@@ -110,6 +125,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
+      <JsonLd data={jsonLd} />
       <nav className="text-base text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
       </nav>

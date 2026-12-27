@@ -9,6 +9,8 @@ import { FooterStats } from "@/components/FooterStats";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/react";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_DESCRIPTION, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const sans = Noto_Sans_KR({
   variable: "--font-sans-kr",
@@ -24,11 +26,21 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibecoding20.vercel.app"),
   title: {
-    default: "대충영어 코딩스쿨",
+    default: "대충영어 코딩스쿨 — 코딩 몰라도 AI로 홈페이지·앱 만들기",
     template: "%s · 대충영어 코딩스쿨",
   },
-  description:
-    "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
+  description: SITE_DESCRIPTION,
+  keywords: ["바이브 코딩", "AI 에이전트", "홈페이지 만들기", "카톡 자동화", "쇼츠 자동화", "뮤즈", "피클", "Claude Code", "왕초보 코딩", "시니어 AI"],
+  authors: [{ name: "대충영어 코딩스쿨", url: "https://brain-hz.com/" }],
+  creator: "대충영어 코딩스쿨",
+  publisher: "(주)에듀오",
+  category: "education",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -48,8 +60,8 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
   },
   ...shareMetadata({
-    title: "대충영어 코딩스쿨",
-    description: "코딩을 몰라도 Claude Code와 함께 홈페이지와 서비스를 만드는 무료 강의.",
+    title: "대충영어 코딩스쿨 — 코딩 몰라도 AI로 홈페이지·앱 만들기",
+    description: SITE_DESCRIPTION,
     path: "/",
     image: PAGE_IMAGES.home,
   }),
@@ -75,6 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body id="top" className="min-h-full flex flex-col bg-background text-foreground">
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-12">
             <div className="flex shrink-0 items-center gap-3">

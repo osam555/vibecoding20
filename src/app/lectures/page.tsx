@@ -13,6 +13,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: "/lectures" },
   ...shareMetadata({ title, description, path: "/lectures", image: PAGE_IMAGES.lectures }),
 };
 
