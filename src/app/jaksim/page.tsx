@@ -1,0 +1,464 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
+import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+import {
+  JAKSIM_DAILY_PLAN,
+  JAKSIM_LINKS,
+  JAKSIM_STATUS_STYLE,
+  JAKSIM_VIDEO_TITLES,
+  jaksimSeries,
+  jaksimVideoId,
+  type JaksimEpisode,
+} from "@/lib/jaksim";
+
+const title = "작심 3개월 시리즈 — 2027 대충영어 7일 배포표(12/28~1/3)";
+const description =
+  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료(오쌤 프로필·핵심 요약)부터 12/28(월) 1화 전체 요약, 12/30(수) 2화 1강 청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화, 1/3(일) 밤 9시 정식 오픈·1차 측정까지 7일 배포표로 한곳에 모았습니다.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/jaksim" },
+  ...shareMetadata({ title, description, path: "/jaksim", image: PAGE_IMAGES.jaksim }),
+};
+
+function EpisodeThumb({ ep }: { ep: JaksimEpisode }) {
+  if (ep.image) {
+    return (
+      <div
+        className={`relative aspect-video w-full overflow-hidden rounded-xl border border-line bg-accent-soft sm:w-60 sm:shrink-0 ${
+          ep.imageContain ? "p-1.5" : ""
+        }`}
+      >
+        <Image
+          src={ep.image}
+          alt={ep.imageAlt ?? ep.title}
+          fill
+          sizes="(min-width: 640px) 240px, 100vw"
+          className={
+            ep.imageContain
+              ? "object-contain"
+              : "object-cover transition duration-300 group-hover:scale-[1.03]"
+          }
+        />
+      </div>
+    );
+  }
+  return (
+    <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-amber-400/70 bg-[#0b1412] text-center sm:w-60 sm:shrink-0">
+      <span className="px-3">
+        <span className="block text-3xl text-amber-300" aria-hidden="true">
+          ▶
+        </span>
+        <span className="mt-1 block text-xs font-black text-amber-200">
+          16:9 롱폼 · {ep.badge}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function EpisodeCard({ ep }: { ep: JaksimEpisode }) {
+  const inner = (
+    <>
+      <EpisodeThumb ep={ep} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-2xl font-black leading-none text-accent">
+            {ep.number}
+          </span>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-black ${JAKSIM_STATUS_STYLE[ep.status]}`}
+          >
+            {ep.badge}
+          </span>
+          <span className="text-xs font-bold text-muted">{ep.date}</span>
+        </div>
+        <h3 className="mt-2 text-xl font-black leading-snug tracking-tight group-hover:text-accent">
+          {ep.title}
+        </h3>
+        {ep.topic && (
+          <p className="mt-1 text-sm font-bold text-accent sm:text-base">{ep.topic}</p>
+        )}
+        {ep.schedule.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {ep.schedule.map((s) => (
+              <span
+                key={s}
+                className="rounded-md border border-line bg-background px-2 py-0.5 text-xs font-bold text-muted"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        )}
+        <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+          {ep.description}
+        </p>
+        <span className="mt-auto pt-3 text-base font-black text-accent">{ep.cta}</span>
+      </div>
+    </>
+  );
+
+  const cls =
+    "sc-card group flex flex-col gap-4 rounded-2xl border border-line bg-card p-4 transition hover:border-accent sm:flex-row sm:items-stretch sm:p-5";
+
+  return (
+    <article id={`ep-${ep.number}`} className="scroll-mt-24">
+      {ep.external ? (
+        <a href={ep.href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {inner}
+        </a>
+      ) : ep.href.startsWith("#") ? (
+        <a href={ep.href} className={cls}>
+          {inner}
+        </a>
+      ) : (
+        <Link href={ep.href} className={cls}>
+          {inner}
+        </Link>
+      )}
+    </article>
+  );
+}
+
+function VideoSlot({ ep, featured = false }: { ep: JaksimEpisode; featured?: boolean }) {
+  const key = ep.videoKey;
+  if (!key) return null;
+  const videoId = jaksimVideoId(key);
+
+  return (
+    <article
+      id={`video-${ep.number}`}
+      className="scroll-mt-24 rounded-2xl border-2 border-line bg-card p-4 sm:p-5"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-mono text-xl font-black leading-none text-accent">{ep.number}</span>
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-xs font-black ${JAKSIM_STATUS_STYLE[ep.status]}`}
+        >
+          {ep.badge}
+        </span>
+        <span className="text-xs font-bold text-muted">{ep.date}</span>
+      </div>
+      <h3
+        className={`mt-1.5 font-black leading-snug tracking-tight break-keep ${
+          featured ? "text-xl sm:text-2xl" : "text-lg"
+        }`}
+      >
+        {ep.label} · {ep.title}
+      </h3>
+      {featured && (
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          {ep.description}
+        </p>
+      )}
+
+      {videoId ? (
+        <>
+          <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-line bg-black">
+            <iframe
+              src={`https://www.youtube.com/embed/${videoId}`}
+              title={JAKSIM_VIDEO_TITLES[key]}
+              className="h-full w-full"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex min-h-[48px] items-center rounded-xl bg-accent px-5 py-2.5 font-black text-white transition hover:opacity-90"
+          >
+            유튜브에서 영상 보기 ↗
+          </a>
+        </>
+      ) : ep.status === "producing" ? (
+        <div className="mt-3 flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-amber-400/70 bg-[#0b1412] p-6 text-center text-[#eef5ef]">
+          <span
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-300 text-3xl text-[#1f1700]"
+            aria-hidden="true"
+          >
+            ▶
+          </span>
+          <p className="mt-4 text-lg font-black sm:text-xl">1화 전체 요약 롱폼 영상 — 제작 중</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-emerald-50/85 sm:text-base">
+            특강 전체 내용을 담은 가로 16:9 요약 영상이 12/28(월)에 공개되고, 12/29(화)에는
+            영상과 함께 강좌 개요가 올라옵니다. 공개되면 이 자리에서 바로 재생됩니다.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4 flex aspect-video w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-background p-4 text-center">
+          <span
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-xl text-accent"
+            aria-hidden="true"
+          >
+            ▶
+          </span>
+          <p className="mt-3 text-sm font-black leading-relaxed sm:text-base">
+            {ep.schedule.join(" → ")}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
+            지금은 글로 먼저 볼 수 있습니다.
+          </p>
+          <Link
+            href={ep.href}
+            className="mt-3 inline-flex min-h-[44px] items-center text-sm font-black text-accent hover:underline sm:text-base"
+          >
+            {ep.title} 글로 먼저 보기 →
+          </Link>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function JaksimPage() {
+  const series = jaksimSeries();
+  const openEpisode = series.find((e) => e.number === "05") ?? series[5];
+  const videoEpisodes = series.filter((e) => e.videoKey);
+  const featuredVideo = videoEpisodes.find((e) => e.number === "01");
+  const restVideos = videoEpisodes.filter((e) => e.number !== "01");
+  const count = (s: JaksimEpisode["status"]) => series.filter((e) => e.status === s).length;
+
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "홈", path: "/" },
+      { name: "작심 3개월", path: "/jaksim" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "2027 대충영어 작심 3개월 시리즈",
+      itemListElement: series.map((ep, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${ep.number} · ${ep.date} · ${ep.title}`,
+        url: ep.href.startsWith("http")
+          ? ep.href
+          : `${SITE_URL}${ep.href.startsWith("#") ? `/jaksim${ep.href}` : ep.href}`,
+      })),
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12">
+      <JsonLd data={jsonLd} />
+      <nav className="text-base text-muted">
+        <Link href="/lectures" className="hover:text-foreground">
+          ← 전체 강좌
+        </Link>
+        <span className="mx-2">·</span>
+        <Link href={JAKSIM_LINKS.course} className="hover:text-foreground">
+          특강 강좌 바로 가기
+        </Link>
+      </nav>
+
+      <PageHeader scene="courses" className="mt-4">
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <span className="rounded-full bg-accent px-2.5 py-1 font-black text-white">
+            2027 대충영어 작심 3개월
+          </span>
+          <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">
+            시리즈 00 → 05
+          </span>
+          <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">
+            12/28(월) ~ 1/3(일) · 7일 배포표
+          </span>
+        </div>
+        <h1 className="mt-3 text-3xl font-black tracking-tight break-keep sm:text-4xl">
+          작심 3개월 시리즈
+        </h1>
+        <p className="mt-2 text-lg text-muted">
+          7일 배포표로 만나는 청각회춘 · 대충영어 · AI 자동화
+        </p>
+        <p className="mt-4 max-w-2xl leading-relaxed">
+          2026년 12월 27일(일) 밤 9시 사전 브리핑·맛보기 특강을 00 강좌 자료부터 05 정식
+          오픈까지 시리즈로 모았습니다. 12/28(월) 1화 전체 요약을 시작으로 12/30(수) 2화 1강
+          청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화가 하루 1편씩
+          올라오고, 1/3(일) 밤 9시 정식 오픈·1차 측정으로 이어집니다.
+        </p>
+        <div className="mt-5 rounded-xl border border-line bg-card p-4 text-sm leading-relaxed sm:text-base">
+          <p className="font-bold">
+            📅 12/27(일) 사전 브리핑·맛보기 → 🎬 12/28(월)~1/3(일) 7일 배포표 → 🗓 1/3(일)
+            밤 9시 정식 오픈·1차 측정
+          </p>
+          <p className="mt-1 text-muted">
+            매월 1·2·3주차 일요일 밤 9시 · 3개월 총 9회 · 측정 3회 · 정원 50명
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href={JAKSIM_LINKS.course}
+            className="inline-flex min-h-[52px] items-center rounded-xl bg-accent px-6 py-3.5 text-base font-black text-white transition hover:opacity-90"
+          >
+            시리즈 00 강좌 자료부터 보기 →
+          </Link>
+          <a
+            href={JAKSIM_LINKS.classes}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[52px] items-center rounded-xl border border-accent bg-card px-5 py-3.5 text-base font-black text-accent transition hover:bg-accent hover:text-white"
+          >
+            과정 안내·신청 ↗
+          </a>
+          <a
+            href={JAKSIM_LINKS.hearingAge}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[52px] items-center rounded-xl border border-line bg-card px-5 py-3.5 text-base font-black transition hover:border-accent"
+          >
+            청각나이 1분 테스트 ↗
+          </a>
+        </div>
+        <ShareButtons
+          title="2027 대충영어 작심 3개월 시리즈 — 7일 배포표(12/28~1/3)"
+          description="1화 전체 요약(12/28)부터 2화 1강 청각회춘(12/30), 3화 2강 대충영어(1/1), 4화 3강 AI 자동화(1/3 오전), 1/3 밤 9시 정식 오픈까지"
+          path="/jaksim"
+        />
+      </PageHeader>
+
+      {/* 7일 배포표 (12/28 월 ~ 1/3 일) */}
+      <section id="schedule" className="mt-12 scroll-mt-24">
+        <p className="text-sm font-black text-accent">12/28(월) → 1/3(일) · 7일 배포표</p>
+        <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+          하루씩 이렇게 올라옵니다
+        </h2>
+        <ol className="mt-5 divide-y divide-line rounded-2xl border border-line bg-card">
+          {JAKSIM_DAILY_PLAN.map((day) => (
+            <li
+              key={day.date}
+              className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 sm:px-5 ${
+                day.highlight ? "bg-accent-soft/70" : ""
+              }`}
+            >
+              <span className="w-24 shrink-0 font-mono text-sm font-black text-accent">
+                {day.date}
+              </span>
+              <span className="min-w-0 flex-1 text-sm font-bold leading-relaxed sm:text-base">
+                {day.items.map((item) => (
+                  <span key={item} className="block">
+                    {item}
+                  </span>
+                ))}
+              </span>
+              <span className="flex shrink-0 flex-wrap gap-1.5">
+                {day.episodes.map((num) => (
+                  <a
+                    key={num}
+                    href={`#ep-${num}`}
+                    className="rounded-full border border-line bg-background px-2.5 py-0.5 font-mono text-xs font-black text-accent transition hover:border-accent"
+                  >
+                    {num}
+                  </a>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 시리즈 회차 카드 00 ~ 05 */}
+      <section id="series" className="mt-12 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-black text-accent">시리즈 00 → 05</p>
+            <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+              회차 한눈에 보기
+            </h2>
+          </div>
+          <p className="text-sm font-bold text-muted" role="status">
+            공개 {count("open")} · 제작 중 {count("producing")} · 글 공개(영상 예정){" "}
+            {count("article")} · 예정 {count("upcoming")}
+          </p>
+        </div>
+        <div className="mt-5 grid gap-4">
+          {series.map((ep) => (
+            <EpisodeCard key={ep.number} ep={ep} />
+          ))}
+        </div>
+      </section>
+
+      {/* 하루 1편 롱폼 영상 시리즈 (1화~4화) */}
+      <section id="longform" className="mt-12 scroll-mt-24">
+        <p className="text-sm font-black text-accent">12/28(월) → 1/3(일) · 하루 1편</p>
+        <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+          롱폼 영상 시리즈
+        </h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+          1화부터 4화까지 7일 배포표대로 가로 16:9 롱폼 영상이 올라옵니다. 공개된 영상은 이
+          자리에서 바로 재생됩니다.
+        </p>
+        <div className="mt-5 grid gap-4">
+          {featuredVideo && <VideoSlot ep={featuredVideo} featured />}
+          <div className="grid gap-4 lg:grid-cols-3">
+            {restVideos.map((ep) => (
+              <VideoSlot key={ep.number} ep={ep} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · 1/3(일) 밤 9시 정식 오픈 · 1차 측정 */}
+      <section id="open" className="mt-12 scroll-mt-24">
+        <div className="rounded-2xl border-2 border-accent bg-accent-soft/60 p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-2xl font-black leading-none text-accent">05</span>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-black ${JAKSIM_STATUS_STYLE[openEpisode.status]}`}
+            >
+              {openEpisode.badge}
+            </span>
+            <span className="text-xs font-bold text-muted">{openEpisode.date}</span>
+          </div>
+          <h2 className="mt-2 text-2xl font-black tracking-tight break-keep sm:text-3xl">
+            {openEpisode.title}
+          </h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+            {openEpisode.description}
+          </p>
+          <ul className="mt-4 grid gap-1.5 text-sm leading-relaxed sm:text-base">
+            <li>📅 사전 브리핑·맛보기 12/27(일) 밤 9시 · 정식 오픈·1차 측정 1/3(일) 밤 9시</li>
+            <li>🗓 월 3회 — 1·2·3주차 일요일 밤 9시, 4주차 휴강 · 3개월 총 9회 · 측정 3회</li>
+            <li>
+              💳 기존 수강 기간 남은 분 무료 / 지난 분 10만 원 / 신규 30만 원 (소개 링크
+              27만 원)
+            </li>
+            <li>👥 정원 50명</li>
+          </ul>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={openEpisode.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
+            >
+              brain-hz.com/classes에서 과정 보기 →
+            </a>
+            <a
+              href={JAKSIM_LINKS.kakaoRoom}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-accent bg-card px-5 py-3 font-bold text-accent transition hover:bg-accent hover:text-white"
+            >
+              대충영어2027 팀채팅 입장 →
+            </a>
+            <Link
+              href="/lectures/jaksim-special/lesson-04"
+              className="rounded-xl border border-line bg-card px-5 py-3 font-bold text-accent transition hover:border-accent"
+            >
+              4강 과정 안내·신청 강의 보기 →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

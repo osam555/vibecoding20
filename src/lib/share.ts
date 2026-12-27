@@ -133,6 +133,12 @@ export const PAGE_IMAGES = {
   basics: made("basics"),
   ideas: made("ideas"),
   tips: made("tips"),
+  // 「작심 3개월」 시리즈 코너 (/jaksim) — 특강 전체 요약 16:9 포스터를 그대로 공유 그림으로 쓴다.
+  jaksim: {
+    url: "/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png",
+    width: 1920,
+    height: 1080,
+  },
 } satisfies Record<string, ShareImage>;
 
 type ShareInput = { title: string; description?: string; path: string; image: ShareImage; alt?: string };
