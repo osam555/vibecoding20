@@ -29,6 +29,8 @@ local total
 if isNew == 1 then
   redis.call("EXPIRE", KEYS[1], ARGV[4])
   total = redis.call("INCR", KEYS[2])
+  redis.call("HINCRBY", KEYS[4], ARGV[5], 1)
+  redis.call("HINCRBY", KEYS[5], ARGV[6], 1)
 else
   total = redis.call("GET", KEYS[2])
 end
@@ -51,6 +53,8 @@ function keys(now: number, prefix: string) {
     day: `${prefix}:day:${kstDate(now)}`,
     total: `${prefix}:total`,
     online: `${prefix}:online`,
+    daily: `${prefix}:daily`,
+    hourly: `${prefix}:hourly`,
   };
 }
 
@@ -64,11 +68,17 @@ export async function recordVisit(
   now = Date.now(),
   prefix = DEFAULT_PREFIX,
 ): Promise<Stats> {
-  const { day, total, online } = keys(now, prefix);
+  const { day, total, online, daily, hourly } = keys(now, prefix);
+  const date = kstDate(now);
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Seoul",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(now);
   const counts = await redis.eval<(string | number)[], [number, number, number]>(
     RECORD_VISIT,
-    [day, total, online],
-    [id, now, now - ONLINE_WINDOW_MS, DAY_KEY_TTL_SECONDS],
+    [day, total, online, daily, hourly],
+    [id, now, now - ONLINE_WINDOW_MS, DAY_KEY_TTL_SECONDS, date, `${date}T${hour}`],
   );
   return toStats(...counts);
 }

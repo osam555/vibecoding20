@@ -47,7 +47,7 @@ test("실제 Redis", { skip: !(url && token) && "KV_REST_API_* 없음" }, async 
   const visit = (id, now) => recordVisit(redis, id, now, prefix);
   const base = ANALYTICS_STARTING_TOTAL;
   after(() =>
-    redis.del(...[NOON, NOON + DAY].map((d) => `${prefix}:day:${kstDate(d)}`), `${prefix}:total`, `${prefix}:online`),
+    redis.del(...[NOON, NOON + DAY].map((d) => `${prefix}:day:${kstDate(d)}`), `${prefix}:total`, `${prefix}:online`, `${prefix}:daily`, `${prefix}:hourly`),
   );
 
   await t.test("첫 방문은 오늘과 누적을 1 올린다", async () => {
@@ -67,6 +67,10 @@ test("실제 Redis", { skip: !(url && token) && "KV_REST_API_* 없음" }, async 
   });
   await t.test("다음 날에는 오늘이 다시 시작하고 누적은 이어진다", async () => {
     assert.deepEqual(await visit("a", NOON + DAY), { online: 1, today: 1, total: base + 12 });
+  });
+  await t.test("일자별 기록이 남는다", async () => {
+    assert.equal(Number(await redis.hget(`${prefix}:daily`, kstDate(NOON))), 11);
+    assert.equal(Number(await redis.hget(`${prefix}:daily`, kstDate(NOON + DAY))), 1);
   });
   await t.test("날짜별 목록은 저절로 지워진다", async () => {
     assert.ok((await redis.ttl(`${prefix}:day:${kstDate(NOON)}`)) > 0);
