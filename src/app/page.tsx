@@ -54,18 +54,46 @@ const FEATURED_SLUGS = [
 ] as const;
 
 export default function Home() {
-  // 첫화면 「이런 걸 만듭니다」는 샘플 이미지가 아니라 실제 홈피 구축사례 4건의 썸네일을 쓴다.
+  // 첫화면 「이런 걸 만듭니다」는 샘플 이미지가 아니라 실제 구축사례 썸네일을
+  // 가로(16:9) 카드로 만들어 옆으로 자동 슬라이딩한다. 구축사례 7건에 실제 운영
+  // 사이트 3건(오감웰니스·대충영어·작심 특강 강좌)을 더해 10개가 돌아간다.
   const SHOWCASE_LABELS: Record<string, string> = {
     youngliving: "영리빙",
     "uforia-plus": "유포리아 플러스",
     punolchi: "푸놀치",
     "pmi-korea-leader-club": "PMI Korea",
+    "24hrs": "24아워즈",
+    makeupforl: "메이크업포엘",
+    "k-feat": "K-FEAT",
   };
-  const SHOWCASE_CASES = CASES.slice(0, 4).flatMap((c) =>
-    c.cover
-      ? [{ src: c.cover, label: SHOWCASE_LABELS[c.slug] ?? c.title, title: c.title, href: `/homepage/${c.slug}` }]
-      : [],
-  );
+  const SHOWCASE_CASES = [
+    ...CASES.flatMap((c) =>
+      c.cover
+        ? [{ src: c.cover, label: SHOWCASE_LABELS[c.slug] ?? c.title, title: c.title, href: `/homepage/${c.slug}`, external: false }]
+        : [],
+    ),
+    {
+      src: "https://ogamwellness.vercel.app/hero.jpg",
+      label: "오감웰니스",
+      title: "오감웰니스 교육협동조합 — 웰니스 체험·교육 홈페이지",
+      href: "https://ogamwellness.vercel.app/",
+      external: true,
+    },
+    {
+      src: "https://brain-hz.com/images/jaksim-sound-pollution-16x9.png",
+      label: "대충영어 BrainHz",
+      title: "영어듣기 대충영어 — 한글속청 30일 영어 귀뚫기 홈페이지",
+      href: "https://brain-hz.com/",
+      external: true,
+    },
+    {
+      src: "/images/jaksim-special/roadmap.svg",
+      label: "작심 특강 강좌",
+      title: "작심 3개월 과정 특강 — 청각회춘·대충영어·AI 자동화",
+      href: "/lectures/jaksim-special",
+      external: false,
+    },
+  ];
 
   return (
     <>
@@ -121,17 +149,51 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 실제 홈피 구축사례 썸네일 4개 */}
-          <div className="hero-showcase mt-10 pb-4" data-showcase-real-cases>
-            <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest text-muted">이런 걸 만듭니다 · 실제 구축사례</p>
-            <div className="hero-showcase-track">
-              {SHOWCASE_CASES.map(({ src, label, title, href }) => (
-                <Link key={href} href={href} className="hero-showcase-card group">
-                  <Image src={src} alt={`${label} 실제 구축사례 썸네일`} width={320} height={213} className="hero-showcase-img" />
-                  <span className="hero-showcase-label">{label}</span>
-                  <span className="sr-only">{title}</span>
-                </Link>
-              ))}
+          {/* 실제 구축사례 썸네일 10개 — 가로 카드 자동 슬라이딩 (끊김 없이 돌도록 2벌) */}
+          <div className="hero-showcase mt-10 pb-4" data-showcase-real-cases data-showcase-slider="landscape-10">
+            <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest text-muted">이런 걸 만듭니다 · 실제 구축사례 {SHOWCASE_CASES.length}개</p>
+            <div className="hero-showcase-viewport">
+              <div className="hero-showcase-track">
+                {[0, 1].map((copy) => (
+                  <div key={copy} className="hero-showcase-set" aria-hidden={copy === 1 || undefined}>
+                    {SHOWCASE_CASES.map(({ src, label, title, href, external }) => {
+                      const card = (
+                        <>
+                          <span className="hero-showcase-thumb">
+                            <Image src={src} alt={copy === 0 ? `${label} 실제 구축사례 썸네일` : ""} width={640} height={360} className="hero-showcase-img" />
+                          </span>
+                          <span className="hero-showcase-label">
+                            {label}
+                            <span aria-hidden="true"> ↗</span>
+                          </span>
+                          <span className="sr-only">{title}</span>
+                        </>
+                      );
+                      return external ? (
+                        <a
+                          key={`${copy}-${href}`}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hero-showcase-card group"
+                          tabIndex={copy === 1 ? -1 : undefined}
+                        >
+                          {card}
+                        </a>
+                      ) : (
+                        <Link
+                          key={`${copy}-${href}`}
+                          href={href}
+                          className="hero-showcase-card group"
+                          tabIndex={copy === 1 ? -1 : undefined}
+                        >
+                          {card}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
