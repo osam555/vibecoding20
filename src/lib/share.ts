@@ -32,6 +32,11 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "kakao-5years-story": { url: "/images/lectures/kakao-5years-story-og-1280x720.jpg", width: 1280, height: 720 },
   "pickle-100x": { url: "/images/lectures/pickle-100x-og-1280x720.jpg", width: 1280, height: 720 },
   "landing-page": homeCard("landing"),
+  "jaksim-special": {
+    url: "/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png",
+    width: 1920,
+    height: 1080,
+  },
   homepage: homeCard("homepage"),
   shorts: homeCard("shorts"),
   "naver-blog": homeCard("blog"),
@@ -66,6 +71,22 @@ const LESSON_IMAGES: Record<string, ShareImage> = {
   "topic-shorts/lesson-01": { url: "/images/topic-shorts/frame_family.jpg", width: 960, height: 540 },
   "topic-shorts/lesson-06": { url: "/images/topic-shorts/s01_book.jpg", width: 720, height: 405 },
   "topic-shorts/lesson-07": { url: "/images/topic-shorts/key_book.jpg", width: 960, height: 540 },
+  // 작심 특강: 본문의 16:9 특강 포스터를 그대로 공유 그림으로 쓴다.
+  "jaksim-special/lesson-01": {
+    url: "/images/jaksim-special/jaksim-sound-pollution-16x9.png",
+    width: 1920,
+    height: 1080,
+  },
+  "jaksim-special/lesson-02": {
+    url: "/images/jaksim-special/jaksim-pillar-02a-english-why-16x9.png",
+    width: 1920,
+    height: 1080,
+  },
+  "jaksim-special/lesson-03": {
+    url: "/images/jaksim-special/jaksim-pillar-03-ai-16x9.png",
+    width: 1920,
+    height: 1080,
+  },
 };
 
 const EMBED = /<iframe[^>]+src="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/;

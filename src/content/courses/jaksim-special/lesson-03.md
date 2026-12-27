@@ -7,6 +7,21 @@ minutes: 15
 part: 3부 · AI 자동화
 ---
 
+## 03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게 맡깁니다
+
+<figure class="slide-figure">
+  <a class="slide-zoom" href="/images/jaksim-special/jaksim-pillar-03-ai-16x9.png" target="_blank" rel="noopener noreferrer" data-caption="03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게 맡깁니다" title="클릭하면 크게 볼 수 있습니다">
+    <img src="/images/jaksim-special/jaksim-pillar-03-ai-16x9.png" alt="03 AI 자동화 — AI 비서 협업(피클 비서 + 에이전트 협업, 영상·대본·리뷰 자동화) → 카톡·고객관리 자동화(단톡방 발송, 참여 요청 승인, 미니앱 현황판) → 나만의 사이트·콘텐츠(홈페이지·강좌, 쇼츠·포스터 직접 제작)" width="1920" height="1080" loading="lazy" />
+  </a>
+  <figcaption><span class="slide-badge">발표 슬라이드 07</span> AI 비서 협업 · 카톡/고객관리 자동화 · 나만의 사이트/콘텐츠 <span class="slide-zoom-hint">🔍 클릭해서 크게 보기</span></figcaption>
+</figure>
+
+| 단계 | 하는 일 |
+|---|---|
+| **AI 비서 협업** | 피클 비서 + 에이전트 협업 · 영상·대본·리뷰 자동화 |
+| **카톡 · 고객관리 자동화** | 단톡방 발송 · 참여 요청 승인 · 미니앱 현황판 |
+| **나만의 사이트 · 콘텐츠** | 홈페이지 · 강좌 · 쇼츠·포스터 직접 제작 |
+
 ## 코딩을 몰라도, 내 홈페이지와 내 앱을 만듭니다
 
 <img src="/images/jaksim-special/automation.svg" alt="말로 지시하면 홈페이지, 쇼츠 생성, 인스타 홍보로 이어지는 AI 자동화 흐름" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
@@ -31,4 +46,5 @@ part: 3부 · AI 자동화
 ## 오늘의 체크리스트
 
 - [ ] 실제 구축사례를 눈으로 봤다
+- [ ] AI 비서 협업 · 카톡/고객관리 자동화 · 나만의 사이트/콘텐츠 3가지를 이해했다
 - [ ] 내가 만들 홈페이지·쇼츠 주제를 하나 떠올렸다

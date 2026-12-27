@@ -3,6 +3,32 @@ title: 작심 3개월 과정 특강 요약
 updated: '2026-12-27'
 ---
 
+## 강사 소개 — 오승종 (오쌤)
+
+<figure class="slide-figure">
+  <a class="slide-zoom" href="/images/jaksim-special/jaksim-osam-profile-16x9.png" target="_blank" rel="noopener noreferrer" data-caption="강사 소개 — 오승종 (오쌤)" title="클릭하면 크게 볼 수 있습니다">
+    <img src="/images/jaksim-special/jaksim-osam-profile-16x9.png" alt="오승종 (오쌤) 강사 소개 — 서울대 중문과 졸업·북경·홍콩 총영사관 근무, 특허 보유, 3대 원칙(대충하라·외우지 마라·짧게 하라). 5개의 앱: 청각회춘·속청성경·마마토크·대충한국어·알리랑. 저서 5권: 대충영어·영어듣기 대충영어·웨이브 속청 30일의 기적·초급·중급 영어회화(K-뷰티 900문장 ①·②)" width="1920" height="1080" loading="lazy" />
+  </a>
+  <figcaption><span class="slide-badge">강사 소개</span> 서울대 출신 외교관 · 특허 보유 — 앱 5개 · 저서 5권 <span class="slide-zoom-hint">🔍 클릭해서 크게 보기</span></figcaption>
+</figure>
+
+- **경력** — 서울대 중문과 졸업, 북경·홍콩 총영사관 근무, 「속청 기반 언어학습 시스템」 특허 보유. 3대 원칙은 **대충하라 · 외우지 마라 · 짧게 하라**.
+- **앱 5개** — 하나의 엔진 BrainHz, 모두 무손실 원음 WAV: **청각회춘**(청각나이·영어 듣기) · **속청성경**(한·영·중 3개 음성 말씀) · **마마토크**(영어동화 + 태교음악) · **대충한국어**(외국인 한국어 속청) · **알리랑**(한자·우리말 어원 문해력, allirang.com)
+- **저서 5권 (2025.11 ~ 2026.9)** — 《대충영어》 · 《영어듣기 대충영어》 · 《웨이브 속청 30일의 기적》 · 《초급·중급 영어회화 (K-뷰티 900문장 ①·②)》
+
+## 전체 요약 — 들리는 귀 · 영어 · AI 비서
+
+<figure class="slide-figure">
+  <a class="slide-zoom" href="/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png" target="_blank" rel="noopener noreferrer" data-caption="전체 요약 — 들리는 귀 · 영어 · AI 비서" title="클릭하면 크게 볼 수 있습니다">
+    <img src="/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png" alt="2027 대충영어 작심 3개월 과정 전체 요약 — 01 청각회춘 8,000~15,000Hz 배속 속청, 02 대충영어 무손실 속청 2~3주, 03 AI 자동화 AI 비서·카톡·미니앱" width="1920" height="1080" loading="lazy" />
+  </a>
+  <figcaption><span class="slide-badge">전체 요약</span> 01 청각회춘 · 02 대충영어 · 03 AI 자동화 <span class="slide-zoom-hint">🔍 클릭해서 크게 보기</span></figcaption>
+</figure>
+
+- **01 청각회춘** — 8,000~15,000Hz 고주파 소리부터 깨우기 · 배속 속청
+- **02 대충영어** — 무손실 속청 2~3주 · 외우지 말고 붙어 있는 소리 듣기
+- **03 AI 자동화** — AI 비서 · 카톡 · 미니앱으로 일정·홍보·고객관리 맡기기
+
 ## 오늘 특강, 이 순서로 갑니다
 
 <img src="/images/jaksim-special/roadmap.svg" alt="오늘 특강 순서 — 1강 청각회춘, 2강 대충영어, 3강 AI 자동화, 신청" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
@@ -26,3 +52,16 @@ updated: '2026-12-27'
 ## 핵심 한 줄
 
 영어가 안 들리는 게 아니라, 귀가 먼저 늙은 겁니다. **작심 3개월, 청각회춘부터. 영어 듣기는 덤입니다.**
+
+## 발표 슬라이드 8장 — 어디서 보나요?
+
+16:9 포스터는 모두 **클릭하면 화면 전체로 크게** 볼 수 있습니다. 발표 순서대로 보여 드립니다.
+
+1. **강사 소개 — 오승종 (오쌤)** · 앱 5개 · 저서 5권 → 이 페이지 · [1강 청각회춘](/lectures/jaksim-special/lesson-01)
+2. **전체 요약 — 들리는 귀 · 영어 · AI 비서** → 이 페이지
+3. **01 청각회춘 (1/2) — 산업화가 남긴 세 가지 오염** → [1강 청각회춘](/lectures/jaksim-special/lesson-01)
+4. **01 청각회춘 (2/2) — 고주파 8단계 · 배속 속청 · 정기 측정** → [1강 청각회춘](/lectures/jaksim-special/lesson-01)
+5. **02 대충영어 (1/2) — 10년 외워도 안 들린 영어, 왜 2~3주면 다를까요?** → [2강 대충영어](/lectures/jaksim-special/lesson-02)
+6. **02 대충영어 (2/2) — 기록으로 남은 세 사람의 변화** → [2강 대충영어](/lectures/jaksim-special/lesson-02)
+7. **03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게** → [3강 AI 자동화](/lectures/jaksim-special/lesson-03)
+8. **소리 품질의 비밀 — MP3 vs WAV** + **음원별 1곡 판매 가격표** → [1강 청각회춘](/lectures/jaksim-special/lesson-01)
