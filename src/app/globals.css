@@ -606,62 +606,86 @@ html[data-os="mac"] [data-os-block="windows"] {
   transform: translateY(-2px);
 }
 
-/* ── Hero Course Showcase ── */
+/* ── Hero Showcase: 실제 구축사례 가로(16:9) 카드 자동 슬라이딩 ── */
+.hero-showcase-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
 .hero-showcase-track {
   display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding: 4px 0 8px;
-  scrollbar-width: none;
+  width: max-content;
+  animation: hero-showcase-slide 48s linear infinite;
 }
-.hero-showcase-track::-webkit-scrollbar {
-  display: none;
+.hero-showcase:hover .hero-showcase-track,
+.hero-showcase:focus-within .hero-showcase-track {
+  animation-play-state: paused;
+}
+@keyframes hero-showcase-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.hero-showcase-set {
+  display: flex;
+  gap: 16px;
+  padding: 4px 16px 8px 0;
 }
 
 .hero-showcase-card {
-  flex: 0 0 200px;
-  scroll-snap-align: start;
-  position: relative;
+  flex: 0 0 264px;
+  display: flex;
+  flex-direction: column;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--card);
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 .hero-showcase-card:hover {
-  transform: translateY(-4px) scale(1.02);
   border-color: var(--accent);
   box-shadow: 0 8px 24px rgba(47,143,91,.15);
 }
-
+.hero-showcase-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b1412;
+}
 .hero-showcase-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
   transition: transform 0.4s;
 }
 .hero-showcase-card:hover .hero-showcase-img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
-
 .hero-showcase-label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--white, #fff);
-  background: linear-gradient(transparent, rgba(0,0,0,.7));
-  transition: opacity 0.3s;
+  display: block;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--foreground, inherit);
+  background: var(--card);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (min-width: 640px) {
   .hero-showcase-card {
-    flex: 0 0 220px;
+    flex-basis: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-showcase-track {
+    animation: none;
   }
 }
 
