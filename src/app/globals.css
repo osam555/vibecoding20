@@ -664,3 +664,480 @@ html[data-os="mac"] [data-os-block="windows"] {
     flex: 0 0 220px;
   }
 }
+
+/* ── 작심 특강 발표 슬라이드 (16:9 포스터 · 클릭 확대) ── */
+.slide-figure {
+  margin: 1.25rem 0 1.75rem;
+}
+.prose-lesson a.slide-zoom {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #0b1412;
+  box-shadow: 0 12px 32px rgba(11, 20, 18, 0.18);
+  cursor: zoom-in;
+  text-decoration: none;
+  color: inherit;
+  opacity: 1;
+}
+.prose-lesson a.slide-zoom:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.slide-figure a.slide-zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.slide-figure a.slide-zoom:hover img {
+  transform: scale(1.015);
+}
+.slide-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.slide-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.14rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.slide-zoom-hint {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 전체 화면 포스터 확대 보기 */
+.slide-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: rgba(6, 14, 12, 0.985);
+  color: #f3f7f5;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.slide-zoom-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.slide-zoom-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.slide-zoom-actions {
+  flex: none;
+  display: flex;
+  gap: 0.4rem;
+}
+.slide-zoom-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.slide-zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.slide-zoom-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.75rem 1rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.slide-zoom-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  cursor: zoom-in;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  background: #0b1412;
+}
+.slide-zoom-stage.is-zoomed {
+  display: block;
+  padding: 0;
+}
+.slide-zoom-stage.is-zoomed img {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+  max-height: none;
+  width: min(1920px, 320vw);
+  height: auto;
+  border-radius: 0;
+  cursor: zoom-out;
+  box-shadow: none;
+}
+
+/* ── 음원별 1곡 판매 가격표 (별도 강조 카드) ── */
+.price-highlight {
+  margin: 1.5rem 0 1.75rem;
+  padding: 1.15rem 1.15rem 1rem;
+  border: 2px solid #d97706;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.04));
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.16);
+}
+.price-highlight-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin-bottom: 0.8rem;
+}
+.price-highlight-kicker {
+  display: inline-flex;
+  border-radius: 999px;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.62rem;
+  letter-spacing: 0.02em;
+}
+.prose-lesson .price-highlight-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #92400e;
+}
+.prose-lesson .price-highlight-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.price-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  background: var(--card);
+  -webkit-overflow-scrolling: touch;
+}
+.prose-lesson .price-table {
+  margin: 0;
+  min-width: 680px;
+  font-size: 0.9rem;
+}
+.prose-lesson .price-table th,
+.prose-lesson .price-table td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0.7rem;
+  vertical-align: middle;
+}
+.prose-lesson .price-table tbody tr:last-child th,
+.prose-lesson .price-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.prose-lesson .price-table thead th {
+  background: rgba(245, 158, 11, 0.22);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.prose-lesson .price-table tbody th {
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+.price-format {
+  font-weight: 900;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.price-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.prose-lesson .price-table tr.price-row-wav th,
+.prose-lesson .price-table tr.price-row-wav td {
+  background: rgba(245, 158, 11, 0.14);
+}
+.prose-lesson .price-highlight-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+:root[data-theme="dark"] .price-highlight-title {
+  color: #fcd34d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .price-highlight-title {
+    color: #fcd34d;
+  }
+}
+@media (max-width: 640px) {
+  .slide-zoom-hint {
+    margin-left: 0;
+  }
+  .price-highlight {
+    padding: 0.9rem 0.75rem 0.8rem;
+    border-radius: 14px;
+  }
+  .prose-lesson .price-highlight-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* ── 가청주파수 간편 테스트 (8,000~13,000Hz · 1,000Hz 간격 6단계) ── */
+.hearing-test {
+  margin: 1.25rem 0 1.75rem;
+  padding: 1.15rem 1.15rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  background: var(--accent-soft);
+  box-shadow: 0 12px 28px rgba(47, 143, 91, 0.14);
+}
+.hearing-test-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.62rem;
+  letter-spacing: 0.02em;
+}
+.prose-lesson .hearing-test-title {
+  margin: 0.35rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.prose-lesson .hearing-test-lead {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.hearing-test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (max-width: 520px) {
+  .hearing-test-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hearing-test-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 0.65rem 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s, color 0.15s;
+}
+.hearing-test-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.hearing-test-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.hearing-test-btn.is-playing {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+  transform: none;
+}
+.hearing-test-hz {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.hearing-test-age {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hearing-test-state {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hearing-test-btn.is-playing .hearing-test-age,
+.hearing-test-btn.is-playing .hearing-test-state {
+  color: #ffffff;
+}
+.hearing-test-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+  margin-top: 0.75rem;
+}
+.hearing-test-stop {
+  appearance: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--accent);
+  padding: 0.4rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hearing-test-stop:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+}
+.hearing-test-stop:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.prose-lesson .hearing-test-now {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.prose-lesson .hearing-test-error {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #b91c1c;
+}
+.prose-lesson .hearing-test-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .hearing-test {
+    padding: 0.9rem 0.75rem 0.8rem;
+    border-radius: 14px;
+  }
+  .prose-lesson .hearing-test-title {
+    font-size: 1.12rem;
+  }
+}
+
+/* ── MP3 vs WAV 직접 듣기 (16:9 반응형 유튜브 임베드) ── */
+.video-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.1rem;
+}
+.video-pair-item {
+  min-width: 0;
+}
+.video-pair-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+.video-pair-label::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: none;
+}
+.video-pair-label.is-wav::before {
+  background: #f59e0b;
+}
+.video-pair-label.is-mp3::before {
+  background: #ef4444;
+}
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #000000;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 640px) {
+  .video-pair {
+    grid-template-columns: 1fr;
+  }
+}

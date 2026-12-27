@@ -13,6 +13,7 @@ import { Markdown } from "@/components/Markdown";
 import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { Pickle100xGuide } from "@/components/Pickle100xGuide";
+import { LectureImageZoom } from "@/components/LectureImageZoom";
 import { courseShareImage, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
@@ -126,6 +127,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <JsonLd data={jsonLd} />
+      {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-base text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
       </nav>

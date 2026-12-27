@@ -2,6 +2,7 @@ import ReactMarkdown, { type Components, type Options } from "react-markdown";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
+import { HearingFrequencyTest } from "@/components/HearingFrequencyTest";
 
 type PromptSeqMap = Record<string, number>;
 
@@ -49,6 +50,14 @@ const COMPONENTS: Components = {
       <table>{children}</table>
     </div>
   ),
+  // 강의 본문에 둔 위젯 자리(`<div data-widget="...">`)는 그 자리에 맞는 컴포넌트로 바꿔 그린다.
+  div: ({ node, children, ...props }) => {
+    void node; // react-markdown 내부 노드 — DOM으로 넘기지 않는다.
+    if ((props as Record<string, unknown>)["data-widget"] === "hearing-frequency-test") {
+      return <HearingFrequencyTest />;
+    }
+    return <div {...props}>{children}</div>;
+  },
 };
 
 export function Markdown({
