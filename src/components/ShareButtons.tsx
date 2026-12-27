@@ -8,7 +8,7 @@ const SITE = "https://vibecoding20.vercel.app";
  * 항목별 SNS 소개 버튼.
  * - 카톡·SNS로 소개: 휴대폰 공유창(navigator.share)으로 카톡·인스타 등 앱 선택
  * - 링크 복사 / 소개문구 복사: 카톡·블로그·카페에 붙여넣기
- * - 페이스북·스레드·X: 각 SNS 글쓰기 화면으로 바로 이동
+ * - 페이스북·스레드·라인·X: 각 SNS 글쓰기/공유 화면으로 바로 이동
  */
 export function ShareButtons({
   title,
@@ -67,6 +67,7 @@ export function ShareButtons({
         )}
         <a href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener noreferrer" className={btn}>페이스북</a>
         <a href={`https://www.threads.net/intent/post?text=${enc(intro)}`} target="_blank" rel="noopener noreferrer" className={btn}>스레드</a>
+        <a href={`https://social-plugins.line.me/lineit/share?url=${enc(url)}&text=${enc(`[대충 코딩 스쿨] ${title}`)}`} target="_blank" rel="noopener noreferrer" className={btn}>라인</a>
         {!compact && (
           <a href={`https://twitter.com/intent/tweet?text=${enc(`[대충 코딩 스쿨] ${title}`)}&url=${enc(url)}`} target="_blank" rel="noopener noreferrer" className={btn}>X</a>
         )}
@@ -74,7 +75,7 @@ export function ShareButtons({
       </div>
       {!compact && (
         <p className="mt-2 text-[13px] leading-relaxed text-muted">
-          휴대폰에서는 「카톡·SNS로 소개」를 누르면 카톡·인스타 등 앱을 골라 바로 보낼 수 있어요.
+          휴대폰에서는 「카톡·SNS로 소개」를 누르면 카톡·인스타·라인 등 앱을 골라 바로 보낼 수 있어요.
         </p>
       )}
     </div>
