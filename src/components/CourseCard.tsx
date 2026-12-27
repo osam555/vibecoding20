@@ -9,10 +9,12 @@ import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   const isProgram = Boolean(course.programUrl);
+  // 배지 중복 제거: "실제 영상 2편 포함 · 4강" + 별도 "4강"이 겹치지 않게 끝의 강 수 표기를 뗀다.
+  const badge = course.badge?.replace(/\s*·\s*\d+강\s*$/, "");
   const [expanded, setExpanded] = useState(false);
   return (
     <article
-      className={`sc-card group flex flex-col rounded-2xl border bg-card p-6 hover:border-accent ${
+      className={`sc-card group flex flex-col rounded-2xl border bg-card p-5 sm:p-6 hover:border-accent ${
         isProgram ? "border-accent ring-1 ring-accent/40" : "border-line"
       }`}
     >
@@ -42,17 +44,16 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
             )}
           </span>
         )}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {isProgram && (
-            <span className="rounded-full bg-accent px-2.5 py-0.5 font-black text-white">🛠 프로그램</span>
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <span className="rounded-full bg-accent-soft px-2.5 py-1 font-bold text-accent">{course.level}</span>
+          {badge && (
+            <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">{badge}</span>
           )}
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{course.level}</span>
-          {course.badge && (
-            <span className="rounded-full border border-line px-2 py-0.5 font-bold text-muted">{course.badge}</span>
-          )}
-          {lessonCount > 0 && <span className="text-muted">{lessonCount}강</span>}
-          {course.uploadedAt && <span className="text-muted">업로드 {course.uploadedAt}</span>}
+          {lessonCount > 0 && <span className="font-bold text-muted">{lessonCount}강</span>}
         </div>
+        {course.uploadedAt && (
+          <p className="mt-1.5 text-[13px] text-muted">업로드 {course.uploadedAt}</p>
+        )}
         <h3 className="mt-3 text-xl font-black tracking-tight group-hover:text-accent">{course.title}</h3>
       </Link>
       {course.programUrl && (
@@ -65,12 +66,12 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
       )}
       {course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
       <div className="flex flex-1 flex-col">
-        <p className="mt-3 font-medium">{course.tagline}</p>
-        <p className={`mt-3 text-sm leading-relaxed text-muted ${expanded ? "" : "line-clamp-3"}`}>
+        <p className="mt-3 line-clamp-2 text-base font-medium leading-relaxed">{course.tagline}</p>
+        <p className={`mt-2 text-[15px] leading-relaxed text-muted ${expanded ? "" : "line-clamp-2"}`}>
           {course.description}
         </p>
         {course.needs && (
-          <p className="mt-3 text-sm leading-relaxed">
+          <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed">
             <span className="font-bold text-accent">준비물</span>{" "}
             <span className="text-muted">— {course.needs}</span>
           </p>
@@ -79,7 +80,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="mt-2 self-start text-sm font-bold text-accent transition hover:opacity-80"
+          className="mt-1 inline-flex min-h-[44px] items-center self-start text-[15px] font-bold text-accent transition hover:opacity-80"
         >
           {expanded ? "설명 접기 ▲" : "설명 더 보기 ▼"}
         </button>
@@ -97,7 +98,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
         )}
         <Link
           href={`/lectures/${course.slug}`}
-          className="mt-4 text-sm font-bold text-accent transition hover:opacity-80"
+          className="mt-2 inline-flex min-h-[44px] items-center text-base font-bold text-accent transition hover:opacity-80"
         >
           {isProgram ? "강좌 설명 보기 →" : "강좌 보기 →"}
         </Link>

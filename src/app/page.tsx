@@ -6,9 +6,9 @@ import { CourseCard } from "@/components/CourseCard";
 import { HeroScene } from "@/components/scene/HeroScene";
 
 const MORE = [
-  { href: "/skills", tag: "Skills", title: "스킬", desc: "Claude Code의 승인 모드, 계획 모드, 규칙 파일, 외부 연결까지 실전 가이드 6편." },
+  { href: "/skills", tag: "Skills", title: "스킬", desc: "말로 시키는 AI(Claude Code)의 승인 모드, 계획 모드, 규칙 파일까지 실전 가이드 6편." },
   { href: "/prompts", tag: "Prompts", title: "프롬프트 골라 쓰기", desc: "복사해서 붙여넣고 [대괄호]만 바꾸면 되는 요청문 20여 개. 상황별 분류와 검색." },
-  { href: "/tips", tag: "Tips", title: "짧은 팁", desc: "command not found부터 hydration 에러까지, 막히는 지점 15개의 1분 해결책." },
+  { href: "/tips", tag: "Tips", title: "짧은 팁", desc: "명령어를 못 찾는 오류부터 화면 오류까지, 막히는 지점 15개의 1분 해결책." },
   { href: "/github", tag: "GitHub", title: "추천 오픈소스", desc: "오쌤 추천, 주간 Top 10, GitHub Top 100까지. 왜 쓰는지, 몇 강에서 나오는지 함께." },
   { href: "/ideas", tag: "Ideas", title: "프로젝트 아이디어", desc: "20일 크기로 기획해둔 프로젝트 6개. PLAN.md에 바로 옮길 수 있는 형식." },
   { href: "/homepage", tag: "Cases", title: "홈피 구축사례", desc: "이 과정의 도구로 실제 사업자에게 만들어 드린 것. 홈페이지 + 24시간 챗봇 + 카드뉴스, 무엇을 어떻게 만들었는지." },
@@ -17,11 +17,11 @@ const MORE = [
 const FAQ = [
   {
     q: "정말 코딩을 하나도 몰라도 되나요?",
-    a: "네. 문법을 외우는 대신 Claude Code에게 무엇을 원하는지 정확히 말하는 법을 익힙니다. 코드는 읽을 줄만 알면 되고, 그것도 강의 중에 자연스럽게 익숙해집니다.",
+    a: "네. 문법을 외우는 대신 말로 시키는 AI(Claude Code)에게 무엇을 원하는지 정확히 말하는 법을 익힙니다. 코드는 읽을 줄만 알면 되고, 그것도 강의 중에 자연스럽게 익숙해집니다.",
   },
   {
     q: "어느 과정부터 시작하나요?",
-    a: "터미널을 열어본 적이 없다면 '홈페이지 만들기'부터. 여기서 설치·터미널·Git·배포를 전부 겪습니다. 그다음 '20강'으로 가면 준비 단계를 빠르게 넘길 수 있습니다.",
+    a: "터미널을 열어본 적이 없다면 '홈페이지 만들기'부터. 여기서 설치·명령 창(터미널)·변경 기록(Git)·인터넷에 올리기(배포)를 전부 겪습니다. 그다음 '20강'으로 가면 준비 단계를 빠르게 넘길 수 있습니다.",
   },
   {
     q: "Windows에서도 되나요?",
@@ -29,9 +29,21 @@ const FAQ = [
   },
   {
     q: "무엇이 필요한가요?",
-    a: "노트북 한 대와 Claude 계정(Claude Code 사용을 위한 구독 또는 API), 그리고 만들고 싶은 것 하나. 도구 설치는 각 과정의 준비 단계에서 전부 합니다.",
+    a: "노트북 한 대와 Claude 계정(구독 또는 프로그램 연결 열쇠인 API 키), 그리고 만들고 싶은 것 하나. 도구 설치는 각 과정의 준비 단계에서 전부 합니다.",
   },
 ];
+
+const FEATURED_SLUGS = [
+  "agent-homepage",
+  "homepage",
+  "pickle-100x",
+  "muse-homepage-vercel",
+  "kakao-droidpod",
+  "shorts-hunter",
+  "instagram-ad-concepts",
+  "miniapp-crm",
+  "landing-page",
+] as const;
 
 export default function Home() {
   const HERO_COURSES = [
@@ -67,23 +79,23 @@ export default function Home() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Claude Code에게 방향을 알려주고 결과를 확인하는 방식으로 하루 한 강씩.
-                랜딩페이지, 홈페이지, 웹 서비스를 만들고 쇼츠·블로그·SNS 콘텐츠까지 자동으로 생산합니다.
+                말로 시키는 AI(Claude Code)에게 방향을 알려주고 결과를 확인하는 방식으로 하루 한 강씩.
+                신청 받는 한 페이지(랜딩페이지), 홈페이지, 웹 서비스를 만들고 쇼츠·블로그·SNS 콘텐츠까지 자동으로 생산합니다.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/homepage"
-                  className="hero-cta-primary rounded-xl bg-accent px-6 py-3.5 font-bold text-white transition"
+                  className="hero-cta-primary inline-flex min-h-[52px] items-center rounded-xl bg-accent px-6 py-3.5 text-base font-bold text-white transition"
                 >
                   홈피 구축사례 보기 ↗
                 </Link>
                 <Link
                   href="/lectures?tab=kakao"
-                  className="rounded-xl border border-accent/40 bg-accent-soft px-5 py-3.5 font-bold text-accent transition hover:bg-accent hover:text-white hover:border-accent hover:shadow-md"
+                  className="inline-flex min-h-[52px] items-center rounded-xl border border-accent/40 bg-accent-soft px-5 py-3.5 text-base font-bold text-accent transition hover:bg-accent hover:text-white hover:border-accent hover:shadow-md"
                 >
                   카톡 자동화 ↗
                 </Link>
-                <Link href="/lectures" className="rounded-xl border border-line bg-card/80 px-6 py-3.5 font-bold backdrop-blur-sm transition hover:border-accent">
+                <Link href="/lectures" className="inline-flex min-h-[52px] items-center rounded-xl border border-line bg-card/80 px-6 py-3.5 text-base font-bold backdrop-blur-sm transition hover:border-accent">
                   전체 강좌 보기
                 </Link>
               </div>
@@ -184,12 +196,6 @@ export default function Home() {
                 <span className="rounded-full border border-amber-300/60 px-3 py-1 text-amber-200">
                   실전 사례 10+1
                 </span>
-                <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
-                  원클릭 복사 프롬프트 15개
-                </span>
-                <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-emerald-200">
-                  08:06 → 08:12 · 6분 실화
-                </span>
               </span>
               <span className="mt-3 block text-2xl font-black tracking-tight text-white sm:text-3xl">
                 피클 100배 사용하기
@@ -208,7 +214,7 @@ export default function Home() {
 
       {/* 2027 대충영어 작심 3개월 과정 홍보 */}
       <section id="jaksim-2027" className="mx-auto max-w-5xl px-4 pt-10">
-        <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-6 sm:p-8">
+        <div className="rounded-3xl border-2 border-accent bg-accent-soft/60 p-5 sm:p-6">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-black text-white">
             <span>✨</span> 2027 새해 특별 모집 · 정원 50명
           </div>
@@ -218,16 +224,10 @@ export default function Home() {
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">
             대충영어 · 청각회춘 · AI 자동화까지 한 번에! 5년치 카톡 정리부터 쇼츠·홈피 자동화까지 직접 배워 보세요.
           </p>
-          <ul className="mt-5 grid gap-2 text-sm sm:text-base">
-            <li className="flex gap-2">
-              <span aria-hidden>📅</span>
-              <span>12/27(일) 사전 시작 · 1/3(일) 정식 오픈 · 월 3회(1·2·3주차 일요일 밤 9시, 4주차 휴강)</span>
-            </li>
-            <li className="flex gap-2">
-              <span aria-hidden>💳</span>
-              <span>기존 남은 분 무료 · 지난 분 10만 원 · 신규 특별가 30만 원</span>
-            </li>
-          </ul>
+          <p className="mt-3 text-base font-bold leading-relaxed">
+            📅 12/27(일) 사전 시작 · 1/3(일) 정식 오픈 · 월 3회 일요일 밤 9시
+            <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 10만 원 · 신규 30만 원</span>
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="https://brain-hz.com/classes"
@@ -256,22 +256,22 @@ export default function Home() {
           {[
             {
               step: "1",
-              title: "완전 처음이에요",
+              title: "처음이에요",
               desc: "에이전트로 홈피 구축부터. 코딩 없이 내 홈페이지 주소를 먼저 만듭니다.",
               href: "/lectures/agent-homepage",
               cta: "에이전트로 홈피 구축 →",
             },
             {
               step: "2",
-              title: "쇼츠로 수익화를 노려요",
-              desc: "쇼츠 자동화 프로그램 4개를 순서대로. 소재 찾기 → 대본 → 제작 → 업로드.",
-              href: "/shorts-programs",
-              cta: "쇼츠 자동화 프로그램 →",
+              title: "홈피 만들고 싶어요",
+              desc: "홈페이지 만들기부터. 설치부터 인터넷에 올리기까지 순서대로 따라갑니다.",
+              href: "/lectures/homepage",
+              cta: "홈페이지 만들기 →",
             },
             {
               step: "3",
-              title: "카톡 일을 맡기고 싶어요",
-              desc: "카톡 자동화 비교표에서 내 상황에 맞는 방법부터 고릅니다.",
+              title: "카톡·쇼츠 자동화",
+              desc: "카톡 자동화 비교표에서 내 상황에 맞는 방법부터 고르고, 쇼츠 자동화로 이어집니다.",
               href: "/lectures?tab=kakao",
               cta: "카톡 자동화 비교표 →",
             },
@@ -279,16 +279,30 @@ export default function Home() {
             <Link
               key={path.step}
               href={path.href}
-              className="sc-card group flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-accent"
+              className="sc-card group flex min-h-[180px] flex-col rounded-2xl border border-line bg-card p-7 hover:border-accent"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-base font-black text-white">
                 {path.step}
               </span>
               <h3 className="mt-4 text-xl font-black tracking-tight group-hover:text-accent">{path.title}</h3>
               <p className="mt-2 flex-1 leading-relaxed text-muted">{path.desc}</p>
-              <span className="mt-4 text-sm font-bold text-accent">{path.cta}</span>
+              <span className="mt-5 text-base font-black text-accent">{path.cta}</span>
             </Link>
           ))}
+        </div>
+      </section>
+
+<section id="faq" className="border-t border-line">
+        <div className="mx-auto max-w-5xl px-4 py-16">
+          <h2 className="text-2xl font-black tracking-tight sm:text-3xl">자주 묻는 질문</h2>
+          <dl className="mt-8 grid gap-8 sm:grid-cols-2">
+            {FAQ.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="font-bold">{q}</dt>
+                <dd className="mt-2 leading-relaxed text-muted">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -306,12 +320,22 @@ export default function Home() {
       </section>
 
       <section id="courses" className="mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">바이브 코딩 강좌</h2>
-        <p className="mt-2 text-muted">처음이라면 홈페이지 만들기부터.</p>
+        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 9개</h2>
+        <p className="mt-2 text-base text-muted">처음이라면 홈페이지 만들기부터. 전체 강좌는 목록에서 검색해 보세요.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {COURSES.map((c) => (
-            <CourseCard key={c.slug} course={c} lessonCount={getAllLessons(c.slug).length} />
-          ))}
+          {FEATURED_SLUGS.map((slug) => COURSES.find((c) => c.slug === slug))
+            .filter((c) => c !== undefined)
+            .map((c) => (
+              <CourseCard key={c.slug} course={c} lessonCount={getAllLessons(c.slug).length} />
+            ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Link
+            href="/lectures"
+            className="inline-flex min-h-[52px] items-center rounded-xl bg-accent px-7 py-3.5 text-base font-black text-white transition hover:opacity-90"
+          >
+            전체 강좌 {COURSES.length}개 보기 →
+          </Link>
         </div>
       </section>
 
@@ -331,19 +355,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-4 py-16">
-          <h2 className="text-2xl font-black tracking-tight sm:text-3xl">자주 묻는 질문</h2>
-          <dl className="mt-8 grid gap-8 sm:grid-cols-2">
-            {FAQ.map(({ q, a }) => (
-              <div key={q}>
-                <dt className="font-bold">{q}</dt>
-                <dd className="mt-2 leading-relaxed text-muted">{a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
     </>
   );
 }
