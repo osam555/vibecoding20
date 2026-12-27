@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { recordCourseView } from "@/lib/course-view-client";
 
 /**
  * 인기강좌 Top 10 슬라이드.
@@ -91,20 +92,58 @@ export function HeroSlideshow() {
   const [paused, setPaused] = useState(false);
   const [views, setViews] = useState<Record<string, number> | null>(null);
 
-  useEffect(() => {
-    let alive = true;
+  const refreshViews = useCallback(() => {
     fetch("/api/course-views", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { views?: Record<string, number> } | null) => {
-        if (alive && data?.views) setViews(data.views);
+        if (data?.views) setViews(data.views);
       })
       .catch(() => {
         // 조회수를 못 읽으면 숫자를 지어내지 않고 [–]로 둔다.
       });
-    return () => {
-      alive = false;
-    };
   }, []);
+
+  // 처음 한 번만 읽으면 다른 브라우저에서 오른 조회수가 새로고침 전에는
+  // 안 보인다. 주기적으로, 또 탭으로 돌아올 때 다시 읽어 반영한다.
+  useEffect(() => {
+    refreshViews();
+    const id = window.setInterval(refreshViews, 15000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refreshViews();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", refreshViews);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", refreshViews);
+    };
+  }, [refreshViews]);
+
+  const countedRef = useRef<Set<string>>(new Set());
+  const countView = useCallback(
+    (slug: string) => {
+      if (countedRef.current.has(slug)) return;
+      countedRef.current.add(slug);
+      void recordCourseView(slug).then((count) => {
+        if (count !== null) {
+          setViews((prev) => ({ ...(prev ?? {}), [slug]: count }));
+        } else {
+          refreshViews();
+        }
+      });
+    },
+    [refreshViews],
+  );
+
+  // 홈 첫 화면에서 처음 보이는 1위 슬라이드를 본 것도 조회로 센다.
+  // 자동으로 넘어간 슬라이드는 세지 않고, 직접 골라 본 강좌는 go에서 센다.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (document.visibilityState === "visible") countView(SLIDES[0].slug);
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [countView]);
 
   useEffect(() => {
     if (paused) return;
@@ -116,8 +155,11 @@ export function HeroSlideshow() {
     return () => window.clearInterval(id);
   }, [paused]);
 
-  const go = (next: number) =>
-    setIndex(((next % SLIDES.length) + SLIDES.length) % SLIDES.length);
+  const go = (next: number) => {
+    const target = ((next % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    setIndex(target);
+    countView(SLIDES[target].slug);
+  };
 
   const slide = SLIDES[index];
 
