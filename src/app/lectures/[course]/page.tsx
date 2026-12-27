@@ -14,6 +14,7 @@ import { CoursePromptList } from "@/components/CoursePromptList";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { Pickle100xGuide } from "@/components/Pickle100xGuide";
 import { LectureImageZoom } from "@/components/LectureImageZoom";
+import { CourseViewTracker } from "@/components/CourseViewTracker";
 import { courseShareImage, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
@@ -109,6 +110,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
     return (
       <>
         <JsonLd data={jsonLd} />
+        <CourseViewTracker slug={c.slug} />
         <Pickle100xGuide />
       </>
     );
@@ -127,6 +129,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
       <JsonLd data={jsonLd} />
+      <CourseViewTracker slug={c.slug} />
       {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-base text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>

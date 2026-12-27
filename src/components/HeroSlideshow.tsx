@@ -16,60 +16,70 @@ const SLIDES = [
     label: "에이전트로 홈피 구축",
     desc: "말로 시켜서 만드는 내 주소",
     href: "/lectures/agent-homepage",
+    slug: "agent-homepage",
   },
   {
     src: "/images/lectures/pickle-100x-og-1280x720.jpg",
     label: "피클 100배 사용하기",
     desc: "전화·카톡 0번, 실전 사례 10+1",
     href: "/lectures/pickle-100x",
+    slug: "pickle-100x",
   },
   {
     src: "https://i.ytimg.com/vi/l9X4z-XSa80/maxresdefault.jpg",
     label: "뮤즈로 홈페이지 만들고 버쎌로 배포하기",
     desc: "말로 지시하면 홈페이지 완성",
     href: "/lectures/muse-homepage-vercel",
+    slug: "muse-homepage-vercel",
   },
   {
     src: "https://i.ytimg.com/vi/57wGPSrlNj0/maxresdefault.jpg",
     label: "피클로 카톡 발송 자동화",
     desc: "카톡 안내를 자동으로 보내기",
     href: "/lectures/kakao-droidpod",
+    slug: "kakao-droidpod",
   },
   {
     src: "/share/course-shorts-hunter.jpg",
     label: "쇼츠 헌터 v1.1 — 소재 후보 찾기",
     desc: "터지는 쇼츠 소재를 골라내기",
     href: "/lectures/shorts-hunter",
+    slug: "shorts-hunter",
   },
   {
     src: "/share/course-instagram-ad-concepts.svg",
     label: "인스타 광고 인기 영상 분석 — 첫 3초가 다릅니다",
     desc: "잘되는 홍보영상의 공통점",
     href: "/lectures/instagram-ad-concepts",
+    slug: "instagram-ad-concepts",
   },
   {
     src: "/images/lectures/miniapp-crm-og-1200x630.jpg",
     label: "피클 미니앱으로 고객관리 & 지인 신년 인사 한 번에 정리하기",
     desc: "수첩·엑셀 없이 버튼 세 개로 끝내기",
     href: "/lectures/miniapp-crm",
+    slug: "miniapp-crm",
   },
   {
     src: "/share/course-jaksim-special.svg",
     label: "작심 3개월 과정 특강 — 청각회춘·대충영어·AI 자동화",
     desc: "귀부터 확인하는 특강 강좌",
     href: "/lectures/jaksim-special",
+    slug: "jaksim-special",
   },
   {
     src: "/share/course-shorts-automation-plan.jpg",
     label: "쇼츠 자동화 4개 프로그램 기획",
     desc: "짧은 영상을 자동으로 만들기",
     href: "/lectures/shorts-automation-plan",
+    slug: "shorts-automation-plan",
   },
   {
     src: "/images/lectures/kakao-5years-story-og-1280x720.jpg",
     label: "5년치 카톡 특강·강사방 전수 정리 & 183건 자동 발송 실전",
     desc: "쌓인 카톡을 한 번에 정리하기",
     href: "/lectures/kakao-5years-story",
+    slug: "kakao-5years-story",
   },
 ] as const;
 
@@ -79,6 +89,22 @@ const INTERVAL_MS = 3500;
 export function HeroSlideshow() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [views, setViews] = useState<Record<string, number> | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/course-views", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { views?: Record<string, number> } | null) => {
+        if (alive && data?.views) setViews(data.views);
+      })
+      .catch(() => {
+        // 조회수를 못 읽으면 숫자를 지어내지 않고 [–]로 둔다.
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -151,7 +177,9 @@ export function HeroSlideshow() {
           </span>
           <span className="mt-1 flex items-center justify-between gap-3 text-sm font-medium text-muted">
             <span className="truncate">{slide.desc}</span>
-            <span className="shrink-0 font-bold text-accent">강좌 보기 →</span>
+            <span className="shrink-0 font-bold text-accent" data-course-views>
+              조회수 [{views ? (views[slide.slug] ?? 0).toLocaleString("ko-KR") : "–"}]회 · 강좌 보기 →
+            </span>
           </span>
         </Link>
 
