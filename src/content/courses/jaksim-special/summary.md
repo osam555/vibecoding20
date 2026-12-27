@@ -64,4 +64,4 @@ updated: '2026-12-27'
 5. **02 대충영어 (1/2) — 10년 외워도 안 들린 영어, 왜 2~3주면 다를까요?** → [2강 대충영어](/lectures/jaksim-special/lesson-02)
 6. **02 대충영어 (2/2) — 기록으로 남은 세 사람의 변화** → [2강 대충영어](/lectures/jaksim-special/lesson-02)
 7. **03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게** → [3강 AI 자동화](/lectures/jaksim-special/lesson-03)
-8. **소리 품질의 비밀 — MP3 vs WAV** + **음원별 1곡 판매 가격표** → [1강 청각회춘](/lectures/jaksim-special/lesson-01)
+8. **소리 품질의 비밀 — MP3 vs WAV** + **음원별 1곡 판매 가격표** → [2강 대충영어](/lectures/jaksim-special/lesson-02) 맨 앞
