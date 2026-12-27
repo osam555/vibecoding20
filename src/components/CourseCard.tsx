@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { Course } from "@/lib/courses";
 import { WindowBar } from "@/components/scene/WindowBar";
 import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
+import { ShareButtons } from "@/components/ShareButtons";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   const isProgram = Boolean(course.programUrl);
@@ -102,6 +103,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
         >
           {isProgram ? "강좌 설명 보기 →" : "강좌 보기 →"}
         </Link>
+        <ShareButtons compact title={course.title} description={course.tagline} path={`/lectures/${course.slug}`} />
       </div>
     </article>
   );

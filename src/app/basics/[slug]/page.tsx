@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -38,6 +39,7 @@ export default async function BasicsDocPage({ params }: { params: Promise<Params
         <h1 className="text-3xl font-black leading-tight tracking-tight break-keep sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-lg text-muted">{doc.summary}</p>
         <p className="mt-2 text-xs text-muted">확인일 {doc.updated}</p>
+      <ShareButtons title={doc.title} description={doc.summary} path={`/basics/${slug}`} />
       </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>

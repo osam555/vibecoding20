@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { WindowBar } from "@/components/scene/WindowBar";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { CASES } from "@/lib/cases";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
@@ -27,11 +28,11 @@ export default function CasesPage() {
       />
       <div className="grid gap-5 sm:grid-cols-2">
         {CASES.map((c) => (
-          <Link
+          <article
             key={c.slug}
-            href={`/homepage/${c.slug}`}
             className="sc-card group overflow-hidden rounded-xl border border-line bg-card hover:border-accent"
           >
+            <Link href={`/homepage/${c.slug}`} className="block">
             <WindowBar />
             <div className="relative flex aspect-[1200/630] w-full items-center justify-center bg-accent-soft p-6 text-center">
               {c.cover ? (
@@ -57,7 +58,11 @@ export default function CasesPage() {
                 ))}
               </p>
             </div>
-          </Link>
+            </Link>
+            <div className="px-5 pb-5">
+              <ShareButtons compact title={`홈페이지 구축사례 — ${c.title}`} description={c.summary} path={`/homepage/${c.slug}`} />
+            </div>
+          </article>
         ))}
       </div>
     </div>
