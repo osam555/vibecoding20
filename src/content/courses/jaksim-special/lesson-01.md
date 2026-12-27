@@ -25,6 +25,28 @@ part: 1부 · 청각회춘
 
 <iframe width="100%" height="560" src="https://www.youtube.com/embed/VpXI-tApdHQ" title="작심·청각회춘 쇼츠" frameborder="0" allowfullscreen style="border-radius:12px;max-width:360px"></iframe>
 
+## 왜 무손실 음원인가요? 음질 쉽게 보기
+
+사진으로 비유하면 쉽습니다. **WAV는 원본 사진, FLAC·ALAC은 접어서 보관한 원본, MP3·AAC는 용량을 줄이려고 일부를 버린 요약본**입니다.
+
+<img src="/images/jaksim-special/audio-quality.svg" alt="3분 노래 기준 WAV 약 30MB, FLAC과 ALAC 약 15~18MB, MP3와 AAC 약 3~7MB 파일 크기 비교" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
+| 형식 | 쉽게 말하면 | 실제 예 | 3분 노래 크기 |
+|---|---|---|---|
+| **WAV** | 녹음 원본 그대로 | CD 원본, 녹음실 파일 | 약 30MB |
+| **FLAC** | 접어서 보관, 펼치면 원본 | 안드로이드·컴퓨터 무손실 음악 | 약 15~18MB |
+| **ALAC** | 애플 방식 무손실 | 아이폰·애플뮤직 무손실 | 약 15~18MB |
+| **MP3** | 안 들릴 것 같은 소리를 버림 | 오래된 USB, 차량 오디오 | 약 3~7MB |
+| **AAC** | MP3보다 조금 더 똑똑한 요약 | 유튜브·인스타·틱톡·아이폰 영상 소리 | 약 3~7MB |
+
+- **무손실**은 FLAC·ALAC처럼 파일은 줄였지만, 재생할 때 원본 소리가 그대로 복원된다는 뜻입니다.
+- **손실**은 MP3·AAC처럼 용량을 줄이면서 소리 일부를 버린 것입니다. 평소 음악 감상에서는 차이를 못 느낄 수 있지만, 버린 소리는 다시 만들 수 없습니다.
+- MP3 파일을 WAV로 바꿔도 파일만 커집니다. 흐린 사진을 크게 인쇄해도 선명해지지 않는 것과 같습니다.
+
+그래서 속청 훈련에서는 빠른 소리의 결을 최대한 남긴 **무손실 음원**을 사용합니다. 4배속 무손실 음원이 융모세포를 강하게 자극하는 훈련 재료가 됩니다. 다만 좋은 음원도 볼륨을 너무 크게 틀면 귀에 부담이 되니, 편안하게 들리는 크기로 훈련하세요.
+
+<div class="tip-box"><div class="tip-box-title">🎤 강사 멘트</div><p style="margin:0;line-height:1.9">“MP3는 요약본, FLAC과 ALAC은 접어 둔 원본, WAV는 원본 그 자체입니다. 훈련 재료는 원본에 가까울수록 좋습니다.”</p></div>
+
 ## 약속은 하나, 숫자로 비교합니다
 
 <img src="/images/jaksim-special/measure.svg" alt="2주간 3번 측정해 청각나이 변화와 영어듣기 변화를 비교하는 그래프 예시" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
@@ -43,4 +65,5 @@ part: 1부 · 청각회춘
 
 - [ ] 청각나이 맛보기를 직접 해봤다
 - [ ] 실제 2·3·4배속 소리를 들었다
+- [ ] MP3·AAC는 요약본, FLAC·ALAC·WAV는 원본에 가깝다는 차이를 이해했다
 - [ ] 2주간 3번 측정해 두 변화를 비교한다는 약속을 이해했다
