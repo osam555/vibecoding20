@@ -21,7 +21,7 @@ export type JaksimVideoKey = "01" | "02" | "03" | "04";
  *       "02": "https://youtu.be/yyyyyyyyyyy", // 2화 (12/30 수) 1강 청각회춘
  */
 export const JAKSIM_VIDEO_IDS: Record<JaksimVideoKey, string | null> = {
-  "01": null, // 1화 (12/28 월 영상 · 12/29 화 영상+강좌 개요) — 전체 요약
+  "01": "T2uH4gBRM78", // 1화 (12/28 월 영상 · 12/29 화 영상+강좌 개요) — 전체 요약
   "02": null, // 2화 (12/30 수 영상 · 12/31 목 영상+1강) — 1강 청각회춘
   "03": null, // 3화 (1/1 금 영상 · 1/2 토 영상+2강 D-1) — 2강 대충영어
   "04": null, // 4화 (1/3 일 오전 영상+3강) — 3강 AI 자동화
@@ -29,7 +29,7 @@ export const JAKSIM_VIDEO_IDS: Record<JaksimVideoKey, string | null> = {
 
 /** 회차별 롱폼 영상 제목 — 유튜브에 올린 제목에 맞춰 바꿔 주세요. */
 export const JAKSIM_VIDEO_TITLES: Record<JaksimVideoKey, string> = {
-  "01": "2027 대충영어 작심 3개월 특강 — 1화 전체 요약 (가로 16:9 롱폼 영상)",
+  "01": "MP3 들으세요? 소리 품질의 비밀 | 2027 대충영어 작심 3개월 특강 전체 요약",
   "02": "2화 1강 청각회춘 — 소리오염 · 8~13kHz 청각나이 테스트 (가로 16:9 롱폼 영상)",
   "03": "3화 2강 대충영어 — 음질·가격표 · MP3 vs WAV · 원리와 사례 (가로 16:9 롱폼 영상)",
   "04": "4화 3강 AI 자동화 — 나만의 AI 비서 (가로 16:9 롱폼 영상)",
