@@ -5,6 +5,7 @@ import { TOP100, TOP100_CATEGORIES, TOP100_UPDATED } from "@/content/top100";
 import { loadCollection, type RepoDoc } from "@/lib/content";
 import { RepoIndex, type RepoIndexItem } from "@/components/RepoIndex";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { OssaemRecommend } from "@/components/OssaemRecommend";
 import { WeeklyBookmarkList, type WeeklyRepoItem } from "@/components/WeeklyBookmarkList";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
@@ -131,6 +132,7 @@ export default function GithubPage() {
                   </Link>
                 </div>
                 <p className="mt-1 text-sm text-muted">{doc.summary}</p>
+                <ShareButtons compact title={doc.title} description={doc.summary} path={`/github/${doc.slug}`} />
                 <WeeklyBookmarkList items={weeklyItems.filter((item) => item.date === doc.date)} />
               </li>
             ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type RepoDoc } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -73,6 +74,7 @@ export default async function GithubDocPage({ params }: { params: Promise<Params
             </a>
           )}
         </div>
+      <ShareButtons title={doc.title} description={doc.summary} path={`/github/${doc.slug}`} />
       </PageHeader>
       {youtubeId && (
         <section aria-label="원본 영상" className="mt-8">

@@ -6,6 +6,7 @@ import MotionSkillThumb from "@/components/MotionSkillThumb";
 import { MOTION_REPO_CATEGORIES, MOTION_REPO_COUNT } from "@/content/motionRepos";
 import MotionRepoThumb from "@/components/MotionRepoThumb";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import PackShowcase from "@/components/PackShowcase";
 import SkillThumb from "@/components/SkillThumb";
 import { renderedThumbSrc } from "@/content/motionThumbs";
@@ -220,15 +221,17 @@ export default async function SkillsPage({
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {items.map((s) => (
-                    <Link
+                    <article
                       key={s.slug}
-                      href={`/skills/${s.slug}`}
                       className="sc-card group rounded-xl border border-line bg-card p-5 hover:border-accent"
                     >
-                      <h3 className="font-bold group-hover:text-accent">{s.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.summary}</p>
-                      {s.minutes && <p className="mt-3 text-xs text-muted">약 {s.minutes}분</p>}
-                    </Link>
+                      <Link href={`/skills/${s.slug}`} className="block">
+                        <h3 className="font-bold group-hover:text-accent">{s.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.summary}</p>
+                        {s.minutes && <p className="mt-3 text-xs text-muted">약 {s.minutes}분</p>}
+                      </Link>
+                      <ShareButtons compact title={s.title} description={s.summary} path={`/skills/${s.slug}`} />
+                    </article>
                   ))}
                 </div>
               </section>

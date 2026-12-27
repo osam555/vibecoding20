@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { notFound } from "next/navigation";
 import { COURSES, getCourse } from "@/lib/courses";
 import { getAllLessons, getLesson, lessonHref } from "@/lib/lessons";
@@ -70,6 +71,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           <p className="mt-1 leading-relaxed">{lesson.goal}</p>
           <p className="mt-2 text-xs text-muted">예상 소요 시간 약 {lesson.minutes}분</p>
         </div>
+        <ShareButtons title={`${c.title} — ${lesson.title}`} description={lesson.subtitle} path={`/lectures/${course}/${slug}`} />
       </PageHeader>
 
       {course === "miniapp-crm" && slug === "lesson-01" && (

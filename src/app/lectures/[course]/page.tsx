@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { COURSES, getCourse } from "@/lib/courses";
@@ -150,6 +151,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
             1강부터 시작하기 →
           </Link>
         )}
+        <ShareButtons title={c.title} description={c.tagline} path={`/lectures/${course}`} />
       </PageHeader>
 
       {course === "miniapp-crm" && (

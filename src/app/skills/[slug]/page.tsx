@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type Skill } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -37,6 +38,7 @@ export default async function SkillPage({ params }: { params: Promise<Params> })
       <PageHeader className="mt-6">
         <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">{doc.title}</h1>
         <p className="mt-3 text-lg text-muted">{doc.summary}</p>
+      <ShareButtons title={doc.title} description={doc.summary} path={`/skills/${slug}`} />
       </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>

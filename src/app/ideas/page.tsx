@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { loadCollection, type Idea } from "@/lib/content";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
 const title = "프로젝트 아이디어";
@@ -26,11 +27,11 @@ export default function IdeasPage() {
       />
       <div className="grid gap-4 sm:grid-cols-2">
         {ideas.map((i) => (
-          <Link
+          <article
             key={i.slug}
-            href={`/ideas/${i.slug}`}
             className="sc-card group flex flex-col rounded-xl border border-line bg-card p-5 hover:border-accent"
           >
+            <Link href={`/ideas/${i.slug}`} className="flex flex-1 flex-col">
             <div className="flex items-center gap-2 text-xs">
               <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{i.level}</span>
               <span className="text-muted">약 {i.days}일</span>
@@ -44,7 +45,9 @@ export default function IdeasPage() {
                 </span>
               ))}
             </div>
-          </Link>
+            </Link>
+            <ShareButtons compact title={i.title} description={i.summary} path={`/ideas/${i.slug}`} />
+          </article>
         ))}
       </div>
     </div>

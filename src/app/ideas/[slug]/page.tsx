@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { notFound } from "next/navigation";
 import { loadCollection, loadDoc, type Idea } from "@/lib/content";
 import { Markdown } from "@/components/Markdown";
@@ -44,6 +45,7 @@ export default async function IdeaPage({ params }: { params: Promise<Params> }) 
             <span key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-muted">{s}</span>
           ))}
         </div>
+      <ShareButtons title={doc.title} description={doc.summary} path={`/ideas/${slug}`} />
       </PageHeader>
       <div className="mt-8">
         <Markdown>{doc.content}</Markdown>

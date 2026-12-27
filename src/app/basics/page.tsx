@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/scene/PageHeader";
+import { ShareButtons } from "@/components/ShareButtons";
 import { loadCollection } from "@/lib/content";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 
@@ -38,14 +39,14 @@ export default function BasicsPage() {
       <ol className="mt-8 grid gap-4 sm:grid-cols-2">
         {docs.map((d, i) => (
           <li key={d.slug} className="min-w-0">
-            <Link
-              href={`/basics/${d.slug}`}
-              className="sc-card group block h-full rounded-xl border border-line bg-card p-5 hover:border-accent"
-            >
+            <article className="sc-card group h-full rounded-xl border border-line bg-card p-5 hover:border-accent">
+              <Link href={`/basics/${d.slug}`} className="block">
               <div className="text-[11px] font-bold uppercase tracking-wide text-accent">{i + 1}</div>
               <h2 className="mt-1 text-lg font-black break-keep group-hover:text-accent">{d.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{d.summary}</p>
-            </Link>
+              </Link>
+              <ShareButtons compact title={d.title} description={d.summary} path={`/basics/${d.slug}`} />
+            </article>
           </li>
         ))}
       </ol>
