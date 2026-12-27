@@ -9,6 +9,8 @@ part: 3부 · AI 자동화
 
 ## 코딩을 몰라도, 내 홈페이지와 내 앱을 만듭니다
 
+<img src="/images/jaksim-special/automation.svg" alt="말로 지시하면 홈페이지, 쇼츠 생성, 인스타 홍보로 이어지는 AI 자동화 흐름" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
 작심 3개월 과정에서는 청각회춘·대충영어와 함께 **AI 자동화**를 다룹니다. 말로 지시하면 홈페이지가 만들어지고, 쇼츠가 생성되고, 인스타 홍보까지 이어집니다.
 
 ## 실제 사례로 봅니다

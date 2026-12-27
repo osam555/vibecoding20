@@ -9,6 +9,8 @@ part: 2부 · 대충영어
 
 ## 귀가 아니라 속도입니다
 
+<img src="/images/jaksim-special/speed.svg" alt="1배속 안 들림, 2·3·4배속 훈련, 다시 1배속 들리기와 50% 룰" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
+
 영어 문장을 1배속으로 들으면 안 들립니다. 한글속청 2배속으로 훈련한 뒤 다시 1배속으로 들으면 들리기 시작합니다. 원리는 단순합니다. **빠른 소리에 귀가 익으면 느린 소리가 또렷해집니다.**
 
 <div class="tip-box"><div class="tip-box-title">🎤 강사 진행</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li>같은 문장을 1배속으로 들려주고 채팅으로 들린 단어를 받는다</li><li>2배속, 3배속, 4배속 순서로 들려준다</li><li>다시 1배속 — “이제 들리시죠?”</li></ol></div>
