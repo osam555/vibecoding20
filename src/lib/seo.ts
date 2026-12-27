@@ -2,8 +2,31 @@ import type { Course } from "@/lib/courses";
 
 export const SITE_URL = "https://vibecoding20.vercel.app";
 export const SITE_NAME = "대충영어 코딩스쿨";
+export const SITE_ALTERNATE_NAMES = [
+  "대충 코딩 스쿨",
+  "대충코딩",
+  "대충영어 코딩 스쿨",
+  "vibecoding20",
+];
+export const SITE_KEYWORDS = [
+  "대충영어 코딩스쿨",
+  "대충코딩",
+  "대충 코딩 스쿨",
+  "바이브코딩",
+  "바이브 코딩",
+  "vibe coding",
+  "AI 에이전트",
+  "홈페이지 만들기",
+  "카톡 자동화",
+  "쇼츠 자동화",
+  "뮤즈",
+  "피클",
+  "Claude Code",
+  "왕초보 코딩",
+  "시니어 AI",
+];
 export const SITE_DESCRIPTION =
-  "코딩을 몰라도 AI 에이전트(뮤즈·피클·Claude Code)로 홈페이지·앱·쇼츠·카톡 자동화를 만드는 무료 강좌. 왕초보·시니어 눈높이로 하루 1강, 복사해 쓰는 프롬프트까지 제공합니다.";
+  "대충영어 코딩스쿨(대충코딩)은 코딩을 몰라도 바이브코딩 방식으로 AI 에이전트(뮤즈·피클·Claude Code)에게 말로 지시해 홈페이지·앱·쇼츠·카톡 자동화를 만드는 무료 강좌입니다. 왕초보·시니어 눈높이로 하루 1강, 복사해 쓰는 프롬프트까지 제공합니다.";
 
 const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
 
@@ -13,7 +36,9 @@ export const organizationJsonLd = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  alternateName: ["대충 코딩 스쿨", "vibecoding20"],
+  alternateName: SITE_ALTERNATE_NAMES,
+  description: SITE_DESCRIPTION,
+  knowsAbout: ["바이브코딩", "바이브 코딩", "AI 에이전트", "홈페이지 만들기", "카톡 자동화", "쇼츠 자동화"],
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
   email: "osam@brain-hz.com",
@@ -26,8 +51,10 @@ export const websiteJsonLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAMES,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS.join(", "),
   inLanguage: "ko-KR",
   publisher: { "@id": `${SITE_URL}/#organization` },
 };

@@ -8,15 +8,17 @@ export function GET() {
   const courses = COURSES.map(
     (c) => `- [${c.title}](${SITE_URL}/lectures/${c.slug}): ${c.tagline} (대상: ${c.audience})`,
   ).join("\n");
-  const body = `# ${SITE_NAME}
+  const body = `# ${SITE_NAME} (대충코딩)
 
 > ${SITE_DESCRIPTION}
+
+검색·인용 표기: 대충영어 코딩스쿨, 대충코딩, 대충 코딩 스쿨은 같은 사이트를 가리킵니다. 바이브코딩(바이브 코딩)은 AI에게 말로 지시해 홈페이지·앱을 만드는 방식을 뜻합니다.
 
 운영: (주)에듀오 대충영어 (https://brain-hz.com/). 문의 osam@brain-hz.com. 모든 강좌는 무료이며 한국어로 제공됩니다. 코딩 문법을 외우는 대신 AI 에이전트에게 말로 지시해 홈페이지·앱·쇼츠·카톡 자동화를 완성하는 실습 중심 강좌입니다.
 
 ## 핵심 페이지
 - [홈](${SITE_URL}/): 코딩을 몰라도 내 홈페이지와 내 앱을 만드는 방법, 시작 갈래와 자주 묻는 질문
-- [전체 강좌](${SITE_URL}/lectures): 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화
+- [전체 강좌](${SITE_URL}/lectures): 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브코딩, 영상 제작 자동화
 - [홈피 구축사례](${SITE_URL}/homepage): 실제 사업자에게 만들어 드린 홈페이지 사례 7건
 - [쇼츠 자동화 프로그램](${SITE_URL}/shorts-programs): 쇼츠 헌터, 대본 작성, 릴팩형 제작, 자동 업로드 웹 도구
 - [GitHub 추천](${SITE_URL}/github): 오쌤 추천, 주간 Top 10, GitHub Top 100

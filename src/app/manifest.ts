@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "대충영어 코딩스쿨",
     short_name: "대충코딩",
     description:
-      "코딩을 몰라도 AI 에이전트와 함께 홈페이지·앱·카톡 자동화를 만드는 실전 강좌",
+      "대충영어 코딩스쿨(대충코딩) — 코딩을 몰라도 바이브코딩으로 AI 에이전트와 함께 홈페이지·앱·카톡 자동화를 만드는 실전 강좌",
     start_url: "/",
     scope: "/",
     display: "standalone",

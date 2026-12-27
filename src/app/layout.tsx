@@ -10,7 +10,7 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/react";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
-import { SITE_DESCRIPTION, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const sans = Noto_Sans_KR({
   variable: "--font-sans-kr",
@@ -26,11 +26,11 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibecoding20.vercel.app"),
   title: {
-    default: "대충영어 코딩스쿨 — 코딩 몰라도 AI로 홈페이지·앱 만들기",
+    default: "대충영어 코딩스쿨(대충코딩) — 바이브코딩으로 홈페이지·앱 만들기",
     template: "%s · 대충영어 코딩스쿨",
   },
   description: SITE_DESCRIPTION,
-  keywords: ["바이브 코딩", "AI 에이전트", "홈페이지 만들기", "카톡 자동화", "쇼츠 자동화", "뮤즈", "피클", "Claude Code", "왕초보 코딩", "시니어 AI"],
+  keywords: SITE_KEYWORDS,
   authors: [{ name: "대충영어 코딩스쿨", url: "https://brain-hz.com/" }],
   creator: "대충영어 코딩스쿨",
   publisher: "(주)에듀오",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
   },
   ...shareMetadata({
-    title: "대충영어 코딩스쿨 — 코딩 몰라도 AI로 홈페이지·앱 만들기",
+    title: "대충영어 코딩스쿨(대충코딩) — 바이브코딩으로 홈페이지·앱 만들기",
     description: SITE_DESCRIPTION,
     path: "/",
     image: PAGE_IMAGES.home,
