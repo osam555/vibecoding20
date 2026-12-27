@@ -6,6 +6,7 @@ import "./globals.css";
 import { MobileNav, NavLinks } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
+import { HeaderStats } from "@/components/HeaderStats";
 import { PwaRegister } from "@/components/PwaRegister";
 import { Analytics } from "@vercel/analytics/react";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
@@ -123,6 +124,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="text-[10px] font-bold leading-none text-muted">↗</span>
               </a>
             </div>
+            <HeaderStats />
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <NavLinks />
               <ThemeToggle />
