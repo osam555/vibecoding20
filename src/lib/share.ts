@@ -100,7 +100,8 @@ export const CASE_IMAGES = {
 
 /** 홈·목록 페이지. 그 아래 글(스킬·기초·아이디어·GitHub)은 자기 그림이 없으면 목록 그림을 쓴다. */
 export const PAGE_IMAGES = {
-  home: made("home"),
+  // 2026-12-27 새 대표 OG. 카톡 미리보기 캐시를 피하려고 파일명에 날짜를 붙였다.
+  home: { url: "/share/home-20261227.jpg", ...WIDE },
   lectures: made("lectures"),
   skills: made("skills"),
   prompts: made("prompts"),

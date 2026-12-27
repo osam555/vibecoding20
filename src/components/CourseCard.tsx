@@ -38,11 +38,11 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
               <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-xs font-bold text-white">
                 ▶ 영상 포함
               </span>
-            ) : (
+            ) : course.thumbBadge ? (
               <span className="absolute bottom-2 left-2 rounded-full bg-amber-300 px-2.5 py-1 text-xs font-black text-[#1f1700]">
-                ✦ 실전 사례 10+1
+                {course.thumbBadge}
               </span>
-            )}
+            ) : null}
           </span>
         )}
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
