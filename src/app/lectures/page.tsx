@@ -162,9 +162,11 @@ type TabId = (typeof TABS)[number]["id"];
 export default async function LecturesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; q?: string; beginner?: string }>;
 }) {
-  const { tab } = await searchParams;
+  const { tab, q, beginner } = await searchParams;
+  const query = (q ?? "").trim().toLowerCase();
+  const beginnerOnly = beginner === "1";
   const activeTab: TabId =
     tab === "shorts-programs"
       ? "shorts-programs"
@@ -202,7 +204,7 @@ export default async function LecturesPage({
       !inTrack(c, "kakao") &&
       !inTrack(c, "video"),
   );
-  const courses =
+  const tabCourses =
     activeTab === "pickle-muse"
       ? pickleMuseCourses
       : activeTab === "shorts-programs"
@@ -219,6 +221,17 @@ export default async function LecturesPage({
     vibe: vibeCourses.length,
     video: videoCourses.length,
   };
+
+  const isBeginner = (c: Course) =>
+    /왕초보|완전 초보|초보|입문/.test(c.level);
+  const searched = query
+    ? COURSES.filter((c) =>
+        `${c.title} ${c.tagline} ${c.description} ${c.level}`
+          .toLowerCase()
+          .includes(query),
+      )
+    : tabCourses;
+  const courses = beginnerOnly ? searched.filter(isBeginner) : searched;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
@@ -242,7 +255,48 @@ export default async function LecturesPage({
         </span>
       </Link>
       <SectionHeader scene="courses" eyebrow="Courses" title="강좌" description={active.description} />
-      <nav aria-label="강좌 분류" className="mb-8 flex flex-wrap gap-3">
+      <form action="/lectures" method="get" className="mb-5 flex flex-col gap-3 sm:flex-row">
+        <label className="sr-only" htmlFor="course-search">강좌 검색</label>
+        <input
+          id="course-search"
+          name="q"
+          type="search"
+          defaultValue={q ?? ""}
+          placeholder="강좌 검색 — 예: 카톡, 쇼츠, 홈페이지"
+          className="min-h-[52px] flex-1 rounded-xl border border-line bg-card px-4 text-base outline-none focus:border-accent"
+        />
+        {beginnerOnly && <input type="hidden" name="beginner" value="1" />}
+        <button
+          type="submit"
+          className="min-h-[52px] rounded-xl bg-accent px-6 text-base font-black text-white transition hover:opacity-90"
+        >
+          찾기
+        </button>
+        <Link
+          href={beginnerOnly ? "/lectures" : "/lectures?beginner=1"}
+          aria-pressed={beginnerOnly}
+          className={
+            beginnerOnly
+              ? "inline-flex min-h-[52px] items-center justify-center rounded-xl bg-accent px-5 text-base font-black text-white"
+              : "inline-flex min-h-[52px] items-center justify-center rounded-xl border border-line bg-card px-5 text-base font-black text-muted transition hover:border-accent hover:text-accent"
+          }
+        >
+          왕초보만 보기
+        </Link>
+      </form>
+      {(query || beginnerOnly) && (
+        <p className="mb-5 text-base font-bold" role="status">
+          {query ? `“${q}” 검색 결과 ` : "왕초보 강좌 "}
+          {courses.length}개
+          <Link href="/lectures" className="ml-3 text-accent underline underline-offset-4">
+            전체 다시 보기
+          </Link>
+        </p>
+      )}
+      <nav
+        aria-label="강좌 분류"
+        className="sticky top-14 z-10 mb-8 flex flex-wrap gap-2 bg-background/95 py-3 backdrop-blur sm:gap-3"
+      >
         {TABS.map((t) => {
           const isActive = t.id === activeTab;
           return (
@@ -252,8 +306,8 @@ export default async function LecturesPage({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "rounded-full bg-accent px-6 py-3.5 text-lg font-black text-white"
-                  : "rounded-full border border-line bg-card px-6 py-3.5 text-lg font-black text-muted transition hover:border-accent hover:text-accent"
+                  ? "inline-flex min-h-[48px] items-center rounded-full bg-accent px-5 py-3 text-base font-black text-white sm:text-lg"
+                  : "inline-flex min-h-[48px] items-center rounded-full border border-line bg-card px-5 py-3 text-base font-black text-muted transition hover:border-accent hover:text-accent sm:text-lg"
               }
             >
               {t.label} <span className="opacity-80">{counts[t.id]}개</span>
@@ -262,11 +316,21 @@ export default async function LecturesPage({
         })}
       </nav>
       {activeTab === "kakao" && <KakaoCompare />}
+      {courses.length === 0 ? (
+        <p className="rounded-2xl border border-line bg-card p-8 text-center text-base leading-relaxed text-muted">
+          찾는 강좌가 없습니다. 다른 말로 검색하거나{" "}
+          <Link href="/lectures" className="font-bold text-accent underline underline-offset-4">
+            전체 강좌
+          </Link>
+          를 보세요.
+        </p>
+      ) : (
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {courses.map((c) => (
           <CourseCard key={c.slug} course={c} lessonCount={getAllLessons(c.slug).length} />
         ))}
       </div>
+      )}
     </div>
   );
 }

@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body id="top" className="min-h-full flex flex-col bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-12">
             <div className="flex shrink-0 items-center gap-3">
@@ -147,6 +147,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <FooterStats />
           </div>
         </footer>
+        <a
+          href="#top"
+          aria-label="맨 위로 가기"
+          className="fixed bottom-5 right-5 z-30 inline-flex min-h-[48px] items-center rounded-full border border-line bg-card px-4 text-sm font-black shadow-lg transition hover:border-accent hover:text-accent"
+        >
+          ↑ 맨 위로
+        </a>
         <PwaRegister />
         <Analytics />
       </body>

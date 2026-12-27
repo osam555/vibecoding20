@@ -109,13 +109,18 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
-      <nav className="text-sm text-muted">
+      <nav className="text-base text-muted">
         <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
       </nav>
       <PageHeader scene="courses" className="mt-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent">{c.level}</span>
-          {c.badge && <span className="rounded-full border border-line px-2 py-0.5 font-bold text-muted">{c.badge}</span>}
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <span className="rounded-full bg-accent-soft px-2.5 py-1 font-bold text-accent">{c.level}</span>
+          {c.badge && (
+            <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">
+              {c.badge.replace(/\s*·\s*\d+강\s*$/, "")}
+            </span>
+          )}
+          {lessons.length > 0 && <span className="font-bold text-muted">{lessons.length}강</span>}
         </div>
         <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{c.title}</h1>
         <p className="mt-2 text-lg text-muted">{c.tagline}</p>
@@ -123,12 +128,26 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <p className="mt-3 text-sm text-muted">
           총 {lessons.length}강 · 약 {Math.round(total / 60)}시간 · 순서대로 하루 한 강씩
         </p>
+        <dl className="mt-6 grid gap-3 text-base sm:grid-cols-3">
+          <div className="rounded-xl border border-line bg-card p-4">
+            <dt className="font-black text-accent">배우는 것</dt>
+            <dd className="mt-1 leading-relaxed">{c.outcome}</dd>
+          </div>
+          <div className="rounded-xl border border-line bg-card p-4">
+            <dt className="font-black text-accent">준비물</dt>
+            <dd className="mt-1 leading-relaxed">{c.needs ?? "강좌 안에서 안내합니다"}</dd>
+          </div>
+          <div className="rounded-xl border border-line bg-card p-4">
+            <dt className="font-black text-accent">이런 분께</dt>
+            <dd className="mt-1 leading-relaxed">{c.audience}</dd>
+          </div>
+        </dl>
         {first && (
           <Link
             href={lessonHref(course, first.slug)}
-            className="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
+            className="mt-6 inline-flex min-h-[52px] items-center rounded-xl bg-accent px-7 py-3.5 text-base font-black text-white transition hover:opacity-90"
           >
-            1강부터 시작하기
+            1강부터 시작하기 →
           </Link>
         )}
       </PageHeader>
