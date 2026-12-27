@@ -3,7 +3,7 @@ import Image from "next/image";
 import { COURSES } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
-import { HeroScene } from "@/components/scene/HeroScene";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 
@@ -108,9 +108,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right: 한마디 요청이 홈페이지·앱·쇼츠가 되는 장면 */}
+            {/* Right: 만들 수 있는 것들 이미지 자동 전환 */}
             <div className="relative mx-auto w-full min-w-0 max-w-lg lg:max-w-none">
-              <HeroScene />
+              <HeroSlideshow />
             </div>
           </div>
 
