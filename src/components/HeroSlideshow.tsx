@@ -177,6 +177,15 @@ export function HeroSlideshow() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
+      <div className="flex items-center px-4 py-3">
+        <span
+          className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white"
+          data-hero-top10-label="outside-above"
+        >
+          인기강좌 Top 10 · {index + 1}위
+        </span>
+      </div>
+
       <div className="relative aspect-[16/9] w-full">
         {SLIDES.map((item, i) => (
           <Link
@@ -200,9 +209,6 @@ export function HeroSlideshow() {
           </Link>
         ))}
 
-        <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
-          인기강좌 Top 10 · {index + 1}위
-        </span>
         <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
           {index + 1} / {SLIDES.length}
         </span>
