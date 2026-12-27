@@ -7,6 +7,7 @@ import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 import { jaksimSeries, JAKSIM_STATUS_STYLE } from "@/lib/jaksim";
+import { CASES } from "@/lib/cases";
 
 const MORE = [
   { href: "/skills", tag: "Skills", title: "스킬", desc: "말로 시키는 AI(Claude Code)의 승인 모드, 계획 모드, 규칙 파일까지 실전 가이드 6편." },
@@ -53,13 +54,18 @@ const FEATURED_SLUGS = [
 ] as const;
 
 export default function Home() {
-  const HERO_COURSES = [
-    { src: "/hero-landing.jpg", label: "랜딩페이지", href: "/lectures/landing-page" },
-    { src: "/hero-homepage.jpg", label: "홈페이지", href: "/lectures/homepage" },
-    { src: "/hero-shorts.jpg", label: "쇼츠 자동화", href: "/lectures/shorts" },
-    { src: "/hero-blog.jpg", label: "블로그 자동화", href: "/lectures/naver-blog" },
-    { src: "/hero-webapp.jpg", label: "웹 서비스", href: "/lectures/vibe-coding" },
-  ];
+  // 첫화면 「이런 걸 만듭니다」는 샘플 이미지가 아니라 실제 홈피 구축사례 4건의 썸네일을 쓴다.
+  const SHOWCASE_LABELS: Record<string, string> = {
+    youngliving: "영리빙",
+    "uforia-plus": "유포리아 플러스",
+    punolchi: "푸놀치",
+    "pmi-korea-leader-club": "PMI Korea",
+  };
+  const SHOWCASE_CASES = CASES.slice(0, 4).flatMap((c) =>
+    c.cover
+      ? [{ src: c.cover, label: SHOWCASE_LABELS[c.slug] ?? c.title, title: c.title, href: `/homepage/${c.slug}` }]
+      : [],
+  );
 
   return (
     <>
@@ -115,14 +121,15 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Course showcase cards */}
-          <div className="hero-showcase mt-10 pb-4">
-            <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest text-muted">이런 걸 만듭니다</p>
+          {/* 실제 홈피 구축사례 썸네일 4개 */}
+          <div className="hero-showcase mt-10 pb-4" data-showcase-real-cases>
+            <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest text-muted">이런 걸 만듭니다 · 실제 구축사례</p>
             <div className="hero-showcase-track">
-              {HERO_COURSES.map(({ src, label, href }) => (
-                <Link key={label} href={href} className="hero-showcase-card group">
-                  <Image src={src} alt={label} width={320} height={213} className="hero-showcase-img" />
+              {SHOWCASE_CASES.map(({ src, label, title, href }) => (
+                <Link key={href} href={href} className="hero-showcase-card group">
+                  <Image src={src} alt={`${label} 실제 구축사례 썸네일`} width={320} height={213} className="hero-showcase-img" />
                   <span className="hero-showcase-label">{label}</span>
+                  <span className="sr-only">{title}</span>
                 </Link>
               ))}
             </div>
