@@ -32,13 +32,16 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "kakao-5years-story": { url: "/images/lectures/kakao-5years-story-og-1280x720.jpg", width: 1280, height: 720 },
   "pickle-100x": { url: "/images/lectures/pickle-100x-og-1280x720.jpg", width: 1280, height: 720 },
   "landing-page": homeCard("landing"),
-  "qa-speed-feels-different": { url: "/share/course-qa-speed-feels-different.svg", ...WIDE },
-  "qa-daechung-5steps": { url: "/share/course-qa-daechung-5steps.svg", ...WIDE },
-  "qa-hearing-age-measurement": { url: "/share/course-qa-hearing-age-measurement.svg", ...WIDE },
-  "qa-app-wav-ai-tts": { url: "/share/course-qa-app-wav-ai-tts.svg", ...WIDE },
-  "qa-lossless-how-to-listen": { url: "/share/course-qa-lossless-how-to-listen.svg", ...WIDE },
-  "qa-subtitle-on-off": { url: "/share/course-qa-subtitle-on-off.svg", ...WIDE },
-  "qa-site-stuck-community": { url: "/share/course-qa-site-stuck-community.svg", ...WIDE },
+  // 질의응답 7개 강좌와 라이브 강의→강좌: 카톡이 못 여는 SVG 원본을 같은 그림 JPG(1200x630)로 만든다.
+  // 다시 만들 때: node scripts/make-share-images.mjs svg
+  "qa-speed-feels-different": { url: "/share/course-qa-speed-feels-different.jpg", ...WIDE },
+  "qa-daechung-5steps": { url: "/share/course-qa-daechung-5steps.jpg", ...WIDE },
+  "qa-hearing-age-measurement": { url: "/share/course-qa-hearing-age-measurement.jpg", ...WIDE },
+  "qa-app-wav-ai-tts": { url: "/share/course-qa-app-wav-ai-tts.jpg", ...WIDE },
+  "qa-lossless-how-to-listen": { url: "/share/course-qa-lossless-how-to-listen.jpg", ...WIDE },
+  "qa-subtitle-on-off": { url: "/share/course-qa-subtitle-on-off.jpg", ...WIDE },
+  "qa-site-stuck-community": { url: "/share/course-qa-site-stuck-community.jpg", ...WIDE },
+  "live-recording-to-course": { url: "/share/course-live-recording-to-course.jpg", ...WIDE },
   "jaksim-special": {
     url: "/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png",
     width: 1920,

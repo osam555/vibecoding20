@@ -2,6 +2,6 @@
 <rect width="1200" height="630" fill="#0e2a1c"/>
 <rect x="48" y="48" width="1104" height="534" rx="32" fill="#f4f8f5"/>
 <text x="90" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="800" fill="#2f8f5b">질의응답 · 특강 Q&amp;A</text>
-<text x="90" y="178" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="800" fill="#173d28"><tspan x="90" dy="0">앱 음원은 WAV인가요? AI</tspan><tspan x="90" dy="72">음성도 WAV로 만들 수</tspan><tspan x="90" dy="72">있나요?</tspan></text>
+<text x="90" y="214" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="800" fill="#173d28"><tspan x="90" dy="0">앱 음원은 WAV인가요? AI</tspan><tspan x="90" dy="72">음성도 WAV로 만들 수</tspan><tspan x="90" dy="72">있나요?</tspan></text>
 <text x="90" y="540" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#4a6355">대충영어 코딩스쿨</text>
 </svg>
