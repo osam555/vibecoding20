@@ -27,14 +27,14 @@ const SLIDES = [
     slug: "pickle-100x",
   },
   {
-    src: "https://i.ytimg.com/vi/l9X4z-XSa80/maxresdefault.jpg",
+    src: "/images/slider/top10-muse-homepage.svg",
     label: "뮤즈로 홈페이지 만들고 버쎌로 배포하기",
     desc: "말로 지시하면 홈페이지 완성",
     href: "/lectures/muse-homepage-vercel",
     slug: "muse-homepage-vercel",
   },
   {
-    src: "https://i.ytimg.com/vi/57wGPSrlNj0/maxresdefault.jpg",
+    src: "/images/slider/top10-kakao-droidpod.svg",
     label: "피클로 카톡 발송 자동화",
     desc: "카톡 안내를 자동으로 보내기",
     href: "/lectures/kakao-droidpod",
