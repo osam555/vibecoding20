@@ -26,6 +26,32 @@ export type Course = {
 
 export const COURSES: Course[] = [
   {
+    slug: "live-recording-to-course",
+    needs: "내 강의 녹화본 1개, 컴퓨터 또는 휴대폰, 연결할 상품·신청 페이지 주소",
+    track: "video",
+    extraTracks: ["pickle-muse"],
+    uploadedAt: "2026-12-28",
+    ogImage: "/share/course-live-recording-to-course.svg",
+    youtubeUrl: "https://www.youtube.com/watch?v=T2uH4gBRM78",
+    title: "라이브 강의 1개를 강좌·유튜브·쇼츠로 바꾸기",
+    tagline: "86분 특강 녹화본을 전사 DB로 만들고 주제별 롱폼과 쇼츠로 재활용하는 법",
+    description:
+      "강의를 하는 자영업자·1인 강사를 위한 실전 강좌입니다. 2026-12-27 작심 3개월 특강 86분 녹화본을 실제로 전사(1,302개 구간)하고 분석해, 중요 포인트 20개를 DB로 뽑고, 주제별 가로 롱폼 4화와 세로 쇼츠 후보 12개로 나누고, 코딩스쿨 코너와 강좌로 연결하는 전 과정을 보여줍니다. 자기 강의 녹화본 1개만 있으면 복사 프롬프트와 체크리스트로 그대로 따라 할 수 있습니다.",
+    level: "초보·실전",
+    audience: "라이브 강의·특강·설명회를 하는 자영업자, 1인 강사, 학원·코칭·상담 사업자",
+    outcome: "녹화본 전사 DB + 주제별 롱폼 목록 + 쇼츠 후보 점수표 + 강좌 연결 발행 계획",
+    parts: ["1부 · 전사와 DB", "2부 · 주제 분리", "3부 · 롱폼·쇼츠", "4부 · 강좌 연결·지표"],
+    badge: "자영업 강사 · 6강",
+    thumbBadge: "실제 86분 녹화본 사례",
+    highlights: [
+      "86분 녹화본 전사 1,302개 구간에서 중요 포인트 20개 뽑기",
+      "주제별 가로 롱폼 4화와 세로 쇼츠 후보 12개로 나누는 기준",
+      "신청 안내가 없던 강의의 약점을 찾아 마지막 CTA 붙이기",
+      "복사 프롬프트 6개와 발행 전 체크리스트",
+    ],
+    relatedSkills: ["prompt-writing"],
+  },
+  {
     slug: "jaksim-special",
     needs: "휴대폰 또는 컴퓨터, 이어폰 권장",
     track: "pickle-muse",
