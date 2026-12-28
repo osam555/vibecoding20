@@ -33,7 +33,7 @@ export const CASES: CaseItem[] = [
     client: "뷰티·웰니스 기업 · uforia-plus-renewal.vercel.app",
     summary:
       "일본 도쿄의 뷰티·웰니스 기업 홈페이지를 명품 화장품 분위기로 새로 만들었습니다. 일본어 기본, 한국어·영어 서브도메인으로 나누고 언어별 메타 제목·썸네일까지 맞췄습니다.",
-    cover: "https://uforia-plus-renewal.vercel.app/og-light-v2.jpg",
+    cover: "/cases/uforia-plus/cover.svg",
     stack: ["홈페이지", "다국어", "Vercel"],
     date: "2026-12-19",
     dateNote: "구축·배포일 기준",
@@ -47,7 +47,7 @@ export const CASES: CaseItem[] = [
     client: "푸드표현예술치료 · punolchi.com",
     summary:
       "김지유 박사의 푸놀치(PuNolChi) 소개 사이트. 마음밥상 안내, 아카데미 코칭 과정, 책 소개와 갤러리로 밥상 위 심리학을 전합니다.",
-    cover: "https://www.punolchi.com/gallery/gamsa-sarang-namu.jpg",
+    cover: "/cases/punolchi/cover.svg",
     stack: ["홈페이지", "콘텐츠"],
     dateNote: "구축일 확인 중",
     category: "브랜드 홈페이지",
@@ -60,7 +60,7 @@ export const CASES: CaseItem[] = [
     client: "FitLine 제품 안내 · pmi-korea-leader-club.vercel.app",
     summary:
       "아침·저녁 루틴에 맞는 FitLine 제품을 쉬운 말로 안내하는 사이트. 제품 보기, 물어보기, 자주 묻는 질문과 전화 상담으로 연결됩니다.",
-    cover: "https://pmi-korea-leader-club.vercel.app/products/power-cocktail/opengraph-image",
+    cover: "/cases/pmi-korea-leader-club/cover.svg",
     stack: ["Next.js", "Vercel"],
     date: "2026-12-10",
     dateNote: "Vercel 프로젝트 생성일 기준",
@@ -74,7 +74,7 @@ export const CASES: CaseItem[] = [
     client: "기능성 워킹화 브랜드 · 24hrs-site.vercel.app",
     summary:
       "서서 일하는 사람을 위한 기능성 워킹화 사이트. 1분 발 상담, 브랜드 이야기, 40분 무료 체험(측정·상담·착화) 예약, 제품 소개와 고객 이야기로 구성했습니다.",
-    cover: "https://24hrs-site.vercel.app/images/hero-3581.jpg",
+    cover: "/cases/24hrs/cover.svg",
     stack: ["Next.js", "Vercel"],
     date: "2026-11-02",
     dateNote: "Vercel 프로젝트 생성일 기준",
@@ -88,7 +88,7 @@ export const CASES: CaseItem[] = [
     client: "혼주 전문 메이크업샵 · makeupforl.co.kr",
     summary:
       "메이크업 25년, 1만 명의 얼굴을 내세우는 혼주 전문 메이크업샵 홈페이지. 1:1 사전 컨설팅, 100문100답, 고객후기와 전화 상담으로 구성했습니다.",
-    cover: "https://firebasestorage.googleapis.com/v0/b/makeupforl.firebasestorage.app/o/site%2Fmain-vis.jpg?alt=media&token=2b94a52a-ca14-424f-b7b3-ad06b3cfadb2",
+    cover: "/cases/makeupforl/cover.svg",
     stack: ["Next.js", "홈페이지"],
     date: "2025-12-05",
     dateNote: "Vercel 프로젝트 생성일 기준",
