@@ -131,7 +131,7 @@ export const CASE_IMAGES = {
 
 /** 홈·목록 페이지. 그 아래 글(스킬·기초·아이디어·GitHub)은 자기 그림이 없으면 목록 그림을 쓴다. */
 export const PAGE_IMAGES = {
-  // 2026-12-28 새 대표 OG(후보 B + 본인 명함판 사진). 미리보기 캐시를 피하려고 파일명에 날짜를 붙였다.
+  // 2026-12-28 새 대표 OG(실제 원본 합성: 피클 카톡 자동화 · 대충영어 앱·웨이브 속청 표지 · 오감웰니스 · 오쌤). 미리보기 캐시를 피하려고 파일명에 날짜를 붙였다.
   home: { url: "/share/home-20261228.jpg", ...WIDE },
   lectures: made("lectures"),
   skills: made("skills"),

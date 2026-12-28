@@ -13,7 +13,7 @@ import { recordCourseView } from "@/lib/course-view-client";
  */
 const SLIDES = [
   {
-    // 첫 장은 사이트 대표 썸네일(후보 B + 본인 명함판 사진). 그 뒤로 인기강좌 Top 10이 이어진다.
+    // 첫 장은 사이트 대표 썸네일(실제 앱·책·오감웰니스·오쌤 원본 합성). 그 뒤로 인기강좌 Top 10이 이어진다.
     src: "/share/home-20261228.jpg",
     label: "대충 코딩 스쿨",
     desc: "말로 시키는 AI로 홈페이지·앱·쇼츠까지",
