@@ -13,6 +13,14 @@ import { recordCourseView } from "@/lib/course-view-client";
  */
 const SLIDES = [
   {
+    // 첫 장은 사이트 대표 썸네일(후보 B + 본인 명함판 사진). 그 뒤로 인기강좌 Top 10이 이어진다.
+    src: "/share/home-20261228.jpg",
+    label: "대충 코딩 스쿨",
+    desc: "말로 시키는 AI로 홈페이지·앱·쇼츠까지",
+    href: "/lectures",
+    slug: "",
+  },
+  {
     src: "/images/lectures/agent-homepage-og.png",
     label: "에이전트로 홈피 구축",
     desc: "말로 시켜서 만드는 내 주소",
@@ -125,6 +133,7 @@ export function HeroSlideshow() {
     (slug: string) => {
       if (countedRef.current.has(slug)) return;
       countedRef.current.add(slug);
+      if (!slug) return;
       void recordCourseView(slug).then((count) => {
         if (count !== null) {
           setViews((prev) => ({ ...(prev ?? {}), [slug]: count }));
@@ -168,7 +177,7 @@ export function HeroSlideshow() {
       className="relative overflow-hidden rounded-3xl border border-line/60 bg-card shadow-2xl"
       role="region"
       aria-roledescription="carousel"
-      aria-label="인기강좌 Top 10"
+      aria-label="대충 코딩 스쿨 대표와 인기강좌 Top 10"
       data-hero-slideshow
       data-hero-course-thumbs
       data-hero-popular-top10
@@ -182,7 +191,7 @@ export function HeroSlideshow() {
           className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white"
           data-hero-top10-label="outside-above"
         >
-          인기강좌 Top 10 · {index + 1}위
+          {index === 0 ? "대충 코딩 스쿨 대표" : `인기강좌 Top 10 · ${index}위`}
         </span>
       </div>
 
@@ -204,13 +213,13 @@ export function HeroSlideshow() {
               fill
               sizes="(max-width: 1024px) 100vw, 560px"
               priority={i === 0}
-              className="object-cover"
+              className={i === 0 ? "bg-[#082f38] object-contain" : "object-cover"}
             />
           </Link>
         ))}
 
         <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
-          {index + 1} / {SLIDES.length}
+          {index === 0 ? "대표" : `${index} / ${SLIDES.length - 1}`}
         </span>
       </div>
 
@@ -221,12 +230,14 @@ export function HeroSlideshow() {
           aria-label={`${slide.label} 강좌 보러 가기`}
         >
           <span className="block min-h-[3.25rem] text-base font-black leading-snug sm:text-lg">
-            {index + 1}위 · {slide.label}
+            {index === 0 ? slide.label : `${index}위 · ${slide.label}`}
           </span>
           <span className="mt-1 flex items-center justify-between gap-3 text-sm font-medium text-muted">
             <span className="truncate">{slide.desc}</span>
             <span className="shrink-0 font-bold text-accent" data-course-views>
-              조회수 [{views ? (views[slide.slug] ?? 0).toLocaleString("ko-KR") : "–"}]회 · 강좌 보기 →
+              {index === 0
+                ? "강좌 보기 →"
+                : `조회수 [${views ? (views[slide.slug] ?? 0).toLocaleString("ko-KR") : "–"}]회 · 강좌 보기 →`}
             </span>
           </span>
         </Link>
