@@ -45,6 +45,8 @@ updated: '2026-12-28'
 
 ## 다시보기에서 바로 여는 링크
 
+- 질의응답 코너: [특강 질문 7개와 답변](/qa)
+
 - 청각나이 1분 맛보기: https://brain-hz.com/hearing-age
 - 과정 소개: https://brain-hz.com/classes
 - 신청: https://brain-hz.com/jaksim

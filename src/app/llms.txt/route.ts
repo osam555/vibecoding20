@@ -25,6 +25,10 @@ export function GET() {
 - [GitHub 추천](${SITE_URL}/github): 오쌤 추천, 주간 Top 10, GitHub Top 100
 - [기초지식](${SITE_URL}/basics) · [스킬](${SITE_URL}/skills) · [프롬프트](${SITE_URL}/prompts) · [팁](${SITE_URL}/tips) · [아이디어](${SITE_URL}/ideas)
 
+## 질의응답 코너
+- [질의응답](${SITE_URL}/qa): 특강에서 실제로 나온 질문과 답변, 앞으로 계속 쌓이는 코너
+${COURSES.filter((c) => c.track === "qa").map((c) => `- [${c.title}](${SITE_URL}/lectures/${c.slug}): ${c.tagline}`).join("\n")}
+
 ## 강좌 목록
 ${courses}
 

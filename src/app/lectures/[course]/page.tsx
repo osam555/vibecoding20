@@ -17,7 +17,8 @@ import { LectureImageZoom } from "@/components/LectureImageZoom";
 import { CourseViewTracker } from "@/components/CourseViewTracker";
 import { courseShareImage, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, courseJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/seo";
+import { KeywordChips } from "@/components/KeywordChips";
 
 type Params = { course: string };
 
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: c.title,
     description: c.tagline,
+    ...(c.keywords ? { keywords: [...c.keywords] } : {}),
     alternates: { canonical: url },
     ...shareMetadata({
       title: isPickle100x ? `${c.title} — 실전 사례 10+1` : c.title,
@@ -99,11 +101,20 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const total = lessons.reduce((s, l) => s + l.minutes, 0);
   const jsonLd = [
     courseJsonLd(c, lessons.length, total, courseShareImage(c).url),
-    breadcrumbJsonLd([
-      { name: "홈", path: "/" },
-      { name: "강좌", path: "/lectures" },
-      { name: c.title, path: `/lectures/${c.slug}` },
-    ]),
+    ...(c.faq ? [faqJsonLd(c.faq)] : []),
+    breadcrumbJsonLd(
+      c.track === "qa"
+        ? [
+            { name: "홈", path: "/" },
+            { name: "질의응답", path: "/qa" },
+            { name: c.title, path: `/lectures/${c.slug}` },
+          ]
+        : [
+            { name: "홈", path: "/" },
+            { name: "강좌", path: "/lectures" },
+            { name: c.title, path: `/lectures/${c.slug}` },
+          ],
+    ),
   ];
 
   if (course === "pickle-100x") {
@@ -132,7 +143,11 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       <CourseViewTracker slug={c.slug} />
       {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-base text-muted">
-        <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
+        {c.track === "qa" ? (
+          <Link href="/qa" className="hover:text-foreground">← 질의응답 코너</Link>
+        ) : (
+          <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
+        )}
         {course === "jaksim-special" && (
           <>
             <span className="mx-2">·</span>
@@ -331,6 +346,26 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               전체 스킬 보기 →
             </Link>
           </div>
+        </section>
+      )}
+
+      {c.keywords && <KeywordChips keywords={c.keywords} />}
+      {c.track === "qa" && (
+        <section className="mt-12 border-t border-line pt-10">
+          <h2 className="text-xl font-black tracking-tight">관련 질의응답</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {COURSES.filter((o) => o.track === "qa" && o.slug !== c.slug).slice(0, 4).map((o) => (
+              <li key={o.slug}>
+                <Link href={`/lectures/${o.slug}`} className="block rounded-xl border border-line bg-card p-4 font-bold leading-snug transition hover:border-accent hover:text-accent">
+                  {o.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 flex flex-wrap gap-4">
+            <Link href="/qa" className="font-bold text-accent hover:underline">질의응답 코너 전체 보기 →</Link>
+            <Link href="/lectures/jaksim-special" className="font-bold text-accent hover:underline">작심 특강 강좌로 돌아가기 →</Link>
+          </p>
         </section>
       )}
 

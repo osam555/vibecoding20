@@ -13,6 +13,7 @@ import { PromptCopyHandler } from "@/components/PromptCopyHandler";
 import { DroidPodInstallNotice } from "@/components/DroidPodInstallNotice";
 import { LectureImageZoom } from "@/components/LectureImageZoom";
 import { lessonShareImage, shareMetadata } from "@/lib/share";
+import { KeywordChips } from "@/components/KeywordChips";
 
 type Params = { course: string; slug: string };
 
@@ -101,6 +102,8 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
         {lesson.hasOs && <OsSwitch />}
         <Markdown seqMap={seqMap}>{lesson.content}</Markdown>
       </div>
+
+      {c.keywords && <KeywordChips keywords={c.keywords} />}
 
       <nav className="mt-16 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
         {prev ? (
