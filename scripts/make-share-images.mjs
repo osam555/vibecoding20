@@ -7,7 +7,7 @@
  *
  * 제목은 가운데 정사각형(가로 285~915) 안에만 둔다. 카톡이 양옆을 잘라도 제목은 남는다.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
@@ -253,7 +253,27 @@ const HERO_TILES = {
 };
 
 const save = (img, name) => img.jpeg({ quality: 88, chromaSubsampling: "4:4:4", mozjpeg: true }).toFile(`${ROOT}share/${name}.jpg`);
-const only = process.argv[2]; // home | hero | (없음: 전부)
+const only = process.argv[2]; // home | hero | svg | (없음: 전부)
+
+/**
+ * SVG 로만 있는 공유 그림(질의응답 강좌 7개 · 라이브 강의→강좌 강좌)을 같은 그림 JPG 로 만든다.
+ * 카톡이 SVG 를 못 열어서다. SVG 에 적힌 글꼴(Noto Sans KR·sans-serif)이 없는 컴퓨터에서도
+ * 글자가 깨지지 않게 Pretendard 로 바꿔 그린다.
+ */
+const SVG_CARDS = [
+  "course-live-recording-to-course",
+  "course-qa-speed-feels-different",
+  "course-qa-daechung-5steps",
+  "course-qa-hearing-age-measurement",
+  "course-qa-app-wav-ai-tts",
+  "course-qa-lossless-how-to-listen",
+  "course-qa-subtitle-on-off",
+  "course-qa-site-stuck-community",
+];
+const saveSvgCard = (name) => {
+  const svg = readFileSync(`${ROOT}share/${name}.svg`, "utf8").replace(/font-family="[^"]*"/g, 'font-family="Pretendard"');
+  return save(sharp(Buffer.from(svg), { density: 144 }).resize(W, H), name);
+};
 
 mkdirSync(`${ROOT}share`, { recursive: true });
 if (!only || only === "home") await save(sharp(Buffer.from(homeOgSvg())), "home-20261227");
@@ -263,8 +283,9 @@ if (!only || only === "hero") {
     await sharp(Buffer.from(svg)).jpeg({ quality: 88, chromaSubsampling: "4:4:4", mozjpeg: true }).toFile(`${ROOT}hero-${kind}.jpg`);
   }
 }
+if (!only || only === "svg") for (const name of SVG_CARDS) await saveSvgCard(name);
 if (only) {
-  console.log(`--only ${only}: 홈 OG·쇼케이스 그림만 만들었습니다.`);
+  console.log(`--only ${only}: ${only === "svg" ? "SVG 공유 그림" : "홈 OG·쇼케이스 그림"}만 만들었습니다.`);
   process.exit(0);
 }
 for (const card of CARDS) await save(sharp(Buffer.from(cardSvg(card))), card[0]);
@@ -286,4 +307,4 @@ for (const [name, source, number, title] of FRAMED) {
 await save(sharp(`${ROOT}cases/k-feat/og.svg`, { density: 144 }).resize(W, H), "case-k-feat");
 // 인스타 광고 강좌도 SVG 썸네일만 있어 공유(og:image)가 404 였다. 같은 그림을 JPG 로도 만든다.
 await save(sharp(`${ROOT}share/course-instagram-ad-concepts.svg`, { density: 144 }).resize(W, H), "course-instagram-ad-concepts");
-console.log(`${CARDS.length + FRAMED.length + 1}장을 public/share 에 만들었습니다.`);
+console.log(`${CARDS.length + FRAMED.length + SVG_CARDS.length + 1}장을 public/share 에 만들었습니다.`);

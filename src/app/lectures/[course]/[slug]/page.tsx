@@ -29,11 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!c || !lesson || !image) return {};
   const title = `${lesson.number}강 ${lesson.title}`;
   const url = `/lectures/${course}/${slug}`;
+  // 질의응답 강좌처럼 강좌 제목과 강의 제목이 같으면 같은 제목을 두 번 붙이지 않는다.
+  const shareTitle = title.includes(c.title) ? title : `${title} · ${c.title}`;
   return {
     title,
     description: lesson.subtitle,
     alternates: { canonical: url },
-    ...shareMetadata({ title: `${title} · ${c.title}`, description: lesson.subtitle, path: url, image }),
+    ...shareMetadata({ title: shareTitle, description: lesson.subtitle, path: url, image }),
   };
 }
 
@@ -82,7 +84,11 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           <p className="mt-1 leading-relaxed">{lesson.goal}</p>
           <p className="mt-2 text-xs text-muted">예상 소요 시간 약 {lesson.minutes}분</p>
         </div>
-        <ShareButtons title={`${c.title} — ${lesson.title}`} description={lesson.subtitle} path={`/lectures/${course}/${slug}`} />
+        <ShareButtons
+          title={c.title === lesson.title ? lesson.title : `${c.title} — ${lesson.title}`}
+          description={lesson.subtitle}
+          path={`/lectures/${course}/${slug}`}
+        />
       </PageHeader>
 
       {course === "miniapp-crm" && slug === "lesson-01" && (

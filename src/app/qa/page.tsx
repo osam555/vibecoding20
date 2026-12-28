@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title,
     description,
     path: "/qa",
-    image: { url: "/share/course-qa-lossless-how-to-listen.svg", width: 1200, height: 630 },
+    image: { url: "/share/course-qa-lossless-how-to-listen.jpg", width: 1200, height: 630 },
   }),
 };
 
