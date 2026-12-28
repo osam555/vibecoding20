@@ -52,7 +52,7 @@ part: 2부 · 대충영어
         <tr>
           <th scope="row"><span class="price-format">AAC</span></th>
           <td>손실 압축</td>
-          <td>약 3~6MB</td>
+          <td>약 3~7MB</td>
           <td><strong>700원 / $1.29</strong><span class="price-sub">벅스 / iTunes Store</span></td>
           <td>유튜브·인스타·스마트폰 기본 녹음</td>
         </tr>
@@ -146,19 +146,19 @@ part: 2부 · 대충영어
 
 <figure class="slide-figure">
   <a class="slide-zoom" href="/images/jaksim-special/jaksim-pillar-02b-english-cases-16x9.png" target="_blank" rel="noopener noreferrer" data-caption="02 대충영어 (2/2) — 기록으로 남은 세 사람의 변화" title="클릭하면 크게 볼 수 있습니다">
-    <img src="/images/jaksim-special/jaksim-pillar-02b-english-cases-16x9.png" alt="기록으로 남은 세 사람의 변화 — 신경과 전문의 신동선: 한 달, 주토피아 이해도 30~40% → 60~70%. 60대 중반 영포자 사장님: 30일, 청각나이 70대 → 20대, 신데렐라 15% → 45%, TV 볼륨 20 → 7. 21세 수강생: 5일, 청각나이 21세 → 16세, 가청 주파수 17,600Hz → 19,100Hz" width="1920" height="1080" loading="lazy" />
+    <img src="/images/jaksim-special/jaksim-pillar-02b-english-cases-16x9.png" alt="기록으로 남은 세 사람의 변화 — 신경과 전문의 신동선: 한 달, 주토피아 이해도 30~40% → 60~70%. 실제 60대 영포자 사장님: 초기 청각나이 70대 → 한 달 후 40대(개인차 있음), 신데렐라 15% → 45%, TV 볼륨 20 → 7. 21세 수강생: 5일, 청각나이 21세 → 16세, 가청 주파수 17,600Hz → 19,100Hz" width="1920" height="1080" loading="lazy" />
   </a>
-  <figcaption><span class="slide-badge">발표 슬라이드 02 · (2/2)</span> 신동선 신경과 전문의 · 60대 중반 영포자 사장님 · 21세 수강생 <span class="slide-zoom-hint">🔍 클릭해서 크게 보기</span></figcaption>
+  <figcaption><span class="slide-badge">발표 슬라이드 02 · (2/2)</span> 신동선 신경과 전문의 · 실제 60대 사장님 · 21세 수강생 <span class="slide-zoom-hint">🔍 클릭해서 크게 보기</span></figcaption>
 </figure>
 
 | 사례 | 기간 · 기록 | 변화 |
 |---|---|---|
 | **신동선 신경과 전문의** | 한 달 · 2017년 11월 본인 후기 | 영어 애니메이션 〈주토피아〉 이해도 **30~40% → 60~70%** |
-| **60대 중반 영포자 사장님** | 30일 · 2025.12.22 1차 측정 | 청각나이 **70대 → 20대** · 〈신데렐라〉 영어 듣기 **15% → 45%** · TV 볼륨 **20(최대) → 7** |
+| **실제 60대 영포자 사장님** | 한 달 · 2025.12.22 1차 측정 | 초기 청각나이 **70대 → 한 달 후 40대** · 〈신데렐라〉 영어 듣기 **15% → 45%** · TV 볼륨 **20(최대) → 7** |
 | **21세 수강생** | 5일 · 2026.12.10~15 앱 화면 | 청각나이 **21세 → 16세** · 가청 주파수 **17,600Hz → 19,100Hz** |
 
 - 신동선 신경과 전문의 — 출근길 20분 영어·한글 속청 훈련, 《대충영어》 책 추천사
-- 60대 중반 영포자 사장님 — 《영어듣기 대충영어》 서문에 실린 이야기
+- 실제 60대 영포자 사장님 — 《영어듣기 대충영어》 서문에 실린 이야기 (초기 청각나이 70대 → 한 달 후 40대, 개인차 있음)
 - 21세 수강생 — 이름은 가림, 본인의 청각회춘 앱 자가 측정 화면
 
 ※ 세 분이 각자 스스로 잰 기록이며 개인차가 있습니다. 청각나이는 앱의 자가 측정값이고 진단이 아닙니다.
@@ -179,3 +179,5 @@ part: 2부 · 대충영어
 - [ ] 같은 문장 전/후 차이를 직접 들었다
 - [ ] 50% 룰 — 절반쯤 들리는 속도가 훈련 속도임을 이해했다
 - [ ] 미국 5주 · 일본 4주 · 대충영어 2~3주 비교와 세 사람의 기록을 확인했다
+
+<div data-widget="jaksim-cta"></div>

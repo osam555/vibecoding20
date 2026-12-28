@@ -125,6 +125,13 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
             <div className="text-xs text-muted">다음 강의 →</div>
             <div className="mt-1 font-bold">{next.number}강 {next.title}</div>
           </Link>
+        ) : c.track === "qa" || course === "jaksim-special" ? (
+          <Link
+            href="/lectures/jaksim-special/lesson-04"
+            className="rounded-xl bg-accent p-4 text-right font-bold text-white transition hover:opacity-90"
+          >
+            작심 3개월 과정 안내·신청 →
+          </Link>
         ) : (
           <Link href="/lectures" className="rounded-xl bg-accent p-4 text-right font-bold text-white transition hover:opacity-90">
             🎉 완주! 다른 과정 보기

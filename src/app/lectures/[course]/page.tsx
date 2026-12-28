@@ -19,8 +19,17 @@ import { courseShareImage, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/seo";
 import { KeywordChips } from "@/components/KeywordChips";
+import { JaksimCta } from "@/components/JaksimCta";
 
 type Params = { course: string };
+
+/** 60분 미만 강좌가 "약 0시간"으로 보이지 않도록 분 단위까지 표시한다. */
+function durationLabel(minutes: number): string {
+  if (minutes < 60) return `약 ${minutes}분`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `약 ${hours}시간` : `약 ${hours}시간 ${rest}분`;
+}
 
 export function generateStaticParams(): Params[] {
   return COURSES.map((c) => ({ course: c.slug }));
@@ -171,7 +180,8 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <p className="mt-2 text-lg text-muted">{c.tagline}</p>
         <p className="mt-4 max-w-2xl leading-relaxed">{c.description}</p>
         <p className="mt-3 text-sm text-muted">
-          총 {lessons.length}강 · 약 {Math.round(total / 60)}시간 · 순서대로 하루 한 강씩
+          총 {lessons.length}강 · {durationLabel(total)}
+          {lessons.length > 1 ? " · 순서대로 하루 한 강씩" : ""}
         </p>
         <dl className="mt-6 grid gap-3 text-base sm:grid-cols-3">
           <div className="rounded-xl border border-line bg-card p-4">
@@ -350,24 +360,34 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       )}
 
       {c.keywords && <KeywordChips keywords={c.keywords} />}
-      {c.track === "qa" && (
-        <section className="mt-12 border-t border-line pt-10">
-          <h2 className="text-xl font-black tracking-tight">관련 질의응답</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {COURSES.filter((o) => o.track === "qa" && o.slug !== c.slug).slice(0, 4).map((o) => (
-              <li key={o.slug}>
-                <Link href={`/lectures/${o.slug}`} className="block rounded-xl border border-line bg-card p-4 font-bold leading-snug transition hover:border-accent hover:text-accent">
-                  {o.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 flex flex-wrap gap-4">
-            <Link href="/qa" className="font-bold text-accent hover:underline">질의응답 코너 전체 보기 →</Link>
-            <Link href="/lectures/jaksim-special" className="font-bold text-accent hover:underline">작심 특강 강좌로 돌아가기 →</Link>
-          </p>
-        </section>
-      )}
+      {c.track === "qa" && (() => {
+        const related =
+          c.related ??
+          COURSES.filter((o) => o.track === "qa" && o.slug !== c.slug)
+            .slice(0, 4)
+            .map((o) => ({ href: `/lectures/${o.slug}`, title: o.title }));
+        return (
+          <section className="mt-12 border-t border-line pt-10">
+            <h2 className="text-xl font-black tracking-tight">{c.relatedTitle ?? "관련 질의응답"}</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {related.map((o) => (
+                <li key={o.href}>
+                  <Link href={o.href} className="block rounded-xl border border-line bg-card p-4 font-bold leading-snug transition hover:border-accent hover:text-accent">
+                    {o.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 flex flex-wrap gap-4">
+              <Link href="/qa" className="font-bold text-accent hover:underline">질의응답 코너 전체 보기 →</Link>
+              <Link href="/lectures/jaksim-special" className="font-bold text-accent hover:underline">작심 특강 강좌로 돌아가기 →</Link>
+            </p>
+          </section>
+        );
+      })()}
+
+      {/* 2027 대충영어 작심 3개월 과정 CTA — 질의응답 7편·작심 특강 공통 */}
+      {(c.track === "qa" || course === "jaksim-special") && <JaksimCta />}
 
       {/* Course CTA — 2027 대충영어 작심 3개월 과정 */}
       {(course === "kakao-5years-story" || course === "miniapp-crm") && (
