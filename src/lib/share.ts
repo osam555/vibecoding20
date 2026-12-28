@@ -32,6 +32,13 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "kakao-5years-story": { url: "/images/lectures/kakao-5years-story-og-1280x720.jpg", width: 1280, height: 720 },
   "pickle-100x": { url: "/images/lectures/pickle-100x-og-1280x720.jpg", width: 1280, height: 720 },
   "landing-page": homeCard("landing"),
+  "qa-speed-feels-different": { url: "/share/course-qa-speed-feels-different.svg", ...WIDE },
+  "qa-daechung-5steps": { url: "/share/course-qa-daechung-5steps.svg", ...WIDE },
+  "qa-hearing-age-measurement": { url: "/share/course-qa-hearing-age-measurement.svg", ...WIDE },
+  "qa-app-wav-ai-tts": { url: "/share/course-qa-app-wav-ai-tts.svg", ...WIDE },
+  "qa-lossless-how-to-listen": { url: "/share/course-qa-lossless-how-to-listen.svg", ...WIDE },
+  "qa-subtitle-on-off": { url: "/share/course-qa-subtitle-on-off.svg", ...WIDE },
+  "qa-site-stuck-community": { url: "/share/course-qa-site-stuck-community.svg", ...WIDE },
   "jaksim-special": {
     url: "/images/jaksim-special/jaksim-3pillars-poster-simple-16x9.png",
     width: 1920,

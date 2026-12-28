@@ -53,6 +53,22 @@ const FEATURED_SLUGS = [
   "landing-page",
 ] as const;
 
+const EVIDENCE_CARDS = [
+  { badge: "홈페이지", label: "대충영어 brain-hz.com", desc: "영어듣기 대충영어 공식 홈페이지", src: "https://brain-hz.com/images/jaksim-sound-pollution-16x9.png", href: "https://brain-hz.com/" },
+  { badge: "홈페이지", label: "알리랑 allirang.com", desc: "매일 쓰는 말의 속을 알아내는 앱 — 한자 한 글자로 낱말 열 개가 열리고 속청으로 듣습니다", src: "/images/evidence/site-allirang.svg", href: "https://allirang.com/" },
+  { badge: "홈페이지", label: "대충 코딩 스쿨", desc: "지금 보고 있는 이 사이트 — 바이브코딩 강좌", src: "/images/evidence/site-codingschool.svg", href: "/lectures" },
+  { badge: "앱", label: "영어듣기 대충영어", desc: "BrainHz 속청 — 한글속청과 4배속 쉐도잉", src: "/images/evidence/app-daechung.svg", href: "https://brain-hz.com/apps/daechung" },
+  { badge: "앱", label: "청각회춘", desc: "청각나이 측정과 고주파 훈련", src: "/images/evidence/app-hearing.svg", href: "https://brain-hz.com/apps/hearing" },
+  { badge: "앱", label: "속청성경", desc: "한·영·중 성경 듣기 훈련", src: "/images/evidence/app-bible.svg", href: "https://brain-hz.com/apps/bible" },
+  { badge: "앱", label: "마마토크", desc: "무손실 원음 태교음악과 영어동화", src: "/images/evidence/app-mamatalk.svg", href: "https://brain-hz.com/apps/mamatalk" },
+  { badge: "앱", label: "Speed Korean", desc: "외국인을 위한 한국어 속청 앱", src: "/images/evidence/app-korean.svg", href: "https://brain-hz.com/apps/korean" },
+  { badge: "책", label: "《대충영어》", desc: "오승종(오쌤)의 책", src: "https://brain-hz.com/images/book-cover-daechung.png", href: "https://brain-hz.com/books/daechung" },
+  { badge: "책", label: "《영어듣기 대충영어》", desc: "오승종(오쌤)의 책", src: "https://brain-hz.com/images/book-cover-english-listening.jpg", href: "https://brain-hz.com/books/english-listening" },
+  { badge: "책", label: "《웨이브 속청 30일의 기적》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-wave.svg", href: "https://brain-hz.com/books" },
+  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ①》", desc: "오승종(오쌤)의 책", src: "https://brain-hz.com/images/book-cover-kbeauty-1.jpg", href: "https://brain-hz.com/books" },
+  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ②》", desc: "오승종(오쌤)의 책", src: "https://brain-hz.com/images/book-cover-kbeauty-2.jpg", href: "https://brain-hz.com/books" },
+] as const;
+
 export default function Home() {
   // 첫화면 「이런 걸 만듭니다」는 샘플 이미지가 아니라 실제 구축사례 썸네일을
   // 가로(16:9) 카드로 만들어 옆으로 자동 슬라이딩한다. 구축사례 7건에 실제 운영
@@ -246,6 +262,42 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 증거 섹션 — 대표 본인의 홈페이지·앱·책 */}
+      <section id="evidence" className="mx-auto max-w-6xl px-4 pt-12">
+        <h2 className="text-center text-2xl font-black tracking-tight sm:text-3xl">제가 직접 만든 홈페이지·앱·책입니다</h2>
+        <p className="mt-2 text-center text-muted">코딩을 몰라도 내 홈페이지와 내 앱을 만든다는 말의 증거입니다. 카드를 누르면 해당 페이지로 이동합니다.</p>
+        <div className="hero-showcase mt-8 pb-4" data-evidence-slider="landscape">
+          <div className="hero-showcase-viewport">
+            <div className="hero-showcase-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="hero-showcase-set" aria-hidden={copy === 1 || undefined}>
+                  {EVIDENCE_CARDS.map(({ badge, label, desc, src, href }) => (
+                    <a
+                      key={`${copy}-${href}-${label}`}
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="hero-showcase-card group"
+                      tabIndex={copy === 1 ? -1 : undefined}
+                    >
+                      <span className="hero-showcase-thumb">
+                        <Image src={src} alt={copy === 0 ? `${label} 썸네일` : ""} width={640} height={360} className="hero-showcase-img" />
+                      </span>
+                      <span className="hero-showcase-label">
+                        <span className="mr-2 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-black text-accent">{badge}</span>
+                        {label}
+                        <span aria-hidden="true"> ↗</span>
+                        <span className="mt-1 block text-sm font-normal text-muted">{desc}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

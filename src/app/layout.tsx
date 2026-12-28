@@ -123,6 +123,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <HeaderStats />
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <form action="/search" method="get" className="hidden items-center lg:flex" role="search">
+                <label className="sr-only" htmlFor="header-search">사이트 검색</label>
+                <input id="header-search" name="q" type="search" placeholder="검색 — 무손실, 소리영작" className="h-10 w-44 rounded-full border border-line bg-card px-4 text-sm outline-none focus:border-accent" />
+              </form>
+              <Link href="/search" aria-label="사이트 검색" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-card px-3 text-sm font-black text-muted transition hover:border-accent hover:text-accent lg:hidden">
+                검색
+              </Link>
               <NavLinks />
               <ThemeToggle />
               <MobileNav />

@@ -5,6 +5,8 @@ import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
+import { matchesQuery, RECOMMENDED_KEYWORDS } from "@/lib/search";
+import { KeywordChips } from "@/components/KeywordChips";
 
 const title = "바이브코딩 강좌";
 const description =
@@ -74,6 +76,12 @@ const TABS = [
     label: "바이브코딩",
     description:
       "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '네이버 블로그·SNS' 강좌 중 내 채널에 맞는 것부터.",
+  },
+  {
+    id: "qa",
+    label: "질의응답",
+    description:
+      "특강에서 실제로 나온 질문과 답변입니다. 앞으로 계속 쌓이는 코너입니다. 무손실 음원, 대충영어 5단계, 청각나이 측정 같은 질문을 하나씩 강좌로 정리했습니다.",
   },
   {
     id: "video",
@@ -169,7 +177,9 @@ export default async function LecturesPage({
   const query = (q ?? "").trim().toLowerCase();
   const beginnerOnly = beginner === "1";
   const activeTab: TabId =
-    tab === "shorts-programs"
+    tab === "qa"
+      ? "qa"
+      : tab === "shorts-programs"
       ? "shorts-programs"
       : tab === "kakao"
         ? "kakao"
@@ -203,10 +213,14 @@ export default async function LecturesPage({
       !inTrack(c, "pickle-muse") &&
       !inTrack(c, "shorts-programs") &&
       !inTrack(c, "kakao") &&
-      !inTrack(c, "video"),
+      !inTrack(c, "video") &&
+      !inTrack(c, "qa"),
   );
+  const qaCourses = COURSES.filter((c) => inTrack(c, "qa"));
   const tabCourses =
-    activeTab === "pickle-muse"
+    activeTab === "qa"
+      ? qaCourses
+      : activeTab === "pickle-muse"
       ? pickleMuseCourses
       : activeTab === "shorts-programs"
         ? shortsProgramCourses
@@ -221,16 +235,13 @@ export default async function LecturesPage({
     kakao: kakaoCourses.length,
     vibe: vibeCourses.length,
     video: videoCourses.length,
+    qa: qaCourses.length,
   };
 
   const isBeginner = (c: Course) =>
     /왕초보|완전 초보|초보|입문/.test(c.level);
   const searched = query
-    ? COURSES.filter((c) =>
-        `${c.title} ${c.tagline} ${c.description} ${c.level}`
-          .toLowerCase()
-          .includes(query),
-      )
+    ? COURSES.filter((c) => matchesQuery(`${c.title} ${c.tagline} ${c.description} ${c.level} ${(c.keywords ?? []).join(" ")} ${(c.highlights ?? []).join(" ")}`, query))
     : tabCourses;
   const courses = beginnerOnly ? searched.filter(isBeginner) : searched;
 
@@ -285,6 +296,7 @@ export default async function LecturesPage({
           왕초보만 보기
         </Link>
       </form>
+      <div className="mb-5"><KeywordChips keywords={RECOMMENDED_KEYWORDS} title="인기·추천 키워드" /></div>
       {(query || beginnerOnly) && (
         <p className="mb-5 text-base font-bold" role="status">
           {query ? `“${q}” 검색 결과 ` : "왕초보 강좌 "}

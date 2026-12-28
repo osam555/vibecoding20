@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixed: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/lectures`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/qa`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/jaksim`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/homepage`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/shorts-programs`, changeFrequency: "weekly", priority: 0.8 },
