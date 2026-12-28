@@ -3,6 +3,7 @@ import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { HearingFrequencyTest } from "@/components/HearingFrequencyTest";
+import { JaksimCta } from "@/components/JaksimCta";
 
 type PromptSeqMap = Record<string, number>;
 
@@ -55,6 +56,9 @@ const COMPONENTS: Components = {
     void node; // react-markdown 내부 노드 — DOM으로 넘기지 않는다.
     if ((props as Record<string, unknown>)["data-widget"] === "hearing-frequency-test") {
       return <HearingFrequencyTest />;
+    }
+    if ((props as Record<string, unknown>)["data-widget"] === "jaksim-cta") {
+      return <JaksimCta />;
     }
     return <div {...props}>{children}</div>;
   },

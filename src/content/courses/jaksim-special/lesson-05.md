@@ -15,11 +15,11 @@ part: 5부 · 질문·답변
 
 ## 질문 7개 목차
 
-1. [같은 배속인데 음원마다 체감 속도가 다른 이유는 무엇인가요?](/lectures/qa-speed-feels-different) — 음질 차이와 화자마다 다른 1배속 기준이 겹치기 때문입니다.
+1. [같은 배속인데 음원마다 체감 속도가 다른 이유는 무엇인가요?](/lectures/qa-speed-feels-different) — MP3와 WAV의 차이는 속도 차이가 아니라 음질 차이이며, 3·4배속에서 더 분명해집니다.
 2. [대충영어 5단계 학습법 — 말하기 훈련은 어떻게 하나요?](/lectures/qa-daechung-5steps) — 속청→섀도잉→낭독→소리영작→1분 스피치, 소리영작이 핵심입니다.
 3. [청각나이 측정은 언제부터 했나요? 2주간 3번 측정 기록법](/lectures/qa-hearing-age-measurement) — 예전에는 측정이 없었고, 지금은 2주간 3번 같은 조건으로 재서 비교합니다.
 4. [앱 음원은 WAV인가요? AI 음성도 WAV로 만들 수 있나요?](/lectures/qa-app-wav-ai-tts) — 자막과 소리만 나오는 콘텐츠는 대부분 WAV, 약 90%가 24비트입니다.
-5. [무손실 음원 듣는 방법과 장비 — DAC 동글·하이레졸루션 이어폰·JBL Charge 6](/lectures/qa-lossless-how-to-listen) — 음원→기기→DAC→이어폰 네 단계, 실제 제품·가격표는 이 강좌 한곳에 있습니다.
+5. [무손실 음원 듣는 방법과 장비 — 이어폰·책상용 스피커·휴대용 스피커](/lectures/qa-lossless-how-to-listen) — 음원→기기→DAC→이어폰·스피커, 실제 제품·가격표는 이 강좌 한곳에 있습니다.
 6. [속청할 때 자막을 보고 들을까요, 안 보고 들을까요?](/lectures/qa-subtitle-on-off) — 절반 이상 들리면 자막 없이, 안 들리면 자막 보며 듣습니다.
 7. [속청 사이트 제작이 막혔을 때 어떻게 하나요? 단톡방에 올려 함께 보기](/lectures/qa-site-stuck-community) — 개인적으로 보내지 말고 단톡방에 영상을 올려 피드백을 받으세요.
 
@@ -30,3 +30,5 @@ part: 5부 · 질문·답변
 - [질의응답 코너 전체 보기](/qa)
 - 과정 안내: [4강 작심 3개월 과정 안내와 신청](/lectures/jaksim-special/lesson-04)
 - 신청: https://brain-hz.com/jaksim
+
+<div data-widget="jaksim-cta"></div>

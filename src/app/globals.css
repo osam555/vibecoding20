@@ -955,6 +955,93 @@ html[data-os="mac"] [data-os-block="windows"] {
   }
 }
 
+/* ── 2027 대충영어 작심 3개월 과정 CTA (질의응답 7편 본문·강좌 페이지 공통) ── */
+.jaksim-cta {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.4rem 1.5rem 1.35rem;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  background: var(--accent-soft);
+  box-shadow: 0 12px 28px rgba(47, 143, 91, 0.14);
+}
+.jaksim-cta-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 0.22rem 0.75rem;
+}
+.jaksim-cta p.jaksim-cta-title {
+  margin: 0.7rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.jaksim-cta ul.jaksim-cta-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.jaksim-cta .jaksim-cta-list li {
+  margin: 0;
+  padding-left: 0;
+}
+.jaksim-cta .jaksim-cta-links {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+.jaksim-cta .jaksim-cta-links a {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.jaksim-cta .jaksim-cta-links a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+.jaksim-cta .jaksim-cta-links a.jaksim-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.65rem 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.jaksim-cta .jaksim-cta-links a.jaksim-cta-primary:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+@media (max-width: 640px) {
+  .jaksim-cta {
+    padding: 1.1rem 1rem 1.05rem;
+    border-radius: 14px;
+  }
+  .jaksim-cta p.jaksim-cta-title {
+    font-size: 1.15rem;
+  }
+  .jaksim-cta ul.jaksim-cta-list {
+    font-size: 0.9rem;
+  }
+}
+
 /* ── 가청주파수 간편 테스트 (8,000~13,000Hz · 1,000Hz 간격 6단계) ── */
 .hearing-test {
   margin: 1.25rem 0 1.75rem;
