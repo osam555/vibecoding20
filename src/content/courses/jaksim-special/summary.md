@@ -53,7 +53,7 @@ updated: '2026-12-28'
 - 특강 홍보 영상: https://youtube.com/shorts/VpXI-tApdHQ
 - 1화 전체 요약 롱폼: https://www.youtube.com/watch?v=T2uH4gBRM78
 
-<div class="tip-box"><div class="tip-box-title">🎤 특강 진행 순서 (60분) — 다시보기 길잡이</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>0~5분</strong> 훅 — 이 소리, 어디까지 들리세요?</li><li><strong>5~20분</strong> 1강 청각회춘 — 맛보기 직접 체험</li><li><strong>20~35분</strong> 2강 대충영어 — 한 문장 전/후 체험</li><li><strong>35~50분</strong> 3강 AI 자동화 — 실제 사례 시연</li><li><strong>50~55분</strong> 4강 과정 안내·신청</li><li><strong>55~60분</strong> 5강 특강 질문·답변 — 무손실 음원과 말하기 훈련</li></ol></div>
+<div class="tip-box"><div class="tip-box-title">🎤 특강 실제 진행 순서 (86분 녹화 기준) — 다시보기 길잡이</div><ol style="margin:0;padding-left:1.2rem;line-height:1.9"><li><strong>0:00~4:43</strong> 홍보 영상·AI 영상 제작 소개, 청각회춘 원리와 청각나이 맛보기</li><li><strong>4:43~15:20</strong> 소리오염·음질, MP3 vs WAV 배속 시연</li><li><strong>15:20~30:11</strong> 대충영어 원리·사례, 앱 소개, 말하기 5단계</li><li><strong>30:11~46:11</strong> 앱 실제 시연, 한국어 속청 콘텐츠</li><li><strong>46:11~63:12</strong> AI 자동화 — 홈페이지·카톡 자동화 사례, 에이전트 협업과 과정 구조</li><li><strong>63:12~86:13</strong> 과정 맥락, 음질·장비 질문·답변, 마무리와 잔류 Q&amp;A</li></ol></div>
 
 ## 핵심 한 줄
 
