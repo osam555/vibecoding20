@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="1. 이어폰 — 타입C 기본">
+<rect width="1200" height="675" fill="#f4f8f5"/>
+<rect x="24" y="24" width="1152" height="627" rx="28" fill="#ffffff" stroke="#cfe3d6" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="46" font-weight="800" fill="#173d28">1. 이어폰 — 타입C 기본</text>
+<text x="600" y="140" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" fill="#4a6355">구매 전 내 휴대폰 단자부터 확인하세요</text>
+<rect x="80" y="210" width="330" height="240" rx="20" fill="#e8f4ec" stroke="#2f8f5b" stroke-width="3"/>
+<text x="245" y="292" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="33" font-weight="800" fill="#173d28">갤럭시 · 아이폰 15 이후</text>
+<text x="245" y="348" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">타입C 이어폰 직결</text>
+<text x="245" y="396" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">또는 DAC 동글 + 3.5mm</text>
+<line x1="416" y1="330" x2="429" y2="330" stroke="#2f8f5b" stroke-width="7" stroke-linecap="round"/><polygon points="429,330 411,319 411,341" fill="#2f8f5b"/>
+<rect x="435" y="210" width="330" height="240" rx="20" fill="#e8f4ec" stroke="#2f8f5b" stroke-width="3"/>
+<text x="600" y="292" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="33" font-weight="800" fill="#173d28">아이폰 14 이전</text>
+<text x="600" y="348" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">라이트닝 DAC 동글</text>
+<text x="600" y="396" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">타입C 제품은 그대로 못 씀</text>
+<line x1="771" y1="330" x2="784" y2="330" stroke="#2f8f5b" stroke-width="7" stroke-linecap="round"/><polygon points="784,330 766,319 766,341" fill="#2f8f5b"/>
+<rect x="790" y="210" width="330" height="240" rx="20" fill="#e8f4ec" stroke="#2f8f5b" stroke-width="3"/>
+<text x="955" y="292" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="33" font-weight="800" fill="#173d28">고르는 기준</text>
+<text x="955" y="348" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">Hi-Res Audio 인증</text>
+<text x="955" y="396" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="27" font-weight="600" fill="#33503f">24비트 재생 지원 표기</text>
+<text x="600" y="545" text-anchor="middle" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="28" font-weight="700" fill="#173d28">블루투스가 아니라 유선 연결이 기본입니다</text>
+</svg>
