@@ -72,6 +72,8 @@ Claude Code에게 안내받거나 직접:
    - `message` (text)
    - `status` (text, default: 'pending')
 
+> **주의** — 예약에는 이름과 전화번호가 들어갑니다. **RLS(행 수준 보안)를 끈 채로 두지 마세요.** 끄면 홈페이지에 있는 공개용 키만으로 남의 예약을 볼 수 있습니다. 클릭으로 만들었다면 RLS를 켜 두고, 아래 SQL 방식에서 정책 부분만 받아 실행하세요.
+
 ### SQL 방식 (Claude Code로)
 
 <div class="prompt-box not-prose" data-prompt="17-1" data-level="advanced">
@@ -80,7 +82,9 @@ Claude Code에게 안내받거나 직접:
 
 Supabase SQL Editor에서 실행할 예약 테이블 SQL을 작성해줘.
 컬럼: id, name, phone, date, time, party_size, message, status(pending/confirmed/cancelled), created_at
-status는 enum 타입으로, RLS(Row Level Security)는 일단 비활성화.
+status는 enum 타입, 기본값은 pending.
+RLS(Row Level Security)를 켜고, 방문자는 status가 pending인 예약을 insert만 할 수 있게 해줘.
+조회(select)·수정(update)·삭제(delete)는 아직 아무에게도 열지 마.
 
 </div>
 </div>
@@ -131,6 +135,7 @@ Supabase Anon Key: [Settings → API에서 복사]
 <div class="prompt-box-body">
 
 contact.html의 예약 폼을 Supabase reservations 테이블에 저장되게 수정해줘.
+방문자는 insert만 할 수 있으니, 저장한 뒤 그 행을 다시 조회(select)하지 마.
 저장 성공하면 "예약이 접수됐습니다. 확인 후 연락드리겠습니다." 표시.
 실패하면 "잠시 후 다시 시도해주세요." 표시.
 
@@ -166,20 +171,22 @@ Resend나 Supabase 내장 이메일을 써.
 
 ## 6. Claude Code MCP로 Supabase 연동
 
-Supabase 공식 MCP 서버를 사용하면 Claude Code가 Supabase를 직접 다룹니다.
+Supabase 공식 MCP 서버를 사용하면 Claude Code가 Supabase를 직접 다룹니다. 비밀 키 없이 **브라우저 로그인**으로 연결합니다.
+
+> **주의** — **`service_role` 키를 대화창에 붙여 넣지 마세요.** RLS를 무시하고 모든 데이터를 읽고 지울 수 있는 키입니다. 이미 붙여 넣은 적이 있다면 Supabase의 API 키 설정에서 새 키로 바꾸세요.
 
 <div class="prompt-box not-prose" data-prompt="17-5" data-level="advanced">
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 17-5</span><span class="prompt-level prompt-level-advanced">🔴 고급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-Supabase MCP 서버를 Claude Code에 추가해줘.
-프로젝트 URL: [내 Supabase URL]
-Service Role Key: [Settings → API → service_role 키]
+Supabase 공식 MCP 서버를 이 프로젝트에 추가해줘.
+주소: https://mcp.supabase.com/mcp?project_ref=[내 프로젝트 ID]&read_only=true
+읽기 전용으로 연결하고, 로그인은 내가 브라우저에서 직접 할게. 비밀 키는 묻지 마.
 
 </div>
 </div>
 
-설정 후:
+추가한 뒤 Claude Code에서 `/mcp`를 열어 Supabase에 로그인합니다. 설정 후:
 
 <div class="prompt-box not-prose" data-prompt="17-6" data-level="beginner">
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 17-6</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
@@ -201,18 +208,25 @@ status가 pending인 예약이 5건 이상이면 나에게 알려줘.
 
 ---
 
-## 7. Row Level Security (RLS) 설정
+## 7. Row Level Security (RLS) 점검과 관리자 권한
 
-데이터를 외부에 노출하지 않으려면 RLS를 켭니다.
+RLS는 2번에서 이미 켰습니다. 여기서는 제대로 막혔는지 점검하고, 관리자 한 사람에게만 조회·수정을 엽니다.
+
+1. Supabase **Auth → Users → Add user**로 관리자 이메일 계정을 만듭니다.
+2. 만들어진 계정의 **User UID**를 복사합니다. UID는 비밀번호가 아닙니다.
+
+카카오 로그인 회원도 "로그인한 사용자"입니다. 그래서 "로그인하면 조회 가능"이 아니라 **관리자 UID 한 명만** 허용해야 합니다.
 
 <div class="prompt-box not-prose" data-prompt="17-8" data-level="advanced">
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 17-8</span><span class="prompt-level prompt-level-advanced">🔴 고급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-Supabase에서 reservations 테이블에 RLS를 설정해줘.
-- 예약 삽입(insert): 누구나 가능 (로그인 없이 예약 폼 제출)
-- 예약 조회(select): 관리자(service_role)만 가능
-- 예약 수정(update): 관리자만 가능
+reservations 테이블의 RLS를 점검하고 관리자 정책 SQL을 만들어줘.
+- RLS가 켜져 있는지 확인
+- 예약 삽입(insert): 누구나 가능, 단 status는 pending만
+- 예약 조회(select)·수정(update): 관리자 UID [관리자 User UID] 한 명만 가능
+- 삭제(delete): 아무에게도 열지 않기
+적용한 뒤, 로그인하지 않은 상태와 일반 회원으로 조회가 막히는지 확인하는 방법도 알려줘.
 
 </div>
 </div>
@@ -226,6 +240,7 @@ Supabase에서 reservations 테이블에 RLS를 설정해줘.
 - [ ] reservations 테이블이 있고 Studio에서 데이터가 보인다
 - [ ] 카카오 로그인이 홈페이지에서 동작한다
 - [ ] 예약 폼 제출 → Supabase에 저장 → Studio에서 확인된다
+- [ ] 로그인하지 않은 상태와 카카오 로그인 상태에서 예약 목록이 조회되지 않는다
 - [ ] (선택) 새 예약 이메일 알림이 온다
 - [ ] (선택) Supabase MCP를 Claude Code에 연결했다
 :::

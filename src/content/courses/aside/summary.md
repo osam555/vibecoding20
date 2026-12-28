@@ -68,7 +68,7 @@ Claude Code 앱의 **Aside 브라우저**와 연결 도구(MCP)로, 내 가게·
 - `sns-rules.md` 규칙 파일과 1주~한 달 콘텐츠 캘린더
 - 네이버 에디터에 **임시저장**된 블로그 글과 `blog-drafts/` 초안
 - 유튜브 제목 3안·설명·썸네일, 비공개로 올려 본 영상(영상이 있다면)
-- `.agents/skills/` 안의 스킬 파일, `videos/*.mp4` 영상
+- `.claude/skills/` 안의 스킬 파일, `videos/*.mp4` 영상
 
 ## 준비물
 

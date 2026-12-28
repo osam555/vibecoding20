@@ -60,13 +60,18 @@ TODO.md의 "새로고침해도 남기" 조각이 끝났습니다. (개발자 도
 | name | text | 메뉴 이름 |
 | ingredients | text | 재료 (쉼표 구분) |
 
-4. **Settings → API** 에서 `Project URL`과 `anon public` 키를 복사해둡니다.
+4. 테이블을 만들 때 **Enable Row Level Security(RLS)** 는 **켠 채로** 둡니다.
+5. **Settings → API** 에서 `Project URL`과 `anon public` 키를 복사해둡니다.
+
+> **주의** — **RLS(행 수준 보안)를 끄지 마세요.** `anon public` 키는 브라우저에 그대로 보이는 공개용 키입니다. RLS를 끄면 이 키를 본 사람이 테이블을 읽고, 고치고, 지울 수 있습니다.
+
+RLS를 켜면 허용한 일만 됩니다. 아직 로그인이 없으니 **연습용으로 저장과 보기만** 엽니다. 아래 요청으로 받은 SQL을 Supabase **SQL Editor**에 붙여넣고 **Run**을 누르세요.
 
 <div class="prompt-box not-prose" data-prompt="12-2" data-level="advanced">
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 12-2</span><span class="prompt-level prompt-level-advanced">🔴 고급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-**RLS(행 수준 보안)** 를 켜라는 안내가 뜹니다. 오늘은 학습용이니 테이블 만들 때 RLS를 **끄고** 시작하세요. 14강 로그인을 붙이며 다시 켭니다.
+"saved_menus 테이블에 쓸 RLS SQL을 만들어줘. RLS는 켜고, 로그인하지 않은 사용자(anon)는 insert와 select만 할 수 있게 해줘. update와 delete는 허용하지 마. 정책 이름은 practice_insert, practice_select로 해줘."
 
 </div>
 </div>
@@ -74,8 +79,11 @@ TODO.md의 "새로고침해도 남기" 조각이 끝났습니다. (개발자 도
 ::: practice
 - [ ] localStorage 저장: 재료 추가 후 새로고침해도 목록이 남아 있다
 - [ ] Supabase **Table Editor**에서 `saved_menus` 테이블과 4개 컬럼이 눈에 보인다
+- [ ] `saved_menus`의 RLS가 켜져 있고, 연습용 정책 2개(저장·보기)가 보인다
 - [ ] Settings → API에서 Project URL과 anon public 키를 복사해 메모해 뒀다
 :::
+
+> 이 연습용 정책에서는 **누구나 메뉴를 보고 추가할 수 있습니다.** 이름·전화번호 같은 개인정보는 넣지 마세요. 14강에서 로그인을 붙이며 연습용 정책을 지우고 "내 것만 보기"로 바꿉니다.
 
 ## 환경변수: 키는 코드에 적지 않습니다
 
@@ -161,6 +169,8 @@ git status
 본 과정에 꼭 필요하지 않은 심화입니다. 시간이 남거나 더 궁금할 때 해보세요.
 
 ### CRUD 나머지 채우기
+
+연습용 정책은 지우기와 고치기를 막아 둡니다. 이 부분은 **14강에서 로그인과 정책을 바꾼 뒤** 해보세요.
 
 읽기(R)와 만들기(C)가 됐으니, 지우기(D)와 고치기(U)는 조각 하나씩:
 

@@ -69,7 +69,7 @@ description: 원본 콘텐츠를 5개 채널 형식으로 변환하고 예약 �
 > 이미지: images/market.jpg
 > 예약: 금요일 오후 6시
 
-Claude Code가 `.agents/skills/sns-deploy/SKILL.md`를 읽고 전체 파이프라인을 실행합니다.
+Claude Code가 `.claude/skills/sns-deploy/SKILL.md`를 읽고 전체 파이프라인을 실행합니다.
 
 ---
 
@@ -87,7 +87,7 @@ Claude Code가 `.agents/skills/sns-deploy/SKILL.md`를 읽고 전체 파이프�
 
 ## 스킬 만드는 법
 
-> .agents/skills/[스킬이름]/SKILL.md를 만들어줘.
+> .claude/skills/[스킬이름]/SKILL.md를 만들어줘.
 > 이 스킬이 하는 일: [파이프라인 설명]
 > 입력값: [사용자가 매번 제공하는 것]
 > 실행 단계: [순서대로]

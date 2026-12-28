@@ -89,17 +89,17 @@ Supabase 대시보드 → Authentication → URL Configuration에 `http://localh
 </div>
 </div>
 
-## 따라하기 3: RLS 켜기 — 진짜 보안
+## 따라하기 3: RLS 정책 바꾸기 — 진짜 보안
 
-지금까지는 코드가 "내 것만 보여줘"라고 **부탁**하는 수준입니다. 누군가 브라우저 콘솔에서 직접 Supabase를 호출하면 남의 데이터도 보입니다. **RLS(Row Level Security)** 는 데이터베이스가 직접 "네 것만 준다"고 **강제**하는 장치입니다.
+12강의 연습용 정책은 누구나 보고 추가할 수 있습니다. 지금까지는 코드가 "내 것만 보여줘"라고 **부탁**하는 수준입니다. 누군가 브라우저 콘솔에서 직접 Supabase를 호출하면 남의 데이터도 보입니다. **RLS(Row Level Security)** 는 데이터베이스가 직접 "네 것만 준다"고 **강제**하는 장치입니다.
 
-Supabase → Table Editor → `saved_menus` → **Enable RLS**. 그리고 정책(Policy)을 추가합니다. AI에게 SQL(데이터베이스에 내리는 명령 문장)을 받아 Supabase의 **SQL Editor**에 붙여넣고 **Run**을 누르면 됩니다.
+Supabase → Table Editor → `saved_menus`에서 RLS가 켜져 있는지 확인합니다(꺼져 있으면 **Enable RLS**). 그리고 12강의 **연습용 정책을 지우고** 새 정책(Policy)을 추가합니다. 연습용 정책이 남아 있으면 새 정책을 넣어도 계속 모두에게 보입니다. AI에게 SQL(데이터베이스에 내리는 명령 문장)을 받아 Supabase의 **SQL Editor**에 붙여넣고 **Run**을 누르면 됩니다.
 
 <div class="prompt-box not-prose" data-prompt="14-3" data-level="advanced">
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 14-3</span><span class="prompt-level prompt-level-advanced">🔴 고급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-"saved_menus 테이블에 RLS 정책 SQL을 만들어줘. 로그인한 사용자가 자신의 user_id 행만 select, insert, update, delete 할 수 있게."
+"saved_menus 테이블의 RLS 정책 SQL을 만들어줘. 먼저 연습용 정책 practice_insert와 practice_select를 지우고, 로그인한 사용자가 자신의 user_id 행만 select, insert, update, delete 할 수 있게 해줘."
 
 </div>
 </div>
@@ -107,8 +107,12 @@ Supabase → Table Editor → `saved_menus` → **Enable RLS**. 그리고 정책
 결과는 대략 이런 모양입니다.
 
 ```sql
+drop policy if exists "practice_insert" on saved_menus;
+drop policy if exists "practice_select" on saved_menus;
+
 create policy "own rows" on saved_menus
-  for all using (auth.uid() = user_id)
+  for all to authenticated
+  using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 ```
 
@@ -121,7 +125,7 @@ create policy "own rows" on saved_menus
 ::: practice
 - [ ] 매직 링크로 로그인/로그아웃이 된다
 - [ ] Table Editor에서 새로 저장한 행의 `user_id` 칸에 값이 들어 있다
-- [ ] RLS를 켠 뒤, **다른 이메일**로 로그인해 `/menus`를 열면 목록이 비어 있고, 원래 계정으로 돌아오면 내 메뉴가 보인다
+- [ ] 연습용 정책을 지우고 새 정책을 넣은 뒤, **다른 이메일**로 로그인해 `/menus`를 열면 목록이 비어 있고, 원래 계정으로 돌아오면 내 메뉴가 보인다
 - [ ] 배포 주소에서도 로그인이 된다 (URL Configuration 확인)
 :::
 
