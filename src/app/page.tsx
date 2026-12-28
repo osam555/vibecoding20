@@ -61,11 +61,11 @@ const EVIDENCE_CARDS = [
   { badge: "앱", label: "속청성경", desc: "한·영·중 성경 듣기 훈련", src: "/images/evidence/app-bible.svg", href: "https://brain-hz.com/apps/bible" },
   { badge: "앱", label: "마마토크", desc: "무손실 원음 태교음악과 영어동화", src: "/images/evidence/app-mamatalk.svg", href: "https://brain-hz.com/apps/mamatalk" },
   { badge: "앱", label: "Speed Korean", desc: "외국인을 위한 한국어 속청 앱", src: "/images/evidence/app-korean.svg", href: "https://brain-hz.com/apps/korean" },
-  { badge: "책", label: "《대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-daechung.svg", href: "https://brain-hz.com/books/daechung" },
-  { badge: "책", label: "《영어듣기 대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-english-listening.svg", href: "https://brain-hz.com/books/english-listening" },
-  { badge: "책", label: "《웨이브 속청 30일의 기적》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-wave.svg", href: "https://brain-hz.com/books" },
-  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ①》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-1.svg", href: "https://brain-hz.com/books" },
-  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ②》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-2.svg", href: "https://brain-hz.com/books" },
+  { badge: "책", label: "《대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-daechung.svg", href: "https://product.kyobobook.co.kr/detail/S000218549943" },
+  { badge: "책", label: "《영어듣기 대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-english-listening.svg", href: "https://product.kyobobook.co.kr/detail/S000221034988" },
+  { badge: "책", label: "《웨이브 속청 30일의 기적》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-wave.svg", href: "https://product.kyobobook.co.kr/detail/S000220736240" },
+  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ①》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-1.svg", href: "https://product.kyobobook.co.kr/detail/S000221265539" },
+  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ②》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-2.svg", href: "https://product.kyobobook.co.kr/detail/S000221265538" },
 ] as const;
 
 export default function Home() {
