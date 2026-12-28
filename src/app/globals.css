@@ -609,8 +609,6 @@ html[data-os="mac"] [data-os-block="windows"] {
 /* ── Hero Showcase: 실제 구축사례 가로(16:9) 카드 자동 슬라이딩 ── */
 .hero-showcase-viewport {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 .hero-showcase-track {
   display: flex;
