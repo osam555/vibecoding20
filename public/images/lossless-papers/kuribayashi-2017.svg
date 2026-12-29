@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#0b2e1f"/>
-<rect x="48" y="48" width="1104" height="534" rx="36" fill="#123d2a" stroke="#2f7d52" stroke-width="3"/>
-<text x="96" y="140" font-family="sans-serif" font-size="36" font-weight="700" fill="#7ee2a8">하이레졸루션 뇌파 · 2017</text>
-<text x="96" y="280" font-family="sans-serif" font-size="76" font-weight="800" fill="#ffffff">본인은 몰라도</text>
-<text x="96" y="380" font-family="sans-serif" font-size="76" font-weight="800" fill="#ffffff">뇌는 알아챘다</text>
-<text x="96" y="480" font-family="sans-serif" font-size="38" fill="#cfe8d8">고음 살린 쪽 뇌파·편안함 높음</text>
-<path d="M96 540 Q 200 480 300 540 T 500 540 T 700 540 T 900 540 T 1100 540" fill="none" stroke="#7ee2a8" stroke-width="8" stroke-linecap="round"/>
+<rect width="1200" height="630" fill="#10243e"/>
+<rect x="40" y="40" width="1120" height="550" rx="36" fill="#ffffff" opacity="0.06" stroke="#8ec5ff" stroke-width="3"/>
+<text x="84" y="135" font-family="sans-serif" font-size="36" font-weight="700" fill="#8ec5ff">하이레졸루션 뇌파 · 2017</text>
+<text x="84" y="265" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">본인은 몰라도</text>
+<text x="84" y="360" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">뇌는 알아챘다</text>
+<text x="84" y="455" font-family="sans-serif" font-size="36" fill="#e8f2ec">고음 살린 쪽 뇌파·편안함 높음</text>
+<path d="M900 150 a120 120 0 1 1-70 210 l-10 90 h110 l5-70" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+<path d="M880 300 q35 18 70 0" fill="none" stroke="#8ec5ff" stroke-width="10" stroke-linecap="round"/>
+<path d="M820 215 h45 l18-45 30 80 22-35 h120" fill="none" stroke="#8ec5ff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="985" y="180" font-size="54" fill="#8ec5ff">♪</text><text x="1040" y="250" font-size="38" fill="#fff" opacity=".8">♪</text>
+<path d="M800 520 q150-40 300 0" fill="none" stroke="#8ec5ff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
 </svg>
