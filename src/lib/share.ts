@@ -39,6 +39,7 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "qa-hearing-age-measurement": { url: "/share/course-qa-hearing-age-measurement.jpg", ...WIDE },
   "qa-app-wav-ai-tts": { url: "/share/course-qa-app-wav-ai-tts.jpg", ...WIDE },
   "qa-lossless-how-to-listen": { url: "/share/course-qa-lossless-how-to-listen.jpg", ...WIDE },
+  "lossless-audio": { url: "/share/course-qa-lossless-how-to-listen.jpg", ...WIDE },
   "qa-subtitle-on-off": { url: "/share/course-qa-subtitle-on-off.jpg", ...WIDE },
   "qa-site-stuck-community": { url: "/share/course-qa-site-stuck-community.jpg", ...WIDE },
   "live-recording-to-course": { url: "/share/course-live-recording-to-course.jpg", ...WIDE },
