@@ -62,7 +62,7 @@ export function getAllLessons(course: string): Lesson[] {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".md") && f !== "summary.md")
+    .filter((f) => f.endsWith(".md") && f !== "summary.md" && !f.endsWith("-대본.md"))
     .map((f) => read(course, f))
     .sort((a, b) => a.number - b.number);
 }
