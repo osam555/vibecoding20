@@ -58,7 +58,7 @@ export function ShareButtons({
     <div className={compact ? "mt-3 border-t border-line pt-3" : "mt-5 rounded-2xl border border-line bg-card p-4"}>
       {!compact && <p className="mb-2.5 text-sm font-black">📣 이 항목 SNS로 소개하기</p>}
       <div className="flex flex-wrap items-center gap-1.5" aria-label={`${title} SNS 소개`}>
-        <button type="button" onClick={shareNative} className={`${btn} !border-accent !bg-accent !text-white hover:opacity-90`}>
+        <button type="button" onClick={shareNative} className={`${btn} !border-[#14532d] !bg-[#1b6b3a] !text-white hover:!bg-[#14532d]`}>
           카톡·SNS로 소개
         </button>
         <button type="button" onClick={() => copy(url, "링크 복사됨")} className={btn}>링크 복사</button>
