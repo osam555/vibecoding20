@@ -37,6 +37,8 @@ Claude Code 대화창에:
 
 Pocketbase를 내 컴퓨터에 다운로드해서 실행해줘. my-site 폴더 옆에 pb 폴더를 만들어서 거기에.
 
+[검수] 끝나면 실행 전후 화면이 어떻게 달라졌는지, 전송·결제·삭제 같은 되돌리기 어려운 동작을 임의로 하지 않았는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
+
 </div>
 </div>
 
@@ -70,6 +72,8 @@ Claude Code에게:
 Pocketbase 어드민(localhost:8090/_/)에서 menu 컬렉션을 만드는 방법을 알려줘.
 필드: name(텍스트), price(숫자), description(텍스트), image(파일), is_sold_out(체크박스), sort_order(숫자)
 
+[검수] 끝나면 답한 내용이 실제 화면·자료에 근거한 것인지, 없는 내용을 지어내지 않았는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
+
 </div>
 </div>
 
@@ -80,6 +84,8 @@ Pocketbase 어드민(localhost:8090/_/)에서 menu 컬렉션을 만드는 방법
 <div class="prompt-box-body">
 
 Pocketbase REST API를 써서 menu 컬렉션을 생성하고, 현재 index.html의 메뉴 3개를 초기 데이터로 넣어줘.
+
+[검수] 끝나면 요청한 항목이 빠짐없이 들어갔는지, 기존 내용은 그대로이고 스마트폰 화면에서도 글자·버튼이 겹치거나 잘리지 않는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>
@@ -92,6 +98,8 @@ Pocketbase REST API를 써서 menu 컬렉션을 생성하고, 현재 index.html�
 
 contact_form 컬렉션을 만들어줘.
 필드: name, phone, message, created(날짜). 누구나 쓸 수 있게 권한은 public create.
+
+[검수] 끝나면 요청한 항목이 빠짐없이 들어갔는지, 기존 내용은 그대로이고 스마트폰 화면에서도 글자·버튼이 겹치거나 잘리지 않는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>
@@ -111,6 +119,8 @@ API 주소는 http://localhost:8090 (나중에 배포 주소로 바꿀 거야).
 is_sold_out이 true인 메뉴는 "품절" 배지를 보여줘.
 sort_order 오름차순으로 정렬.
 
+[검수] 끝나면 요청한 항목이 빠짐없이 들어갔는지, 기존 내용은 그대로이고 스마트폰 화면에서도 글자·버튼이 겹치거나 잘리지 않는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
+
 </div>
 </div>
 
@@ -128,6 +138,8 @@ Pocketbase는 서버가 필요합니다. **Fly.io**의 무료 플랜이 적합�
 
 Pocketbase를 Fly.io에 배포하는 Dockerfile과 fly.toml을 만들어줘.
 앱 이름은 mycafe-pb로.
+
+[검수] 끝나면 배포된 주소를 직접 열어 새 내용이 실제로 보이는지, 옛 화면이 남아 있지 않은지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>
@@ -149,6 +161,8 @@ fly deploy
 <div class="prompt-box-body">
 
 API 주소를 환경변수로 분리해줘. 로컬은 http://localhost:8090, 배포는 https://mycafe-pb.fly.dev.
+
+[검수] 끝나면 요청한 결과가 실제로 나왔는지, 빠진 항목은 없는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>

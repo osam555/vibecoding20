@@ -79,6 +79,8 @@ Claude Code 데스크탑 앱 오른쪽 패널의 **브라우저 탭**입니다.
 지금 Aside 브라우저에서 내 Vercel 프로젝트를 보고 있어.
 Analytics 탭을 찾아서 Enable 버튼이 어디 있는지 알려줘.
 
+[검수] 끝나면 답한 내용이 실제 화면·자료에 근거한 것인지, 없는 내용을 지어내지 않았는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
+
 </div>
 </div>
 
@@ -96,6 +98,8 @@ Claude가 현재 Aside 브라우저 화면을 보고 단계를 안내합니다.
 
 Computer Use 모드로 Vercel 대시보드에서 Speed Insights를 켜줘.
 지금 Aside 브라우저에 Vercel이 열려 있어.
+
+[검수] 끝나면 요청한 결과가 실제로 나왔는지, 빠진 항목은 없는지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>
@@ -118,6 +122,8 @@ Computer Use 모드로 Vercel 대시보드에서 Speed Insights를 켜줘.
 Vercel이 아래 두 레코드를 DNS에 넣으라고 해. Aside 브라우저에서 직접 추가해줘.
 - Type: A, Name: @, Value: 76.76.21.21
 - Type: CNAME, Name: www, Value: cname.vercel-dns.com
+
+[검수] 끝나면 배포된 주소를 직접 열어 새 내용이 실제로 보이는지, 옛 화면이 남아 있지 않은지 스스로 확인하고, 안 된 곳과 확인 못 한 곳을 따로 적어줘.
 
 </div>
 </div>
