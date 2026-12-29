@@ -17,6 +17,9 @@ export function LessonCard({ lesson }: { lesson: LessonMeta }) {
           <p className="mt-2 text-xs text-muted">
             약 {lesson.minutes}분{lesson.hasOs && " · Windows/macOS"}
           </p>
+          <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white">
+            들어가기 →
+          </span>
         </div>
       </Link>
       <ShareButtons compact title={lesson.title} description={lesson.subtitle} path={href} />
