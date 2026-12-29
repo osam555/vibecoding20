@@ -128,10 +128,9 @@ export default function Home() {
                 무료 · 입문자용 · 하루 1강
               </p>
               <h1 className="text-3xl font-black leading-[1.2] tracking-tight break-keep sm:text-4xl lg:text-[3.2rem]">
-                영어 듣기부터{" "}
-                <span className="hero-text-gradient">내 홈페이지·내 앱·쇼츠</span>까지,
+                <span className="hero-text-gradient">홈페이지·쇼츠·카톡 자동화</span>,
                 <br />
-                <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
+                모두 <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 대충영어·청각회춘·속청성경·대충한국어·Speed TOPIK 등 실제 앱과 brain-hz.com을 운영하며 쌓은 방법을 그대로 나눕니다.
