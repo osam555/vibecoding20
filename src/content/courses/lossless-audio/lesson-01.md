@@ -70,6 +70,28 @@ FLAC과 ALAC은 ZIP 파일과 같습니다. 작게 포장했지만 풀면 원본
 
 그래서 음원부터 무손실로 만들고, 듣는 장비도 유선으로 맞추는 것입니다. 음원이 손실이면 아무리 좋은 이어폰을 써도 버린 소리는 돌아오지 않습니다.
 
+## 논문으로 본 무손실·하이레졸루션과 뇌
+
+손실 음원이 뇌·몸에 직접 해롭다는 의학 증거는 아직 없습니다. 다만 고음을 살린 소리와 버린 소리가 뇌파·자율신경에서 다르게 나타났다는 연구와, 차이가 없었다는 연구가 함께 있습니다. 양쪽을 같이 적습니다.
+
+### 차이가 있었다는 연구
+
+- **하이퍼소닉 효과 (Oohashi 등, Journal of Neurophysiology, 2000)**: 22kHz 이상 고음을 포함한 발리 가멜란 음악을 들을 때 후두부 알파 뇌파가 유의하게 커졌고, PET에서 뇌간·왼쪽 시상 혈류가 늘었으며, 듣는 사람은 더 pleasant하게 느꼈습니다. 고음만 따로 들려주면 효과가 없었습니다. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10848570/)
+- **하이레졸루션 뇌파 (Kuribayashi & Nittono, Frontiers in Psychology, 2017)**: 22명이 24비트·192kHz 바흐 음악(400초)을 고음 성분 유무로 나눠 들으며 시각 과제를 했습니다. 고음을 살린 쪽에서 고알파(10.5~13Hz)·저베타(13~20Hz) 뇌파가 더 컸고 편안함 평가도 높았지만, 본인은 차이를 의식하지 못했습니다. [원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC5285336/)
+- **자율신경 (International Medical Journal, 2016)**: 건강한 45명에서 하이레졸루션 음악이 고음을 자른 음악보다 교감·부교감 신경을 더 활성화했습니다. [ResearchGate](https://www.researchgate.net/publication/306015244_Effect_of_high-resolution_audio_on_function_of_autonomic_nervous_system)
+- **MP3 뇌파 (Teshima & Magatani, 2012)**: 같은 음악을 WAV와 MP3로 같은 음량으로 들려주고 뇌파를 쟀더니 뚜렷한 차이가 확인됐습니다. 참가자는 10명(Zenodo 기록)이며, 후속 기록에서는 20명 실험도 보고됐습니다. [Zenodo](https://zenodo.org/records/1082549) · [J-STAGE](https://www.jstage.jst.go.jp/article/jsmbe/52/Supplement/52_O-361/_article/-char/en)
+- **구별 가능 메타분석 (Reiss, Journal of the Audio Engineering Society, 2016)**: 18개 실험, 400명 이상, 12,500회 이상 시행을 모아 보니 하이레졸루션과 CD급(16비트·44.1/48kHz)을 구별하는 능력이 작지만 통계적으로 유의했고, 훈련받은 사람은 훨씬 잘 구별했습니다. [소개](https://c4dm.eecs.qmul.ac.uk/news/2016-06-29.Hi-Res-Audio_Meta-Analysis/)
+
+### 차이가 없었다는 연구
+
+- **청각 감각기억 (Nittono, Scientific Reports, 2020)**: 정상 청력 젊은 성인 38명에게 고음 성분을 제거한 소리와 원음을 들려줬더니, 뇌의 불일치 반응(MMN)이 나타나지 않았고 행동으로도 구별하지 못했습니다. 저자는 차이가 있다면 대뇌피질이 아닌 그 아래 단계, 의식 밖에서 일어난다고 봤습니다. [원문](https://www.nature.com/articles/s41598-020-78889-9)
+
+### 어떻게 읽어야 하나요
+
+- 연구마다 음악·장비·측정 방법이 달라 결론이 갈립니다. 「무손실이 뇌에 좋다」고 단정할 단계는 아닙니다.
+- 다만 훈련 관점에서는 분명합니다. 버린 고음·작은 소리만큼 자극이 줄고, 배속을 올리면 버린 자리가 더 드러납니다. 그래서 대충영어 앱은 처음부터 버리지 않은 24비트 WAV로 만듭니다.
+
+
 ## 흔한 실수
 
 - MP3를 WAV로 변환해서 무손실이 됐다고 생각하기 — 버린 소리는 복원되지 않습니다.
