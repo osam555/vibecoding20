@@ -34,10 +34,11 @@ part: 1부 · 채널 연결과 게시 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 게시 정보 채우기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-아래 영상의 제목, 설명, 고정 댓글을 만들어줘.
-주제: [주제]
-링크: [측정/신청 링크]
-AI 음성 고지도 넣어줘.
+[역할] 너는 유튜브 게시 문구 작성 도우미야.
+[입력] 영상 주제와 신청·측정 링크 [예: 작심 과정 / brain-hz.com/jaksim]
+[단계] 1) 제목 후보 3개를 만들어줘. 2) 설명란을 링크 포함해 써줘. 3) 고정 댓글 1개와 AI 음성 고지를 넣어줘.
+[출력] 제목·설명·고정 댓글·고지 문구
+[검수] 링크가 입력과 같은지, 없는 혜택을 약속하지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -48,7 +49,11 @@ AI 음성 고지도 넣어줘.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 검수 체크리스트</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-업로드 전 검수 체크리스트를 만들어줘. 제목, 자막, 저작권, 사실 확인, 공개 상태, 예약 시간을 넣어줘.
+[역할] 너는 업로드 전 검수 도우미야.
+[입력] 영상 제목·설명·공개 상태·예약 시간 [붙여넣기]
+[단계] 1) 제목·자막·저작권·사실 확인·공개 상태·예약 시간을 항목으로 나눠줘. 2) 항목마다 확인할 방법을 적어줘. 3) 하나라도 틀리면 게시를 멈추는 기준을 정해줘.
+[출력] 검수 체크리스트와 중단 기준
+[검수] AI 음성 고지와 링크 확인이 들어갔는지 확인해줘.
 
 </div>
 </div>
@@ -59,7 +64,11 @@ AI 음성 고지도 넣어줘.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 예약 시간 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 시청자가 많이 보는 시간 기준으로 예약 게시 시간을 제안해줘. 채널 주제: [주제]
+[역할] 너는 게시 시간 제안 도우미야.
+[입력] 채널 주제와 시청자 연령대 [예: 영어 듣기 / 50~60대]
+[단계] 1) 시청자가 많이 보는 시간대를 제안해줘. 2) 요일별 차이를 적어줘. 3) 제안이 추측인지 실제 채널 자료인지 구분해 표시해줘.
+[출력] 예약 게시 시간 제안표
+[검수] 근거 없는 시간을 확정처럼 말하지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -70,7 +79,11 @@ AI 음성 고지도 넣어줘.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 게시 기록 정리</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-게시한 영상 목록을 표로 정리해줘. 날짜, 제목, 링크, 조회수를 적는 칸을 넣어줘.
+[역할] 너는 게시 기록 정리 도우미야.
+[입력] 게시한 영상 정보 [날짜·제목·링크 붙여넣기]
+[단계] 1) 날짜순 표로 정리해줘. 2) 조회수를 적는 칸을 넣어줘. 3) 같은 영상이 두 번 들어갔으면 표시해줘.
+[출력] 날짜·제목·링크·조회수 기록표
+[검수] 링크 개수가 입력과 같은지 확인해줘.
 
 </div>
 </div>

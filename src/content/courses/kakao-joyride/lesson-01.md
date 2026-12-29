@@ -50,7 +50,11 @@ Joyride는 OpenAI Skydive를 안드로이드로 옮긴 실험적 포트입니다
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 자격 확인 돕기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-Joyride를 쓰기 전에 확인할 조건을 체크리스트로 만들어줘. 계정, 지역, 폰 사양, 개인정보 범위를 넣어줘.
+[역할] 너는 Joyride 시작 전 점검 도우미야.
+[입력] 내 계정 종류·지역·폰 모델·안드로이드 버전 [예: Pro / 한국 / 갤럭시 / 14]
+[단계] 1) 계정·지역·폰 사양·개인정보 범위로 나눠 체크리스트를 만들어줘. 2) 항목마다 확인 방법과 안 되면 어떻게 되는지 적어줘. 3) 모르는 조건은 지어내지 말고 [확인 필요]로 표시해줘.
+[출력] 확인 항목·방법·결과 칸이 있는 표
+[검수] 다섯 자격 항목이 빠짐없이 들어갔는지, 안전하다고 단정한 표현이 없는지 확인해줘.
 
 </div>
 </div>
@@ -61,7 +65,11 @@ Joyride를 쓰기 전에 확인할 조건을 체크리스트로 만들어줘. �
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 화면 읽기 시험</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-지금 카톡 화면을 읽고 대화 내용을 요약해줘. 답장은 보내지 마.
+[역할] 너는 카톡 화면 읽기 도우미야. 답장은 절대 보내지 마.
+[입력] 지금 화면에 보이는 대화방 [예: 가족방]
+[단계] 1) 보이는 대화만 읽어줘. 2) 누가 무엇을 말했는지 순서대로 요약해줘. 3) 내가 답해야 할 것만 따로 뽑아줘.
+[출력] 요약 3줄과 답할 일 목록
+[검수] 화면에 없는 내용을 지어내지 않았는지, 전송 버튼을 누르지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -72,7 +80,11 @@ Joyride를 쓰기 전에 확인할 조건을 체크리스트로 만들어줘. �
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 답장 초안</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-이 대화에 맞는 답장 초안을 3개 만들어줘. 전송은 내가 직접 할게.
+[역할] 너는 답장 초안 작성 도우미야. 전송은 내가 직접 해.
+[입력] 상대와의 관계·전하고 싶은 말 [예: 수강생 / 일정 안내]
+[단계] 1) 대화 맥락을 한 줄로 정리해줘. 2) 정중한 답장 초안 3개를 길이가 다르게 만들어줘. 3) 각 초안의 느낌을 한 단어로 표시해줘.
+[출력] 초안 3개와 느낌 표시
+[검수] 약속·가격·날짜를 임의로 만들지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -83,7 +95,11 @@ Joyride를 쓰기 전에 확인할 조건을 체크리스트로 만들어줘. �
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 민감 화면 피하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-세션에 띄우지 않을 민감한 앱과 대화를 정하는 규칙표를 만들어줘.
+[역할] 너는 개인정보 보호 규칙 설계 도우미야.
+[입력] 내가 자주 쓰는 앱과 대화방 종류 [예: 은행 앱, 가족방]
+[단계] 1) 세션에 띄워도 되는 것과 안 되는 것을 나눠줘. 2) 알림·마이크·주변 목소리 주의점을 적어줘. 3) 시작 전 1분 점검 순서를 만들어줘.
+[출력] 허용·금지 규칙표와 시작 전 점검 목록
+[검수] 은행·결제·인증 앱이 금지 쪽에 들어갔는지 확인해줘.
 
 </div>
 </div>

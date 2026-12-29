@@ -32,13 +32,11 @@ part: 1부 · 소재 입력과 생성
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 소재 넣고 대본 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-아래 참고 영상 제목과 댓글을 보고 쇼츠 대본을 만들어줘.
-제목: [영상 제목]
-댓글: [댓글 붙여넣기]
-- 첫 3초 훅 한 문장
-- 30~45초 분량 대본(자막 한 줄씩)
-- 제목 후보 3개와 고정 댓글 1개
-댓글 속 정보는 사실인지 표시해줘.
+[역할] 너는 쇼츠 대본 작가야.
+[입력] 참고 영상 제목과 댓글 [제목·댓글 붙여넣기] / 내 시청자 [예: 50대 영어 초보]
+[단계] 1) 첫 3초 훅 한 문장을 만들어줘. 2) 30~45초 대본을 자막 한 줄씩 나눠 써줘. 3) 제목 후보 3개와 고정 댓글 1개를 만들어줘. 4) 댓글 속 정보는 사실인지 표시해줘.
+[출력] 훅·대본·제목·고정 댓글·사실 표시
+[검수] 원본 문장을 그대로 베끼지 않았는지, 대본 길이가 45초를 넘지 않는지 확인해줘.
 
 </div>
 </div>
@@ -49,7 +47,11 @@ part: 1부 · 소재 입력과 생성
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 쉽게 다듬기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-방금 대본을 초보자도 이해하게 쉬운 말로 바꿔줘. 어려운 단어는 풀어 쓰고, 한 문장은 짧게 해줘.
+[역할] 너는 쉬운 말로 바꾸는 편집자야.
+[입력] 바꿀 대본 [붙여넣기]
+[단계] 1) 어려운 단어를 쉬운 말로 풀어줘. 2) 한 문장을 짧게 나눠줘. 3) 뜻이 달라진 곳이 있으면 표시해줘.
+[출력] 바꾼 대본과 달라진 곳 표시
+[검수] 원래 약속·숫자·날짜가 그대로인지 확인해줘.
 
 </div>
 </div>
@@ -60,7 +62,11 @@ part: 1부 · 소재 입력과 생성
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 일본어판·캐러셀</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-이 대본으로 일본어판 대본과 인스타 캐러셀 5장 문구를 만들어줘. 장마다 큰 글자 한 줄과 설명 한 줄로 해줘.
+[역할] 너는 해외판·카드뉴스 변환 도우미야.
+[입력] 한국어 대본 [붙여넣기]
+[단계] 1) 일본어판 대본을 자막 한 줄씩 만들어줘. 2) 인스타 캐러셀 5장 문구를 장마다 큰 글자 한 줄과 설명 한 줄로 만들어줘. 3) 문화가 달라 어색한 표현을 표시해줘.
+[출력] 일본어 대본과 캐러셀 5장 문구
+[검수] 숫자·링크·고유명사가 원본과 같은지 확인해줘.
 
 </div>
 </div>
@@ -71,7 +77,11 @@ part: 1부 · 소재 입력과 생성
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 사실 확인 목록</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-이 대본에서 사실 확인이 필요한 부분을 목록으로 뽑고, 확인 방법을 한 줄씩 알려줘.
+[역할] 너는 사실 확인 목록을 만드는 검수 도우미야.
+[입력] 검수할 대본 [붙여넣기]
+[단계] 1) 사실 확인이 필요한 주장을 모두 뽑아줘. 2) 주장마다 확인 방법을 한 줄로 알려줘. 3) 확인 전에는 쓰지 말아야 할 표현을 표시해줘.
+[출력] 주장·확인 방법·주의 표현 표
+[검수] 숫자·사례·효과 주장이 빠짐없이 들어갔는지 확인해줘.
 
 </div>
 </div>
