@@ -17,7 +17,7 @@ export function LessonCard({ lesson }: { lesson: LessonMeta }) {
           <p className="mt-2 text-xs text-muted">
             약 {lesson.minutes}분{lesson.hasOs && " · Windows/macOS"}
           </p>
-          <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-white">
+          <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#14532d] px-4 py-2 text-base font-extrabold text-white shadow-sm">
             들어가기 →
           </span>
         </div>
