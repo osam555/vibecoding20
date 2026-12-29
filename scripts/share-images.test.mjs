@@ -37,7 +37,8 @@ const courses = pages.filter((p) => /^\/lectures\/[^/]+$/.test(p.path));
 const lessons = pages.filter((p) => /^\/lectures\/[^/]+\/[^/]+$/.test(p.path));
 
 const CONTENT = root("src/content/courses");
-const lessonFiles = readdirSync(CONTENT, { recursive: true }).filter((f) => f.endsWith(".md") && !f.endsWith("summary.md"));
+// 강의 파일만 센다. summary.md 와 `*-대본.md`(전체 대본 보기 전용 문서)는 강의 페이지가 아니다.
+const lessonFiles = readdirSync(CONTENT, { recursive: true }).filter((f) => f.endsWith(".md") && !f.endsWith("summary.md") && !f.endsWith("-대본.md"));
 const frontmatter = (md, key) => md.match(new RegExp(`^${key}: *(.+)$`, "m"))?.[1].replace(/^(["'])(.*)\1$/, "$2").replace(/''/g, "'");
 
 test("빌드에 모든 강좌와 강의가 들어 있다", () => {

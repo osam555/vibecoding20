@@ -81,6 +81,8 @@ export function getCourseSummary(course: string): { title: string; updated?: str
 }
 
 export function getLesson(course: string, slug: string): Lesson | undefined {
+  // `*-대본.md`(전체 대본 보기 전용 문서)와 summary.md 는 강의 페이지가 아니다.
+  if (slug === "summary" || slug.endsWith("-대본")) return undefined;
   const file = path.join(COURSES_DIR, course, `${slug}.md`);
   if (!fs.existsSync(file)) return undefined;
   return read(course, `${slug}.md`);
