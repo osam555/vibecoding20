@@ -52,6 +52,7 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "naver-blog": homeCard("blog"),
   "vibe-coding": homeCard("webapp"),
   // 2 youtube
+  "reels-factory": youtube("EP9KYNJ3OUw"),
   "instagram-sonja": youtube("LG-SmrwO0oI"),
   "muse-homepage-vercel": youtube("l9X4z-XSa80"),
   "pickle-ai-assistant": youtube("TTYu6Bma7JQ"),
