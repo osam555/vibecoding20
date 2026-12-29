@@ -87,7 +87,11 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 후보 뽑기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 책 원고에서 쇼츠 후보 10개를 뽑아줘. 후킹 문장, 장면, 쪽수를 함께 적어줘. 내 책만 사용해줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 내 책 원고에서 쇼츠 후보 10개를 뽑아줘. 후킹 문장, 장면, 쪽수를 함께 적어줘. 내 책만 사용해줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -98,7 +102,11 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 대본 확정</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-고른 후보를 30~60초 대본으로 다듬어줘. 원문과 대조해서 과장된 표현은 빼줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 고른 후보를 30~60초 대본으로 다듬어줘. 원문과 대조해서 과장된 표현은 빼줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -109,7 +117,11 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 자막 카드 문구</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-이 대본으로 자막 카드 문구를 만들어줘. 카드마다 큰 글자 한 줄, 마지막은 책 표지와 구매 링크 안내로 해줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 이 대본으로 자막 카드 문구를 만들어줘. 카드마다 큰 글자 한 줄, 마지막은 책 표지와 구매 링크 안내로 해줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -120,7 +132,11 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 제목·설명 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-이 쇼츠의 제목 후보 3개, 설명, 고정 댓글을 만들어줘. 구매 링크: [링크]
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 이 쇼츠의 제목 후보 3개, 설명, 고정 댓글을 만들어줘. 구매 링크: [링크] 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -131,7 +147,11 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 주간 루틴표</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-요일별 쇼츠 홍보 루틴표를 만들어줘. 조회·클릭을 기록하는 칸도 넣어줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 요일별 쇼츠 홍보 루틴표를 만들어줘. 조회·클릭을 기록하는 칸도 넣어줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -141,3 +161,15 @@ Code 탭을 열고 아무 폴더에서 이렇게 시켜 보세요.
 - [ ] 프롬프트를 순서대로 하나씩 써 봤다
 - [ ] 결과를 확인하고 다음 단계로 넘어갔다
 - [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다
+
+## 복사 프롬프트 — 내 책 정보 한 장 정리
+
+아래 프롬프트를 복사해 AI에게 보내세요. 대괄호 안만 내 내용으로 바꾸세요.
+
+```text
+[역할] 너는 책 홍보 기획 도우미야.
+[입력] 책 제목·한 줄 소개·독자·구매 링크 [예: 제목/소개/링크]
+[단계] 1) 빈칸 양식을 만들어줘. 2) 내가 채운 내용을 한 장으로 정리해줘. 3) 홍보에서 쓰지 말 표현을 따로 적어줘.
+[출력] book-info.md 양식과 채운 예시
+[검수] 없는 정보는 지어내지 말고 [확인 필요]로 표시했는지 확인해줘.
+```
