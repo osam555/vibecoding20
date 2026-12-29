@@ -38,6 +38,7 @@ export const metadata: Metadata = {
   publisher: "(주)에듀오",
   category: "education",
   alternates: { canonical: "/" },
+  verification: { google: "zzgEvppeG7h34tmvAdCcqFwTOizu-S92Zxyiuzh2WY0" },
   robots: {
     index: true,
     follow: true,
