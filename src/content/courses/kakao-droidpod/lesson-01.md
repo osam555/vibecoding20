@@ -109,7 +109,11 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 읽기만 시험</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-전용 폰의 새 알림이 무엇인지 읽기만 해서 알려줘. 답장은 보내지 마.
+[역할] 너는 전용 폰 알림 읽기 도우미야. 답장은 보내지 마.
+[입력] 확인할 시간 범위 [예: 오늘 아침부터]
+[단계] 1) 새 알림만 읽어줘. 2) 보낸 사람·방·핵심을 한 줄씩 정리해줘. 3) 급한 것만 따로 표시해줘.
+[출력] 알림 목록 표와 급한 일 표시
+[검수] 알림에 없는 내용을 지어내지 않았는지, 답장을 보내지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -120,7 +124,11 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 초안만 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-[채팅방] 답장 초안만 만들어 보여줘. 보내지 말고 내 확인을 기다려줘.
+[역할] 너는 카톡 답장 초안 도우미야. 보내지 말고 내 확인을 기다려.
+[입력] 채팅방 이름과 전할 내용 [예: 수강생방 / 내일 9시 안내]
+[단계] 1) 방의 최근 대화를 읽고 맥락을 정리해줘. 2) 초안을 2개 만들어줘. 3) 보내기 전에 내가 확인할 숫자와 날짜를 표시해줘.
+[출력] 초안 2개와 확인 표시
+[검수] 승인 없이 전송하지 않았는지, 날짜·시간이 입력과 맞는지 확인해줘.
 
 </div>
 </div>
@@ -131,7 +139,11 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 승인 뒤 보내기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내가 승인한 문장만 [채팅방]에 보내줘. 보낸 뒤 화면으로 결과를 확인해줘.
+[역할] 너는 카톡 발송 실행 도우미야. 내가 승인한 문장만 보내.
+[입력] 채팅방 이름과 승인한 문장 [붙여넣기]
+[단계] 1) 방 이름이 맞는지 먼저 보여줘. 2) 승인 문장 그대로 보내줘. 3) 보낸 뒤 화면을 확인해 결과를 알려줘.
+[출력] 보낸 방·문장·시각 기록
+[검수] 문장이 한 글자도 바뀌지 않았는지, 다른 방에 보내지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -142,7 +154,11 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 예약 찾기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-어제 한 예약을 찾아 시간, 인원, 주소를 정리해줘. 공유는 내 승인 뒤에만 해줘.
+[역할] 너는 예약 정보 정리 도우미야. 공유는 내 승인 뒤에만 해.
+[입력] 찾을 예약의 단서 [예: 어제 한 식당 예약]
+[단계] 1) 대화에서 예약을 찾아줘. 2) 시간·인원·주소를 표로 정리해줘. 3) 빠진 정보는 [확인 필요]로 표시해줘.
+[출력] 예약 정보 표
+[검수] 대화에 없는 시간·주소를 지어내지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -153,7 +169,11 @@ DroidPod는 **남는 안드로이드 폰을 AI 에이전트가 직접 쓰는 전
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 안전 규칙</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-은행·결제·인증 앱은 건드리지 말고, 돈이 나가는 일은 결제 직전에 멈추는 규칙을 지켜줘.
+[역할] 너는 자동화 안전 규칙을 지키는 도우미야.
+[입력] 맡길 일의 범위 [예: 카톡 읽기와 초안까지]
+[단계] 1) 은행·결제·인증 앱은 건드리지 마. 2) 돈이 나가는 일은 결제 직전에 멈추고 나에게 물어봐. 3) 규칙을 어길 뻔한 상황이 있으면 바로 알려줘.
+[출력] 안전 규칙 확인 문장과 멈춘 지점 보고
+[검수] 결제·전송 같은 바깥으로 나가는 일을 승인 없이 하지 않았는지 확인해줘.
 
 </div>
 </div>

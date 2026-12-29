@@ -36,7 +36,11 @@ part: 1부 · 소재 찾기
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 검색어 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-[주제] 해외 쇼츠 소재를 찾는 검색어를 영어로 10개 만들어줘. 구독자 적고 조회수 높은 영상을 찾는 기준도 알려줘.
+[역할] 너는 해외 쇼츠 소재 탐색 도우미야.
+[입력] 내 주제와 시청자 [예: 영어 듣기 / 50대]
+[단계] 1) 영어 검색어 10개를 만들어줘. 2) 검색어마다 어떤 영상이 걸리는지 한 줄로 적어줘. 3) 구독자 적고 조회수 높은 영상을 가리는 기준을 알려줘.
+[출력] 검색어·기대 결과·선별 기준 표
+[검수] 내 주제와 무관한 검색어가 섞이지 않았는지 확인해줘.
 
 </div>
 </div>
@@ -47,9 +51,11 @@ part: 1부 · 소재 찾기
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 점수 매기기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-아래 후보들의 조회수÷구독자 점수를 계산해 줄 세워줘.
-[후보 목록: 제목, 조회수, 구독자]
-10배 이상은 강한 소재, 3배 이상은 검토로 표시해줘.
+[역할] 너는 쇼츠 후보 점수 계산 도우미야.
+[입력] 후보 목록 [제목, 조회수, 구독자 붙여넣기]
+[단계] 1) 조회수÷구독자 점수를 계산해줘. 2) 점수 높은 순으로 줄 세워줘. 3) 10배 이상은 강한 소재, 3배 이상은 검토로 표시해줘.
+[출력] 제목·조회수·구독자·점수·판정 표
+[검수] 계산이 맞는지 두 개를 골라 다시 계산해 보여줘.
 
 </div>
 </div>
@@ -60,7 +66,11 @@ part: 1부 · 소재 찾기
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 상위 5개 고르기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-후보 중 대본으로 만들 상위 5개를 골라 이유를 한 줄씩 적어줘. 저작권 주의할 것도 표시해줘.
+[역할] 너는 쇼츠 소재 선별 도우미야.
+[입력] 점수가 매겨진 후보 표 [붙여넣기]
+[단계] 1) 대본으로 만들 상위 5개를 골라줘. 2) 고른 이유를 한 줄씩 적어줘. 3) 저작권·사실 확인이 필요한 후보를 표시해줘.
+[출력] 상위 5개와 이유·주의 표시
+[검수] 점수만 보고 고르지 않고 내 시청자에게 맞는지도 봤는지 확인해줘.
 
 </div>
 </div>
@@ -71,7 +81,11 @@ part: 1부 · 소재 찾기
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 다음 단계로 넘기기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-고른 소재를 대본 작성 프로그램에 넣을 형태로 정리해줘. 제목, 링크, 점수, 댓글에서 궁금한 점을 넣어줘.
+[역할] 너는 소재 인계 정리 도우미야.
+[입력] 고른 소재의 제목·링크·점수·댓글 [붙여넣기]
+[단계] 1) 대본 작성 프로그램에 넣을 형태로 정리해줘. 2) 댓글에서 시청자가 궁금해한 점을 뽑아줘. 3) 원본을 그대로 베끼면 안 되는 부분을 표시해줘.
+[출력] 제목·링크·점수·궁금한 점·주의 칸이 있는 인계표
+[검수] 링크와 점수가 입력과 같은지 확인해줘.
 
 </div>
 </div>
