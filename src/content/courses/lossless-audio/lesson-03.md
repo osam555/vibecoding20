@@ -18,6 +18,8 @@ JBL Charge 6는 휴대용 블루투스 스피커인데, USB-C 케이블로 유�
 
 방·거실을 옮겨 다니며 듣는 분께 맞습니다. 블루투스로 편하게 듣다가, 훈련할 때만 케이블을 꽂으면 됩니다.
 
+<figure style="margin:16px 0"><img src="https://nelo-marketplace-prod.s3.amazonaws.com/images/bee166451680143fd9cc97296707bcc877a446f44bb30a670ae0025d5e37ec7b.jpg" alt="JBL Charge 6 휴대용 스피커" style="width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>JBL Charge 6 · <strong>243,000원 예시</strong> (2026-12-29 조회) · <a href="https://search.danawa.com/dsearch.php?query=JBL+Charge+6" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+
 ## DAC 내장 책상용 스피커
 
 책상에 고정해 듣는다면 DAC가 들어 있는 스피커가 편합니다. 노트북과 USB 케이블 하나로 연결하면, 노트북 내부 DAC를 거치지 않고 스피커가 직접 소리를 바꿉니다.
@@ -29,6 +31,11 @@ JBL Charge 6는 휴대용 블루투스 스피커인데, USB-C 케이블로 유�
 | FiiO SP3 BT | 526,600원부터 | USB-C·옵티컬·코엑셜 입력, LDAC 블루투스 |
 
 가격은 2026-12-29 조회한 국내 가격비교 예시이며 변동될 수 있습니다. 구매 전 입력 단자(USB인지 RCA인지)와 최종 가격을 확인하세요. RCA만 있는 모델은 별도 DAC가 필요합니다.
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0">
+<figure style="margin:0"><img src="https://cdn.mwave.com.au/images/400/audioengine_a2_home_music_system_w_bluetooth_blue_ac76380_72298.jpg" alt="오디오엔진 A2+ Wireless DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>오디오엔진 A2+ Wireless<br /><strong>379,050원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=%EC%98%A4%EB%94%94%EC%98%A4%EC%97%94%EC%A7%84+A2%2B+Wireless" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+<figure style="margin:0"><img src="https://r2.gear4music.com/media/107/1076524/1200/preview.jpg" alt="FiiO SP3 BT DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>FiiO SP3 BT<br /><strong>526,600원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=FiiO+SP3+BT" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+</div>
 
 <img src="/images/jaksim-special/desk-speaker-dac.svg" alt="DAC 내장 책상용 스피커 연결" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
 
