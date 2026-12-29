@@ -76,18 +76,30 @@ FLAC과 ALAC은 ZIP 파일과 같습니다. 작게 포장했지만 풀면 원본
 
 ### 차이가 있었다는 연구
 
+![안 들리는 고음이 뇌를 편안하게 했다](/images/lossless-papers/oohashi-2000.svg)
+
 - **하이퍼소닉 효과 (Oohashi 등, Journal of Neurophysiology, 2000)**: 22kHz 이상 고음을 포함한 발리 가멜란 음악을 들을 때 후두부 알파 뇌파가 유의하게 커졌고, PET에서 뇌간·왼쪽 시상 혈류가 늘었으며, 듣는 사람은 더 pleasant하게 느꼈습니다. 고음만 따로 들려주면 효과가 없었습니다. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10848570/)
   - 쉽게 말하면: 귀에 안 들리는 높은 소리가 음악에 섞여 있을 때 뇌가 더 편안해졌다는 연구입니다. 국물 맛은 안 보여도 재료가 다 들어간 국이 더 깊은 맛이 나는 것과 비슷합니다.
+![본인은 몰라도 뇌는 알아챘다](/images/lossless-papers/kuribayashi-2017.svg)
+
 - **하이레졸루션 뇌파 (Kuribayashi & Nittono, Frontiers in Psychology, 2017)**: 22명이 24비트·192kHz 바흐 음악(400초)을 고음 성분 유무로 나눠 들으며 시각 과제를 했습니다. 고음을 살린 쪽에서 고알파(10.5~13Hz)·저베타(13~20Hz) 뇌파가 더 컸고 편안함 평가도 높았지만, 본인은 차이를 의식하지 못했습니다. [원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC5285336/)
   - 쉽게 말하면: 본인은 모르는데 뇌는 알아챘다는 연구입니다. 방 안 공기가 맑으면 모르게 숨이 편해지는 것과 비슷합니다.
+![온전한 소리에 몸이 더 활발히 움직였다](/images/lossless-papers/autonomic-2016.svg)
+
 - **자율신경 (International Medical Journal, 2016)**: 건강한 45명에서 하이레졸루션 음악이 고음을 자른 음악보다 교감·부교감 신경을 더 활성화했습니다. [ResearchGate](https://www.researchgate.net/publication/306015244_Effect_of_high-resolution_audio_on_function_of_autonomic_nervous_system)
   - 쉽게 말하면: 온전한 소리를 들을 때 몸의 자동 조절 장치가 더 활발히 움직였다는 연구입니다. 좋은 음식을 먹으면 소화가 잘 되는 것과 비슷합니다.
+![같은 노래라도 뇌는 다르게 받는다](/images/lossless-papers/teshima-2012.svg)
+
 - **MP3 뇌파 (Teshima & Magatani, 2012)**: 같은 음악을 WAV와 MP3로 같은 음량으로 들려주고 뇌파를 쟀더니 뚜렷한 차이가 확인됐습니다. 참가자는 10명(Zenodo 기록)이며, 후속 기록에서는 20명 실험도 보고됐습니다. [Zenodo](https://zenodo.org/records/1082549) · [J-STAGE](https://www.jstage.jst.go.jp/article/jsmbe/52/Supplement/52_O-361/_article/-char/en)
   - 쉽게 말하면: 같은 노래라도 MP3와 WAV는 뇌가 다르게 받는다는 연구입니다. 같은 사진이라도 흐린 사진과 선명한 사진은 눈이 다르게 받는 것과 비슷합니다.
+![차이는 작지만 분명히 있었다](/images/lossless-papers/reiss-2016.svg)
+
 - **구별 가능 메타분석 (Reiss, Journal of the Audio Engineering Society, 2016)**: 18개 실험, 400명 이상, 12,500회 이상 시행을 모아 보니 하이레졸루션과 CD급(16비트·44.1/48kHz)을 구별하는 능력이 작지만 통계적으로 유의했고, 훈련받은 사람은 훨씬 잘 구별했습니다. [소개](https://c4dm.eecs.qmul.ac.uk/news/2016-06-29.Hi-Res-Audio_Meta-Analysis/)
   - 쉽게 말하면: 많은 연구를 모아 보니 차이는 작지만 분명히 있었고, 귀 훈련을 한 사람은 더 잘 알아챘다는 연구입니다. 와인 맛을 배운 사람이 더 잘 구별하는 것과 비슷합니다.
 
 ### 차이가 없었다는 연구
+
+![이 연구에서는 차이를 찾지 못했다](/images/lossless-papers/nittono-2020.svg)
 
 - **청각 감각기억 (Nittono, Scientific Reports, 2020)**: 정상 청력 젊은 성인 38명에게 고음 성분을 제거한 소리와 원음을 들려줬더니, 뇌의 불일치 반응(MMN)이 나타나지 않았고 행동으로도 구별하지 못했습니다. 저자는 차이가 있다면 대뇌피질이 아닌 그 아래 단계, 의식 밖에서 일어난다고 봤습니다. [원문](https://www.nature.com/articles/s41598-020-78889-9)
   - 쉽게 말하면: 이 연구에서는 차이를 찾지 못했습니다. 그래서 무손실이 무조건 좋다고 단정하면 안 되고, 연구가 더 필요하다는 뜻입니다.
@@ -96,10 +108,16 @@ FLAC과 ALAC은 ZIP 파일과 같습니다. 작게 포장했지만 풀면 원본
 
 아래 세 연구는 무손실·손실을 직접 비교한 것이 아니라, 소리가 뭉개지거나 시끄러울 때 뇌가 더 일한다는 것을 잰 연구입니다. 버린 소리가 많은 음원일수록 듣는 데 힘이 더 들 수 있다는 근거로 읽어야 합니다.
 
+![다 알아들어도 뇌는 더 일한다](/images/lossless-papers/winn-2015.svg)
+
 - **동공 (Winn, Edwards & Litovsky, Ear and Hearing, 2015)**: 문장의 주파수 해상도를 단계별로 떨어뜨리자 동공이 단계마다 더 커졌습니다. 동공 크기는 인지 부하의 표시입니다. 정답률 100%인 시행만 봐도 효과가 남았습니다. 즉 다 알아들어도 뭉개진 소리는 뇌가 더 일합니다. [PubMed](https://pubmed.ncbi.nlm.nih.gov:443/25654299/)
   - 쉽게 말하면: 다 알아들어도 소리가 뭉개지면 뇌가 빈자리를 메우느라 더 힘듭니다. 글자가 흐린 책을 읽으면 눈이 더 피곤한 것과 비슷합니다.
+![듣는 힘이 줄면 외우는 힘이 남는다](/images/lossless-papers/sarampalis-2009.svg)
+
 - **기억 (Sarampalis 등, Journal of Speech, Language, and Hearing Research, 2009)**: 소음 속 문장을 듣고 단어를 기억하는 이중 과제에서, 소음 감소를 켜면 말소리 이해 점수는 그대로여도 단어 기억이 좋아지고 시각 반응이 빨라졌습니다. 듣는 데 쓴 힘이 줄면 기억에 쓸 자원이 남는다는 뜻입니다. [PubMed](https://pubmed.ncbi.nlm.nih.gov/19380604)
   - 쉽게 말하면: 듣는 데 힘을 덜 쓰면 외우는 데 쓸 힘이 남습니다. 전화 통화가 또렷하면 메모를 더 잘 외우는 것과 비슷합니다.
+![소리가 나쁘면 대답이 늦어진다](/images/lossless-papers/pals-2015.svg)
+
 - **반응 속도 (Pals 등, Journal of the Acoustical Society of America, 2015)**: 소음이 있으면 말로 답하는 반응 시간과 시각 과제 반응 시간이 모두 느려졌습니다. 반응 시간은 듣기 노력을 재는 간단한 지표로 쓸 수 있다고 결론지었습니다. [원문 PDF](https://dbspl.nl:443/pubs/2015%20pals%20Validation%20of%20a%20simple%20response-time%20measure%20of%20listening%20effort%20JASA-EL.pdf)
   - 쉽게 말하면: 소리가 나쁘면 대답이 늦어집니다. 시끄러운 곳에서 말을 알아듣고 답하려면 한 박자 늦는 것과 비슷합니다.
 
