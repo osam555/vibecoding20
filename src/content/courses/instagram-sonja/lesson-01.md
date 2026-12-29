@@ -11,6 +11,25 @@ part: 1편 · 지피지기
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/LG-SmrwO0oI" title="인스타 손자병법 1편 지피지기 — 팔로워 84%인데 조회는 4.9%뿐" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
+<details>
+<summary>전체 대본 보기</summary>
+
+영상: 인스타 손자병법 1편 지피지기 — https://youtu.be/LG-SmrwO0oI
+
+1. 대충영어 오쌤입니다. 인스타 손자병법입니다.
+2. 84%인데, 4.9%뿐?
+3. 45세 이상 팔로워가 관심이 없는 걸까요?
+4. 제 팔로워는 45세 이상이 84%입니다.
+5. 그런데 조회는 젊은 층이 90.8%였습니다.
+6. 조회의 98%가 비팔로워, 팔로우 전환은 0.
+7. 관심 문제가 아닙니다. 도달 문제입니다.
+8. 이런 진단부터 훈련까지, 1월 3일 작심 3개월 과정에서 함께합니다.
+9. 여러분 계정은 몇 %인가요? 댓글에 숫자 하나만 남겨 주세요.
+10. 작심 3개월 과정은 1월 3일 밤 9시에 엽니다. 신청은 아래 설명란 링크에서 해 주세요. 다음 편에서 만나요.
+
+</details>
+
+
 「45세 이상 팔로워가 제 릴스에 관심이 없는 걸까요?」라는 질문에서 시작한 실제 분석입니다. 답은 **보여준 적이 없습니다**였습니다.
 
 ## 실제 분석 표 (2026-12-29, @brainhzcom)
