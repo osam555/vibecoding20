@@ -134,7 +134,7 @@ export default function Home() {
                 <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 대충영어·청각회춘·속청성경·대충한국어·Speed TOPIK 등 실제 앱과 brain-hz.com을 운영하며 쌓은 방법을 그대로 나눕니다.
+                대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 앱 6개와 홈페이지 brain-hz.com을 실제로 만들어 운영하며 쌓은 방법을 매주 일요일 밤 9시 온라인으로 나눕니다. 코딩을 몰라도 말로 시키는 AI에게 방향을 알려주고 결과를 확인하는 바이브코딩 방식으로 하루 한 강씩 따라 합니다. 신청 받는 한 페이지부터 홈페이지·웹 서비스, 쇼츠·블로그·SNS 콘텐츠까지. 배우는 데서 끝나지 않고 내 것으로 만들어 공개하는 것까지가 과정입니다.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
