@@ -129,7 +129,7 @@ export default function Home() {
               </p>
               <h1 className="text-3xl font-black leading-[1.2] tracking-tight break-keep sm:text-4xl lg:text-[3.2rem]">
                 영어 듣기부터{" "}
-                <span className="hero-text-gradient inline-block whitespace-nowrap">내 홈페이지·내 앱</span>까지,
+                <span className="hero-text-gradient">내 홈페이지·내 앱·쇼츠</span>까지,
                 <br />
                 <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
               </h1>
