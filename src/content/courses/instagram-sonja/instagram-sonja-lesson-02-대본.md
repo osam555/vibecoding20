@@ -1,10 +1,11 @@
 ---
+title: 인스타 손자병법 2편 치인불치어인
 course: instagram-sonja
 lesson: lesson-02
-title: 인스타 손자병법 2편 치인불치어인
-video: https://youtu.be/IQZJmyjeFMY
+video_id: IQZJmyjeFMY
 version: 최종
-date: 2026-12-29
+updated: 2026-12-30
+source: 뮤즈 제작
 ---
 
 # 인스타 손자병법 2편 치인불치어인 대본

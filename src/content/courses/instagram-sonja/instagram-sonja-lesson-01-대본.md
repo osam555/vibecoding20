@@ -1,10 +1,11 @@
 ---
+title: 인스타 손자병법 1편 지피지기
 course: instagram-sonja
 lesson: lesson-01
-title: 인스타 손자병법 1편 지피지기
-video: https://youtu.be/LG-SmrwO0oI
-version: v1
-date: 2026-12-29
+video_id: LG-SmrwO0oI
+version: v1.0
+updated: 2026-12-30
+source: 뮤즈 제작
 ---
 
 # 인스타 손자병법 1편 지피지기 대본
