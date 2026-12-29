@@ -128,16 +128,13 @@ export default function Home() {
                 무료 · 입문자용 · 하루 1강
               </p>
               <h1 className="text-3xl font-black leading-[1.2] tracking-tight break-keep sm:text-4xl lg:text-[3.2rem]">
-                코딩을 몰라도,
+                영어 듣기부터{" "}
+                <span className="hero-text-gradient inline-block whitespace-nowrap">내 홈페이지·내 앱</span>까지,
                 <br />
-                <span className="hero-text-gradient">내 홈페이지</span>와{" "}
-                <span className="inline-block whitespace-nowrap">
-                  <span className="hero-text-gradient">내 앱</span>을 만듭니다.
-                </span>
+                <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                대충영어 코딩스쿨, 줄여서 대충코딩은 말로 시키는 AI(Claude Code)에게 방향을 알려주고 결과를 확인하는 바이브코딩 방식으로 하루 한 강씩 진행합니다.
-                신청 받는 한 페이지(랜딩페이지), 홈페이지, 웹 서비스를 만들고 쇼츠·블로그·SNS 콘텐츠까지 자동으로 생산합니다.
+                대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 대충영어·청각회춘·속청성경·대충한국어·Speed TOPIK 등 실제 앱과 brain-hz.com을 운영하며 쌓은 방법을 그대로 나눕니다.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
