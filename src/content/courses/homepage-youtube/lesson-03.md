@@ -37,7 +37,11 @@ part: 1부 · 영상으로 만들기
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 3-1</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>this.textContent='📋',1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-(좋아하는 사이트 주소) 이 사이트의 색과 분위기를 참고해서 지금 홈페이지 디자인을 고쳐 줘. 내용은 그대로 두고 스타일만 바꿔 줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) (좋아하는 사이트 주소) 이 사이트의 색과 분위기를 참고해서 지금 홈페이지 디자인을 고쳐 줘. 내용은 그대로 두고 스타일만 바꿔 줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -58,3 +62,15 @@ part: 1부 · 영상으로 만들기
 ## 다음 강의
 
 4강에서 만든 홈페이지를 링크로 공유해 보고, 왜 HTML 파일로 내려받는지 이해해요.
+
+## 복사 프롬프트 — 스타일 바꾸고 사진 넣기
+
+아래 프롬프트를 복사해 AI에게 보내세요. 대괄호 안만 내 내용으로 바꾸세요.
+
+```text
+[역할] 너는 디자인 수정 도우미야.
+[입력] 좋아하는 사이트 주소·넣을 사진 설명
+[단계] 1) 색과 분위기만 참고해 스타일을 바꿔줘. 2) 내용은 그대로 둬줘. 3) 사진 위치를 제안해줘.
+[출력] 바뀐 스타일 설명과 확인 목록
+[검수] 내용이 바뀌지 않았는지 전후로 대조해줘.
+```

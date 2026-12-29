@@ -55,7 +55,11 @@ part: 1부 · 큰 그림
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 자동화할 일 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-카톡에서 자동화하고 싶은 일은 [한 가지]야. 다섯 가지 방식 중 내 상황에 맞는 것을 골라 이유와 위험을 알려줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 카톡에서 자동화하고 싶은 일은 [한 가지]야. 다섯 가지 방식 중 내 상황에 맞는 것을 골라 이유와 위험을 알려줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -66,7 +70,11 @@ part: 1부 · 큰 그림
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 안전 규칙 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-자동 답장처럼 바깥으로 나가는 일은 내 승인 뒤에만 하게 규칙표를 만들어줘. 계정 제한 위험도 적어줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 자동 답장처럼 바깥으로 나가는 일은 내 승인 뒤에만 하게 규칙표를 만들어줘. 계정 제한 위험도 적어줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -77,7 +85,11 @@ part: 1부 · 큰 그림
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 나에게만 보내기 시험</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-공식 기능으로 나와의 채팅방에 오늘 할 일을 보내는 시험을 해줘. 다른 사람에게는 보내지 마.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 공식 기능으로 나와의 채팅방에 오늘 할 일을 보내는 시험을 해줘. 다른 사람에게는 보내지 마. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -88,7 +100,11 @@ part: 1부 · 큰 그림
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 실습 과정 고르기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 목적에 맞는 실습 과정을 골라줘. 통합 비서 과정과 오픈채팅 챗봇 과정 중 어느 쪽인지 이유를 알려줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 내 목적에 맞는 실습 과정을 골라줘. 통합 비서 과정과 오픈채팅 챗봇 과정 중 어느 쪽인지 이유를 알려줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -98,3 +114,15 @@ part: 1부 · 큰 그림
 - [ ] 프롬프트를 순서대로 하나씩 써 봤다
 - [ ] 결과를 확인하고 다음 단계로 넘어갔다
 - [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다
+
+## 복사 프롬프트 — 다섯 방식 비교표 만들기
+
+아래 프롬프트를 복사해 AI에게 보내세요. 대괄호 안만 내 내용으로 바꾸세요.
+
+```text
+[역할] 너는 자동화 비교 도우미야.
+[입력] 자동화하고 싶은 일 한 가지 [예: 나에게 할 일 보내기]
+[단계] 1) 다섯 방식을 같은 틀로 비교해줘. 2) 내 상황에 맞는 것을 골라줘. 3) 공통 원칙을 적어줘.
+[출력] 비교표: 방식, 되는 일, 위험, 추천 여부
+[검수] 계정 제한 위험이 방식마다 적혔는지 확인해줘.
+```

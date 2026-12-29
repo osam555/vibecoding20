@@ -74,7 +74,11 @@ part: 1부 · 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-1 · 위험 먼저 확인</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-카톡 오픈채팅 챗봇의 약관·계정 제한 위험을 초보자 눈높이로 설명해줘. 부계정과 공기계를 쓰는 이유도 알려줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 카톡 오픈채팅 챗봇의 약관·계정 제한 위험을 초보자 눈높이로 설명해줘. 부계정과 공기계를 쓰는 이유도 알려줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -85,7 +89,11 @@ part: 1부 · 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-2 · 첫 응답 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-호출어 [예: 오쌤]으로 부를 때만 답하는 첫 응답을 만들어줘. 답은 짧게, 실패하면 침묵하게 해줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 호출어 [예: 오쌤]으로 부를 때만 답하는 첫 응답을 만들어줘. 답은 짧게, 실패하면 침묵하게 해줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -96,7 +104,11 @@ part: 1부 · 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-3 · 지식 팩 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 자료를 300~800자 조각으로 나누어 지식 팩을 만들어줘. 자료: [안내문 붙여넣기]
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 내 자료를 300~800자 조각으로 나누어 지식 팩을 만들어줘. 자료: [안내문 붙여넣기] 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -107,7 +119,11 @@ part: 1부 · 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-4 · 정정표 만들기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-틀린 답을 고치는 정정표를 만들어줘. 확정 답을 최우선으로 두고, 질문과 확정 답을 표로 정리해줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 틀린 답을 고치는 정정표를 만들어줘. 확정 답을 최우선으로 두고, 질문과 확정 답을 표로 정리해줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -118,7 +134,11 @@ part: 1부 · 준비
 <div class="prompt-box-header"><span class="prompt-box-badge">프롬프트 1-5 · 규칙표 정하기</span><span class="prompt-level prompt-level-beginner">🟢 초급</span><button class="prompt-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.prompt-box').querySelector('.prompt-box-body').innerText).then(()=>{this.textContent='✅';setTimeout(()=>{this.textContent='📋'},1500)})" title="복사">📋</button></div>
 <div class="prompt-box-body">
 
-내 방 챗봇 규칙표를 만들어줘. 동의, 광고 표시, 개인정보, 비용, 멈추는 방법을 넣어줘.
+[역할] 너는 이 강좌 실습을 돕는 도우미야.
+[입력] 아래 지시에 필요한 내 자료: [자료 붙여넣기, 없으면 비워 둬]
+[단계] 1) 내 방 챗봇 규칙표를 만들어줘. 동의, 광고 표시, 개인정보, 비용, 멈추는 방법을 넣어줘. 2) 단계마다 결과를 먼저 보여줘.
+[출력] 표나 목록으로 보여줘. 칸 이름은 항목, 내용, 확인할 것으로 해줘.
+[검수] 끝나면 틀린 곳과 확인 못 한 곳을 따로 적어줘. 바깥으로 나가는 일은 내 승인 뒤에만 해줘.
 
 </div>
 </div>
@@ -128,3 +148,15 @@ part: 1부 · 준비
 - [ ] 프롬프트를 순서대로 하나씩 써 봤다
 - [ ] 결과를 확인하고 다음 단계로 넘어갔다
 - [ ] 바깥으로 나가는 일은 내 승인 뒤에만 하게 했다
+
+## 복사 프롬프트 — 내 방 챗봇 목적 정하기
+
+아래 프롬프트를 복사해 AI에게 보내세요. 대괄호 안만 내 내용으로 바꾸세요.
+
+```text
+[역할] 너는 챗봇 기획 도우미야.
+[입력] 방 종류·줄이고 싶은 일 [예: 같은 질문 반복 답변]
+[단계] 1) 구조와 위험을 쉬운 말로 설명해줘. 2) 내 방에 맞는 목적을 한 줄로 정리해줘. 3) 하지 않을 일을 적어줘.
+[출력] 목적 한 줄과 하지 않을 일 목록
+[검수] 약관·계정 제한 위험이 빠지지 않았는지 확인해줘.
+```
