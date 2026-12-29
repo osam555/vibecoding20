@@ -7,6 +7,12 @@ minutes: 15
 part: 무손실 음원 코너
 ---
 
+## 스피커 Hi-Res AUDIO 인증, 먼저 구별하세요
+
+<span style="display:inline-block;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:4px;padding:2px 8px;font-weight:700;letter-spacing:.04em">Hi-Res AUDIO 인증 확인</span>
+
+검은 바탕 금색 **「Hi-Res AUDIO」** 로고가 공식 인증 표시입니다. **무손실 재생이 된다고 모두 Hi-Res 인증 제품은 아닙니다.** 아래에서 인증 확인 제품에만 배지를 붙이고, 나머지는 ⚠ 주의로 표시했습니다.
+
 ## JBL Charge 6 — 무손실 재생 됩니다
 
 JBL Charge 6는 휴대용 블루투스 스피커인데, USB-C 케이블로 유선 연결하면 무손실 음원을 재생할 수 있습니다. 제조사 공식 안내 기준입니다.
@@ -18,22 +24,22 @@ JBL Charge 6는 휴대용 블루투스 스피커인데, USB-C 케이블로 유�
 
 방·거실을 옮겨 다니며 듣는 분께 맞습니다. 블루투스로 편하게 듣다가, 훈련할 때만 케이블을 꽂으면 됩니다.
 
-<figure style="margin:16px 0"><img src="https://nelo-marketplace-prod.s3.amazonaws.com/images/bee166451680143fd9cc97296707bcc877a446f44bb30a670ae0025d5e37ec7b.jpg" alt="JBL Charge 6 휴대용 스피커" style="width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>JBL Charge 6 · <strong>243,000원 예시</strong> (2026-12-29 조회) · <a href="https://search.danawa.com/dsearch.php?query=JBL+Charge+6" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+<figure style="margin:16px 0"><img src="https://nelo-marketplace-prod.s3.amazonaws.com/images/bee166451680143fd9cc97296707bcc877a446f44bb30a670ae0025d5e37ec7b.jpg" alt="JBL Charge 6 휴대용 스피커" style="width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>JBL Charge 6<br /><span style="display:inline-block;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:4px;padding:2px 8px;font-weight:700">⚠ Hi-Res 인증 미확인</span> USB-C 무손실 재생은 되지만 제조사 공식 페이지에 Hi-Res 인증 표기 없음, 재생 범위 56Hz~20kHz<br /> <strong>243,000원 예시</strong> (2026-12-29 조회) · <a href="https://search.danawa.com/dsearch.php?query=JBL+Charge+6" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
 
 ## DAC 내장 책상용 스피커
 
 책상에 고정해 듣는다면 DAC가 들어 있는 스피커가 편합니다. 노트북과 USB 케이블 하나로 연결하면, 노트북 내부 DAC를 거치지 않고 스피커가 직접 소리를 바꿉니다.
 
-| 제품 | 확인 가격 예시 | 비고 |
-|---|---:|---|
-| 오디오엔진 A2+ Wireless | 379,050원부터 | USB 입력 DAC 내장, 블루투스도 됨 |
-| FiiO SP3 | 369,000원부터 | RCA·AUX 입력. USB DAC는 SP3 BT 모델 확인 필요 |
-| FiiO SP3 BT | 526,600원부터 | USB-C·옵티컬·코엑셜 입력, LDAC 블루투스 |
+| 제품 | 확인 가격 예시 | Hi-Res AUDIO 인증 | 비고 |
+|---|---:|---|---|
+| 오디오엔진 A2+ Wireless | 379,050원부터 | <span style="display:inline-block;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:4px;padding:2px 8px;font-weight:700">⚠ Hi-Res 인증 미확인</span> 24비트/96kHz DAC는 있으나 공식 인증 표기 확인 안 됨, 재생 범위 65Hz~22kHz | USB 입력 DAC 내장, 블루투스도 됨 |
+| FiiO SP3 | 369,000원부터 | <span style="display:inline-block;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:4px;padding:2px 8px;font-weight:700;letter-spacing:.04em">Hi-Res AUDIO 인증 확인</span> 제조사 JAS·CEA 인증 표기 | RCA·AUX 입력. USB DAC는 SP3 BT 모델 확인 필요 |
+| FiiO SP3 BT | 526,600원부터 | <span style="display:inline-block;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:4px;padding:2px 8px;font-weight:700;letter-spacing:.04em">Hi-Res AUDIO · Hi-Res AUDIO WIRELESS 인증 확인</span> 제조사 JAS·CEA 인증 표기 | USB-C·옵티컬·코엑셜 입력, LDAC 블루투스 |
 
 가격은 2026-12-29 조회한 국내 가격비교 예시이며 변동될 수 있습니다. 구매 전 입력 단자(USB인지 RCA인지)와 최종 가격을 확인하세요. RCA만 있는 모델은 별도 DAC가 필요합니다.
 
-<figure style="margin:16px 0"><img src="https://cdn.mwave.com.au/images/400/audioengine_a2_home_music_system_w_bluetooth_blue_ac76380_72298.jpg" alt="오디오엔진 A2+ Wireless DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>오디오엔진 A2+ Wireless<br /><strong>379,050원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=%EC%98%A4%EB%94%94%EC%98%A4%EC%97%94%EC%A7%84+A2%2B+Wireless" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
-<figure style="margin:16px 0"><img src="https://r2.gear4music.com/media/107/1076524/1200/preview.jpg" alt="FiiO SP3 BT DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>FiiO SP3 BT<br /><strong>526,600원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=FiiO+SP3+BT" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+<figure style="margin:16px 0"><img src="https://cdn.mwave.com.au/images/400/audioengine_a2_home_music_system_w_bluetooth_blue_ac76380_72298.jpg" alt="오디오엔진 A2+ Wireless DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>오디오엔진 A2+ Wireless<br /><span style="display:inline-block;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:4px;padding:2px 8px;font-weight:700">⚠ Hi-Res 인증 미확인</span> 공식 인증 표기 확인 안 됨<br /><strong>379,050원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=%EC%98%A4%EB%94%94%EC%98%A4%EC%97%94%EC%A7%84+A2%2B+Wireless" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
+<figure style="margin:16px 0"><img src="https://r2.gear4music.com/media/107/1076524/1200/preview.jpg" alt="FiiO SP3 BT DAC 내장 스피커" style="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:12px" loading="lazy" /><figcaption>FiiO SP3 BT<br /><span style="display:inline-block;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:4px;padding:2px 8px;font-weight:700;letter-spacing:.04em">Hi-Res AUDIO · Hi-Res AUDIO WIRELESS 인증 확인</span><br /><strong>526,600원부터</strong><br /><a href="https://search.danawa.com/dsearch.php?query=FiiO+SP3+BT" target="_blank" rel="noopener noreferrer">구매·가격 확인 →</a></figcaption></figure>
 <img src="/images/jaksim-special/desk-speaker-dac.svg" alt="DAC 내장 책상용 스피커 연결" style="width:100%;height:auto;border-radius:12px" loading="lazy" />
 
 ## 어느 쪽을 고를까요
