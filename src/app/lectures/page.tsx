@@ -9,9 +9,9 @@ import { matchesQuery, RECOMMENDED_KEYWORDS } from "@/lib/search";
 import { KeywordChips } from "@/components/KeywordChips";
 import { CORNERS, coursesForCorner } from "@/lib/corners";
 
-const title = "바이브코딩 강좌";
+const title = "코딩스쿨 강좌";
 const description =
-  "대충영어 코딩스쿨(대충코딩)의 바이브코딩 강좌 목록. 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 바이브 코딩, 영상 제작 자동화를 코딩 몰라도 따라 할 수 있게 안내합니다.";
+  "대충영어 코딩스쿨(대충코딩)의 강좌 목록. 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 홈페이지·자동화, 영상 제작 자동화를 코딩 몰라도 따라 할 수 있게 안내합니다. 카카오톡·인스타·쇼츠 채널별 코너로도 모아 볼 수 있습니다.";
 
 export const metadata: Metadata = {
   title,
@@ -73,10 +73,10 @@ const TABS = [
       "공식 채널·개인 계정·오픈채팅을 구분해 내 길부터 고르고, 개인 계정 자동화와 오픈채팅 챗봇 실습으로 이어지는 코너입니다.",
   },
   {
-    id: "vibe",
-    label: "바이브코딩",
+    id: "homepage-automation",
+    label: "홈페이지·자동화",
     description:
-      "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '네이버 블로그·SNS' 강좌 중 내 채널에 맞는 것부터.",
+      "처음이라면 '홈페이지 만들기'부터. 로그인·데이터가 필요한 서비스는 '웹 서비스 만들기 20강', 콘텐츠 자동화는 '네이버 블로그·SNS' 강좌 중 내 채널에 맞는 것부터. 채널로 찾으려면 위 채널별 코너를 보세요.",
   },
   {
     id: "qa",
@@ -184,16 +184,16 @@ export default async function LecturesPage({
       ? "shorts-programs"
       : tab === "kakao"
         ? "kakao"
-        : tab === "vibe"
-        ? "vibe"
+        : tab === "homepage-automation" || tab === "vibe"
+        ? "homepage-automation"
         : tab === "video"
           ? "video"
           : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
-  const inTrack = (c: Course, track: TabId) =>
+  const inTrack = (c: Course, track: NonNullable<Course["track"]>) =>
     c.track === track || (c.extraTracks?.includes(track) ?? false);
-  const orderedCourses = (order: readonly string[], track: TabId) => {
+  const orderedCourses = (order: readonly string[], track: NonNullable<Course["track"]>) => {
     const ordered = order
       .map((slug) => COURSES.find((c) => c.slug === slug))
       .filter((c) => c !== undefined);
@@ -209,7 +209,7 @@ export default async function LecturesPage({
   );
   const kakaoCourses = orderedCourses(KAKAO_ORDER, "kakao");
   const videoCourses = orderedCourses(VIDEO_ORDER, "video");
-  const vibeCourses = COURSES.filter(
+  const homepageAutomationCourses = COURSES.filter(
     (c) =>
       !inTrack(c, "pickle-muse") &&
       !inTrack(c, "shorts-programs") &&
@@ -229,12 +229,12 @@ export default async function LecturesPage({
         ? kakaoCourses
         : activeTab === "video"
           ? videoCourses
-          : vibeCourses;
+          : homepageAutomationCourses;
   const counts: Record<TabId, number> = {
     "pickle-muse": pickleMuseCourses.length,
     "shorts-programs": shortsProgramCourses.length,
     kakao: kakaoCourses.length,
-    vibe: vibeCourses.length,
+    "homepage-automation": homepageAutomationCourses.length,
     video: videoCourses.length,
     qa: qaCourses.length,
   };
