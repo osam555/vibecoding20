@@ -4,7 +4,7 @@ import { CORNERS, coursesForCorner, featuredCoursesForCorner } from "@/lib/corne
 
 const title = "채널별 코너";
 const description =
-  "대충 코딩 스쿨 강좌를 카카오톡·인스타·쇼츠·유튜브·홈페이지·자동화·무손실 대충영어 채널별 코너로 모아 봅니다.";
+  "대충 코딩 스쿨 강좌를 무손실 대충영어·카카오톡·인스타·쇼츠·유튜브·홈페이지·자동화 채널별 코너로 모아 봅니다.";
 
 export const metadata: Metadata = {
   title,
@@ -19,7 +19,7 @@ export default function CornersPage() {
       <p className="text-sm font-black uppercase tracking-widest text-accent">Corners</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">채널별 코너</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted">
-        내 채널부터 고르세요. 카카오톡, 인스타, 쇼츠처럼 쓰는 채널별로 기존 강좌를 모아
+        내 채널부터 고르세요. 무손실 대충영어, 카카오톡, 인스타처럼 쓰는 채널별로 기존 강좌를 모아
         보여드립니다. 강좌는 복제하지 않고 한곳에서만 관리합니다.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
