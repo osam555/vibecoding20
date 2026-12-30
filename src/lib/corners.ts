@@ -96,6 +96,15 @@ export function getCorner(slug: string): Corner | undefined {
   return CORNERS.find((c) => c.slug === slug);
 }
 
+/** 이 강좌가 해당 코너에 속하는지(채널·extraSlugs 기준) 확인한다. */
+export function isCourseInCorner(cornerSlug: string, courseSlug: string): boolean {
+  const corner = getCorner(cornerSlug);
+  if (!corner) return false;
+  if (corner.extraSlugs?.includes(courseSlug)) return true;
+  const course = COURSES.find((c) => c.slug === courseSlug);
+  return Boolean(course && corner.channels.includes(course.labels[0]));
+}
+
 const LEVEL_ORDER: Record<Course["level"], number> = {
   "왕초보": 0,
   "초급": 1,
