@@ -57,18 +57,6 @@ part: 6개 앱 소개
 | Google Play (Android) | [Speed TOPIK: Korean Test Prep](https://play.google.com/store/apps/details?id=com.eduo.koreanexam) |
 | iOS | 심사 중 (App Store 링크 없음) |
 
-## 복사 프롬프트
-
-```text
-[역할] 너는 나에게 맞는 앱을 골라 주는 도우미야.
-[입력] 내 상황: [예: TOPIK I을 준비 중이에요]
-[단계] 1) 6개 앱 중 맞는 것을 골라줘.
-2) 왜 맞는지 쉬운 말로 알려줘.
-3) 이 앱의 첫 3일 순서를 적어줘.
-[출력] 표로 보여줘. 칸은 앱, 맞는 이유, 첫 3일 순서.
-[검수] 가격과 무료 범위는 확인 날짜와 함께 적고, 모르는 것은 모른다고 적어줘.
-```
-
 ## 오늘의 체크리스트
 
 - [ ] 내 목표가 TOPIK I(1~2급) 준비인지 확인했다

@@ -5,6 +5,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { COURSES, getCourse } from "@/lib/courses";
+import { isCourseInCorner } from "@/lib/corners";
 import { getAllLessons, getCourseSummary, lessonHref } from "@/lib/lessons";
 import { loadCollection, type Skill } from "@/lib/content";
 import { getCoursePrompts, groupByLesson } from "@/lib/course-prompts";
@@ -107,6 +108,9 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const { course } = await params;
   const c = getCourse(course);
   if (!c) notFound();
+
+  // 무손실 대충영어 코너 강좌에는 왕초보용 시작 프롬프트 박스를 넣지 않는다.
+  const hideBeginnerPrompt = isCourseInCorner("english-lossless", course);
 
   // 「피클 100배 사용하기」는 시니어 친화 큰 글씨의 전용 업그레이드 페이지로 보여 준다.
   const lessons = getAllLessons(course);
@@ -235,7 +239,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         </div>
       )}
 
-      <BeginnerPrompt course={c} lessons={lessons} />
+      {!hideBeginnerPrompt && <BeginnerPrompt course={c} lessons={lessons} />}
 
       {course === "miniapp-crm" && (
         <div className="mt-10">
