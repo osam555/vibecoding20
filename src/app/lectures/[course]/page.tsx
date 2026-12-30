@@ -20,6 +20,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/seo";
 import { KeywordChips } from "@/components/KeywordChips";
 import { JaksimCta } from "@/components/JaksimCta";
+import { LevelBadge } from "@/components/LevelBadge";
 
 type Params = { course: string };
 
@@ -168,7 +169,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       </nav>
       <PageHeader scene="courses" className="mt-4">
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 font-bold text-accent">{c.level}</span>
+          <LevelBadge level={c.level} />
           {c.badge && (
             <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">
               {c.badge.replace(/\s*·\s*\d+강\s*$/, "")}
