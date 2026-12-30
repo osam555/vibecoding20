@@ -71,7 +71,7 @@ export const CORNERS: Corner[] = [
     tagline: "피클·뮤즈·클로드로 일 맡기기",
     description:
       "피클 100배 사용하기, 1인 AI 비서 팀, 클로드 스킬, 블로그 자동화, 개인 위키까지 자동화 강좌를 한곳에 모았습니다.",
-    channels: ["자동화", "블로그", "자료관리", "바이브코딩"],
+    channels: ["자동화", "블로그", "자료관리"],
     featuredSlugs: ["pickle-100x", "pickle-ai-assistant", "unified-inbox"],
   },
   {

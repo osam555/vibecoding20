@@ -161,7 +161,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         {c.track === "qa" ? (
           <Link href="/qa" className="hover:text-foreground">← 질의응답 코너</Link>
         ) : (
-          <Link href="/lectures" className="hover:text-foreground">← 바이브 코딩 강좌</Link>
+          <Link href="/lectures" className="hover:text-foreground">← 강좌 목록</Link>
         )}
         {course === "jaksim-special" && (
           <>

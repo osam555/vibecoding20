@@ -1,4 +1,4 @@
-export type Track = "pickle-muse" | "shorts-programs" | "kakao" | "vibe" | "video" | "qa";
+export type Track = "pickle-muse" | "shorts-programs" | "kakao" | "video" | "qa";
 
 export type Course = {
   slug: string;
@@ -977,7 +977,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage",
-    labels: ["홈페이지", "바이브코딩", "제작"],
+    labels: ["홈페이지", "클로드", "제작"],
     needs: "노트북, Claude 계정",
     uploadedAt: "2026-09-20",
     title: "홈페이지 만들기",
@@ -1328,7 +1328,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "antigravity",
-    labels: ["바이브코딩", "앤티그래비티", "제작"],
+    labels: ["홈페이지", "앤티그래비티", "제작"],
     needs: "노트북, 구글 계정",
     uploadedAt: "2026-10-06",
     title: "앤티그래비티로 만들기",
