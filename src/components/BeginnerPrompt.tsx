@@ -27,7 +27,7 @@ export function beginnerPrompt(course: Course, lessons: readonly LessonMeta[]): 
 - 강좌 주소: https://vibecoding20.vercel.app/lectures/${course.slug}
 - 이 강좌에서 배우는 것: ${course.outcome}
 - 준비물: ${course.needs ?? "강좌 안에서 안내하는 대로"}
-- 내 상황: [여기에 내 목적을 한 줄로 적어 주세요. 예: 내 가게 홍보에 쓰고 싶어요]${lessonsBlock}
+- 내 상황: [여기에 내 목적을 한 줄로 적어 주세요. 예: ${course.promptExample ?? "내 가게 홍보에 쓰고 싶어요"}]${lessonsBlock}
 
 [단계]
 1. 먼저 내가 결정해야 할 것만 최대 3개로 짧게 물어봐 줘. 나머지는 네가 정해서 진행해 줘.

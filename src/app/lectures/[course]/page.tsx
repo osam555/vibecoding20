@@ -115,7 +115,13 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
     courseJsonLd(c, lessons.length, total, courseShareImage(c).url),
     ...(c.faq ? [faqJsonLd(c.faq)] : []),
     breadcrumbJsonLd(
-      c.track === "qa"
+      c.back
+        ? [
+            { name: "홈", path: "/" },
+            { name: c.back.label.replace(/^←\s*/, ""), path: c.back.href },
+            { name: c.title, path: `/lectures/${c.slug}` },
+          ]
+        : c.track === "qa"
         ? [
             { name: "홈", path: "/" },
             { name: "질의응답", path: "/qa" },
@@ -151,6 +157,11 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
 
   const summary = getCourseSummary(course);
   const courseSampleData = COURSE_SAMPLES[course];
+  const backLink =
+    c.back ??
+    (c.track === "qa"
+      ? { href: "/qa", label: "← 질의응답 코너" }
+      : { href: "/lectures", label: "← 강좌 목록" });
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
@@ -158,11 +169,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       <CourseViewTracker slug={c.slug} />
       {course === "jaksim-special" && <LectureImageZoom />}
       <nav className="text-base text-muted">
-        {c.track === "qa" ? (
-          <Link href="/qa" className="hover:text-foreground">← 질의응답 코너</Link>
-        ) : (
-          <Link href="/lectures" className="hover:text-foreground">← 강좌 목록</Link>
-        )}
+        <Link href={backLink.href} className="hover:text-foreground">{backLink.label}</Link>
         {course === "jaksim-special" && (
           <>
             <span className="mx-2">·</span>
@@ -187,8 +194,8 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <p className="mt-2 text-lg text-muted">{c.tagline}</p>
         <p className="mt-4 max-w-2xl leading-relaxed">{c.description}</p>
         <p className="mt-3 text-sm text-muted">
-          총 {lessons.length}강 · {durationLabel(total)}
-          {lessons.length > 1 ? " · 순서대로 하루 한 강씩" : ""}
+          {c.progressNote ??
+            `총 ${lessons.length}강 · ${durationLabel(total)}${lessons.length > 1 ? " · 순서대로 하루 한 강씩" : ""}`}
         </p>
         <dl className="mt-6 grid gap-3 text-base sm:grid-cols-3">
           <div className="rounded-xl border border-line bg-card p-4">
@@ -388,7 +395,9 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               ))}
             </ul>
             <p className="mt-5 flex flex-wrap gap-4">
-              <Link href="/qa" className="font-bold text-accent hover:underline">질의응답 코너 전체 보기 →</Link>
+              <Link href={backLink.href} className="font-bold text-accent hover:underline">
+                {(c.back ? backLink.label.replace(/^←\s*/, "") : "질의응답 코너")} 전체 보기 →
+              </Link>
               <Link href="/lectures/jaksim-special" className="font-bold text-accent hover:underline">작심 특강 강좌로 돌아가기 →</Link>
             </p>
           </section>
