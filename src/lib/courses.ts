@@ -32,6 +32,12 @@ export type Course = {
   related?: readonly { href: string; title: string }[];
   /** 관련 링크 묶음 제목 (기본: 관련 질의응답) */
   relatedTitle?: string;
+  /** 강좌 상단의 소요 시간·진행 안내 줄을 바꿔 보여 줄 때 (기본: 총 N강 · 약 N분 · 순서대로 하루 한 강씩) */
+  progressNote?: string;
+  /** 왕초보용 시작 프롬프트의 [내 상황] 예시 (기본: 내 가게 홍보에 쓰고 싶어요) */
+  promptExample?: string;
+  /** 좌측 상단 뒤로 가기 링크 (기본: 질의응답 트랙 → /qa, 그 외 → /lectures) */
+  back?: { href: string; label: string };
 };
 
 export const COURSES: Course[] = [
@@ -294,21 +300,29 @@ export const COURSES: Course[] = [
     track: "qa",
     uploadedAt: "2026-12-30",
     ogImage: "/share/course-qa-lossless-how-to-listen.jpg",
-    title: "5개 앱 소개 — 대충영어·청각회춘·속청성경·마마토크·Speed Korean",
-    tagline: "목적부터 고르세요 — 영어 듣기, 청력 훈련, 성경, 가족 영어, 한국어 듣기",
-    description: "오쌤이 운영하는 5개 앱을 목적별로 소개합니다. 1강 영어듣기 대충영어 BrainHz 속청, 2강 청각회춘(청력이 먼저, 영어 듣기는 덤), 3강 속청성경(1.5~4배속 AI 음성과 자막), 4강 마마토크, 5강 Speed Korean 순서입니다. 다섯 앱 모두 빠른 소리로 훈련하고 무손실 24비트 WAV를 추구합니다. 가격은 App Store 한국 2026-12-14 확인 기준이며 스토어에서 다시 확인하세요.",
+    title: "오쌤의 6개 앱 한눈에 고르기 — 대충영어·청각회춘·속청성경·마마토크·Speed Korean·Speed TOPIK",
+    tagline: "목적부터 고르세요 — 영어 듣기, 청각 나이, 성경, 태교·영어동화, 한국어 듣기, TOPIK I",
+    description: "오쌤이 운영하는 6개 앱을 목적별로 소개합니다. 1강 영어듣기 대충영어 BrainHz 속청, 2강 청각회춘(청각 나이·고주파 듣기 훈련), 3강 속청성경(한·영·중 3개 음성, 1~4배속), 4강 마마토크(무손실 원음 태교동화·국악), 5강 Speed Korean(대충한국어), 6강 Speed TOPIK(TOPIK I 1~2급) 순서입니다. 대충영어·청각회춘·속청성경·마마토크는 압축하지 않은 WAV 원음을 쓰고, 각 앱의 가격·무료 범위와 확인한 링크를 2026-12-30 기준으로 적었습니다. 스토어 가격은 바뀔 수 있으니 설치 전에 다시 확인하세요.",
     level: "왕초보",
     audience: "어떤 앱부터 시작할지 고르는 분",
-    outcome: "내 목적에 맞는 앱 1개를 고르고 첫 1주일 순서를 정합니다.",
-    parts: ["1강 · 대충영어", "2강 · 청각회춘", "3강 · 속청성경", "4강 · 마마토크", "5강 · Speed Korean"],
-    badge: "앱 소개 · 5강",
-    highlights: ["목적별 5개 앱 비교표", "가격은 확인 날짜와 함께 표시", "무손실 24비트 WAV를 추구하는 이유", "복사 프롬프트와 체크리스트"],
-    keywords: ["대충영어 앱", "청각회춘", "속청성경", "마마토크", "Speed Korean", "무손실 속청"],
+    outcome: "내 목적에 맞는 앱 1개를 고르고 첫 3일 시작 순서를 정합니다.",
+    progressNote: "총 6강 · 내 목적에 맞는 앱 1개만 골라 바로 시작",
+    promptExample: "단어는 아는데 영어가 안 들려요 / 청력 나이가 궁금해요 / TOPIK I을 준비 중이에요",
+    back: { href: "/corners/english-lossless", label: "← 무손실 대충영어 코너" },
+    relatedTitle: "함께 보면 좋은 코너",
+    parts: ["1강 · 대충영어", "2강 · 청각회춘", "3강 · 속청성경", "4강 · 마마토크", "5강 · Speed Korean", "6강 · Speed TOPIK"],
+    badge: "앱 소개 · 6강",
+    highlights: ["6개 앱 이미지와 비교표", "목적·핵심 기능·추천 대상·바로가기 한눈에", "가격과 링크는 2026-12-30 확인 기준", "앱마다 첫 3일 시작 순서와 체크리스트"],
+    keywords: ["대충영어 앱", "청각회춘", "속청성경", "마마토크", "Speed Korean", "대충한국어", "Speed TOPIK", "TOPIK I", "무손실 속청"],
     related: [
+      { href: "/corners/english-lossless", title: "무손실 대충영어 코너" },
       { href: "/lectures/lossless-audio", title: "무손실 음원 코너" },
       { href: "/lectures/jaksim-special", title: "작심 3개월 과정 특강" },
     ],
-    faq: [{ q: "5개 앱 중 무엇부터 시작하나요?", a: "목적부터 고르세요. 영어 듣기는 대충영어, 청력 훈련은 청각회춘, 성경은 속청성경, 가족 영어는 마마토크, 한국어 듣기는 Speed Korean입니다." }],
+    faq: [
+      { q: "6개 앱 중 무엇부터 시작하나요?", a: "목적부터 고르세요. 영어 듣기는 대충영어, 청각 나이와 고주파 훈련은 청각회춘, 성경 듣기는 속청성경, 태교·영어동화는 마마토크, 한국어 듣기는 Speed Korean(대충한국어), TOPIK I 준비는 Speed TOPIK입니다." },
+      { q: "청각회춘은 의료 검사인가요?", a: "아니요. 청각 나이와 가청 주파수 측정은 참고용 자가 측정이며 의학적 진단이 아닙니다. 청각 이상이 의심되면 전문 의료기관에서 검사하세요." },
+    ],
   },
   {
     slug: "sound-brain-papers",
