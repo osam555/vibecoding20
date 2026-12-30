@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 import { matchesQuery, RECOMMENDED_KEYWORDS } from "@/lib/search";
 import { KeywordChips } from "@/components/KeywordChips";
+import { CORNERS, coursesForCorner } from "@/lib/corners";
 
 const title = "바이브코딩 강좌";
 const description =
@@ -297,6 +298,25 @@ export default async function LecturesPage({
         </Link>
       </form>
       <div className="mb-5"><KeywordChips keywords={RECOMMENDED_KEYWORDS} title="인기·추천 키워드" /></div>
+      <nav aria-label="채널별 코너" className="mb-6 rounded-2xl border border-line bg-card p-4">
+        <p className="text-sm font-black">
+          채널별 코너{" "}
+          <Link href="/corners" className="ml-1 text-accent underline underline-offset-4">
+            전체 보기 →
+          </Link>
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CORNERS.map((corner) => (
+            <Link
+              key={corner.slug}
+              href={`/corners/${corner.slug}`}
+              className="inline-flex h-9 items-center justify-center rounded-full border border-line bg-background px-4 text-sm font-black leading-none transition hover:border-accent hover:text-accent"
+            >
+              {corner.title.replace(" 코너", "")} {coursesForCorner(corner).length}
+            </Link>
+          ))}
+        </div>
+      </nav>
       {(query || beginnerOnly) && (
         <p className="mb-5 text-base font-bold" role="status">
           {query ? `“${q}” 검색 결과 ` : "왕초보 강좌 "}
