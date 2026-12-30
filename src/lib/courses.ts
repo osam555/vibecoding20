@@ -1010,6 +1010,7 @@ export const COURSES: Course[] = [
     labels: ["홈페이지", "랜딩페이지", "마케팅"],
     needs: "노트북, Claude Code 계정, 소개할 제품·행사 정보",
     uploadedAt: "2026-09-21",
+    ogImage: "/share/landing-page-thumb-20261230.png",
     title: "랜딩페이지 만들기",
     tagline: "15가지 사례로 배우는, 전환율 높은 한 페이지 만들기",
     description:
