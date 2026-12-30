@@ -239,7 +239,7 @@ export default async function LecturesPage({
   };
 
   const isBeginner = (c: Course) =>
-    /왕초보|완전 초보|초보|입문/.test(c.level);
+    c.level === "왕초보";
   const searched = query
     ? COURSES.filter((c) => matchesQuery(`${c.title} ${c.tagline} ${c.description} ${c.level} ${(c.keywords ?? []).join(" ")} ${(c.highlights ?? []).join(" ")}`, query))
     : tabCourses;

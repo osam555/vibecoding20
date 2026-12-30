@@ -7,6 +7,7 @@ import type { Course } from "@/lib/courses";
 import { WindowBar } from "@/components/scene/WindowBar";
 import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 import { ShareButtons } from "@/components/ShareButtons";
+import { LevelBadge } from "@/components/LevelBadge";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   const isProgram = Boolean(course.programUrl);
@@ -46,9 +47,9 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           </span>
         )}
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 font-bold text-accent">{course.level}</span>
+          <LevelBadge level={course.level} />
           {badge && (
-            <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">{badge}</span>
+            <span className="inline-flex h-7 items-center justify-center rounded-full border border-line px-2.5 font-bold leading-none text-muted">{badge}</span>
           )}
           {lessonCount > 0 && <span className="font-bold text-muted">{lessonCount}강</span>}
         </div>
