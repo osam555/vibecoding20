@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordCourseView } from "@/lib/course-view-client";
 
 /**
  * 인기강좌 Top 10 슬라이드.
- * 순위는 첫화면 대표 강좌(FEATURED) 순서를 기준으로, 실제 강좌 썸네일(ogImage)이
- * 있는 강좌 10개를 골랐다. 썸네일 안에 이미 큰 제목이 있어 강좌 제목은
- * 이미지 아래 캡션 바에 순위와 함께 따로 보여준다.
+ * 후보는 실제 강좌 썸네일(ogImage)이 있는 강좌 10개이고, **순위는 실제 조회수
+ * 내림차순**이다(2026-12-31 수정 — 전에는 고정 순서에 조회수 숫자만 붙어
+ * 1위 45회·8위 14회·3위 1회처럼 순위가 숫자와 어긋났다).
+ * 썸네일 안에 이미 큰 제목이 있어 강좌 제목은 이미지 아래 캡션 바에
+ * 순위와 함께 따로 보여준다.
  */
 const SLIDES = [
   {
@@ -102,6 +104,20 @@ export function HeroSlideshow() {
   const [paused, setPaused] = useState(false);
   const [views, setViews] = useState<Record<string, number> | null>(null);
 
+  /* 대표 슬라이드(첫 장)는 고정하고, 강좌 10개는 조회수 내림차순으로 정렬한다.
+     조회수를 아직 못 읽었으면 원래 순서를 유지하고(숫자를 지어내지 않는다),
+     동점이면 원래 순서를 지킨다(안정 정렬). 15초마다 조회수를 다시 읽으므로
+     순위가 바뀌면 슬라이드 순서도 따라 바뀐다 — 표시 숫자는 늘 내림차순이다. */
+  const slides = useMemo(() => {
+    const [cover, ...courses] = SLIDES;
+    if (!views) return SLIDES;
+    const ranked = courses
+      .map((slide, i) => ({ slide, i, count: views[slide.slug] ?? 0 }))
+      .sort((a, b) => b.count - a.count || a.i - b.i)
+      .map(({ slide }) => slide);
+    return [cover, ...ranked];
+  }, [views]);
+
   const refreshViews = useCallback(() => {
     fetch("/api/course-views", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -151,7 +167,7 @@ export function HeroSlideshow() {
   // 자동으로 넘어간 슬라이드는 세지 않고, 직접 골라 본 강좌는 go에서 센다.
   useEffect(() => {
     const id = window.setTimeout(() => {
-      if (document.visibilityState === "visible") countView(SLIDES[0].slug);
+      if (document.visibilityState === "visible") countView(slides[0].slug);
     }, 1000);
     return () => window.clearTimeout(id);
   }, [countView]);
@@ -160,19 +176,19 @@ export function HeroSlideshow() {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(
-      () => setIndex((i) => (i + 1) % SLIDES.length),
+      () => setIndex((i) => (i + 1) % slides.length),
       INTERVAL_MS,
     );
     return () => window.clearInterval(id);
   }, [paused]);
 
   const go = (next: number) => {
-    const target = ((next % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    const target = ((next % slides.length) + slides.length) % slides.length;
     setIndex(target);
-    countView(SLIDES[target].slug);
+    countView(slides[target].slug);
   };
 
-  const slide = SLIDES[index];
+  const slide = slides[index];
   const viewCount = index === 0 || !views ? null : (views[slide.slug] ?? 0);
   const showViews = viewCount !== null && viewCount >= MIN_VIEWS_TO_SHOW;
 
@@ -200,7 +216,7 @@ export function HeroSlideshow() {
       </div>
 
       <div className="relative aspect-[16/9] w-full">
-        {SLIDES.map((item, i) => (
+        {slides.map((item, i) => (
           <Link
             key={item.href}
             href={item.href}
@@ -223,7 +239,7 @@ export function HeroSlideshow() {
         ))}
 
         <span className="absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
-          {index === 0 ? "대표" : `${index} / ${SLIDES.length - 1}`}
+          {index === 0 ? "대표" : `${index} / ${slides.length - 1}`}
         </span>
       </div>
 
@@ -256,7 +272,7 @@ export function HeroSlideshow() {
             ‹
           </button>
           <div className="flex items-center gap-1.5">
-            {SLIDES.map((item, i) => (
+            {slides.map((item, i) => (
               <button
                 key={item.href}
                 type="button"
