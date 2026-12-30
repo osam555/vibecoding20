@@ -92,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body id="top" className="min-h-full flex flex-col bg-background text-foreground">
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <header className="sticky top-0 z-20 border-b border-line bg-background/85 backdrop-blur">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-12">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:px-8 lg:px-4 xl:px-8">
             <div className="flex shrink-0 items-center gap-3">
               <LogoAdminLink>
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
@@ -112,7 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 href="https://brain-hz.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group hidden h-9 items-center gap-2 rounded-full border border-line bg-card pl-1.5 pr-3.5 shadow-sm transition-colors hover:border-accent/40 hover:bg-accent-soft md:flex lg:hidden xl:flex"
+                className="group hidden h-9 items-center gap-2 rounded-full border border-line bg-card pl-1.5 pr-3.5 shadow-sm transition-colors hover:border-accent/40 hover:bg-accent-soft md:flex lg:hidden"
                 title="대충영어 (brain-hz.com)"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm transition-transform group-hover:scale-105" aria-hidden="true">
@@ -123,12 +123,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </a>
             </div>
             <HeaderStats />
-            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-              <form action="/search" method="get" className="hidden items-center lg:flex" role="search">
+            <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+              <form action="/search" method="get" className="hidden items-center xl:flex" role="search">
                 <label className="sr-only" htmlFor="header-search">사이트 검색</label>
-                <input id="header-search" name="q" type="search" placeholder="검색 — 무손실, 소리영작" className="h-10 w-44 rounded-full border border-line bg-card px-4 text-sm outline-none focus:border-accent" />
+                <input id="header-search" name="q" type="search" placeholder="검색 — 무손실" className="h-10 w-40 rounded-full border border-line bg-card px-4 text-sm outline-none focus:border-accent" />
               </form>
-              <Link href="/search" aria-label="사이트 검색" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-card px-3 text-sm font-black text-muted transition hover:border-accent hover:text-accent lg:hidden">
+              <Link href="/search" aria-label="사이트 검색" className="hidden min-h-[44px] items-center rounded-full border border-line bg-card px-3 text-sm font-black text-muted transition hover:border-accent hover:text-accent sm:inline-flex xl:hidden">
                 검색
               </Link>
               <NavLinks />

@@ -93,6 +93,8 @@ const SLIDES = [
 ] as const;
 
 const INTERVAL_MS = 3500;
+/** 조회수가 이보다 적으면 숫자를 보여 주지 않고 「강좌 보기 →」만 둔다. */
+const MIN_VIEWS_TO_SHOW = 10;
 
 /** 첫 화면 오른쪽: 인기강좌 Top 10 썸네일을 순위대로 자동 전환해 보여준다. */
 export function HeroSlideshow() {
@@ -107,7 +109,7 @@ export function HeroSlideshow() {
         if (data?.views) setViews(data.views);
       })
       .catch(() => {
-        // 조회수를 못 읽으면 숫자를 지어내지 않고 [–]로 둔다.
+        // 조회수를 못 읽으면 숫자를 지어내지 않고 「강좌 보기 →」만 둔다.
       });
   }, []);
 
@@ -171,6 +173,8 @@ export function HeroSlideshow() {
   };
 
   const slide = SLIDES[index];
+  const viewCount = index === 0 || !views ? null : (views[slide.slug] ?? 0);
+  const showViews = viewCount !== null && viewCount >= MIN_VIEWS_TO_SHOW;
 
   return (
     <div
@@ -235,9 +239,9 @@ export function HeroSlideshow() {
           <span className="mt-1 flex items-center justify-between gap-3 text-sm font-medium text-muted">
             <span className="truncate">{slide.desc}</span>
             <span className="shrink-0 font-bold text-accent" data-course-views>
-              {index === 0
-                ? "강좌 보기 →"
-                : `조회수 [${views ? (views[slide.slug] ?? 0).toLocaleString("ko-KR") : "–"}]회 · 강좌 보기 →`}
+              {showViews
+                ? `조회수 ${viewCount.toLocaleString("ko-KR")}회 · 강좌 보기 →`
+                : "강좌 보기 →"}
             </span>
           </span>
         </Link>
