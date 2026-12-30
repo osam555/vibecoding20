@@ -33,6 +33,8 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "pickle-100x": { url: "/images/lectures/pickle-100x-og-1280x720.jpg", width: 1280, height: 720 },
   // 2026-12-30 새 썸네일(한글 타이틀 + 샘플 목업 1200×630). 카톡 캐시를 피하려고 파일명에 날짜를 붙였다.
   "landing-page": { url: "/share/landing-page-thumb-20261230.png", ...WIDE },
+  // 2026-12-31 소리·뇌 연구 논문 9선 — 핵심 한 줄을 담은 새 한글 썸네일(1200×630).
+  "sound-brain-papers": { url: "/share/sound-brain-papers-thumb-20261231.png", ...WIDE },
   // 질의응답 7개 강좌와 라이브 강의→강좌: 카톡이 못 여는 SVG 원본을 같은 그림 JPG(1200x630)로 만든다.
   // 다시 만들 때: node scripts/make-share-images.mjs svg
   "qa-speed-feels-different": { url: "/share/course-qa-speed-feels-different.jpg", ...WIDE },

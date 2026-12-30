@@ -239,6 +239,19 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         </div>
       )}
 
+      {course === "sound-brain-papers" && (
+        <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-sm">
+          <Image
+            src="/share/sound-brain-papers-thumb-20261231.png"
+            alt="안 들리는 소리가 뇌를 바꾼다 — 소리·뇌 연구 논문 9선. 귀에 안 들리는 고음이 뇌에 남긴 흔적, 논문 9건을 쉬운 말로"
+            width={1200}
+            height={630}
+            priority
+            className="aspect-[1200/630] w-full object-cover"
+          />
+        </div>
+      )}
+
       {!hideBeginnerPrompt && <BeginnerPrompt course={c} lessons={lessons} />}
 
       {course === "miniapp-crm" && (
