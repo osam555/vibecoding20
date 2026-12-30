@@ -1,11 +1,11 @@
 ---
 title: 오쌤의 6개 앱 한눈에 고르기 — 대충영어·청각회춘·속청성경·마마토크·Speed Korean·Speed TOPIK
-updated: '2026-12-30'
+updated: '2026-12-31'
 ---
 
 ## 목적부터 고르세요
 
-6개 앱은 목적이 서로 다릅니다. 아래 표에서 내 목적과 맞는 앱 1개를 먼저 고르고, 그 강의의 첫 3일 순서만 따라 하면 됩니다. 가격과 무료 범위, 링크는 2026-12-30 확인 기준이며 스토어에서 바뀔 수 있습니다.
+6개 앱은 목적이 서로 다릅니다. 아래 표에서 내 목적과 맞는 앱 1개를 먼저 고르고, 그 강의의 첫 3일 순서만 따라 하면 됩니다. 가격과 무료 범위는 2026-12-30, 링크는 2026-12-31 확인 기준이며 스토어에서 바뀔 수 있습니다.
 
 | 앱 | 목적 | 핵심 기능 한 줄 | 추천 대상 | 바로가기 |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ updated: '2026-12-30'
 | <img src="/images/evidence/app-bible.svg" alt="속청성경 앱 카드 — 무손실 원음으로 듣는 말씀 훈련" width="140" style="height:auto;border-radius:10px" loading="lazy" /><br />**속청성경** | 성경 듣기 | 한·영·중 3개 음성, 7개 언어 자막으로 1~4배속 듣기 | 성경을 배속으로 듣고 싶은 분 | [소개](https://brain-hz.com/apps/bible)<br />[iOS](https://apps.apple.com/kr/app/id6779308306)<br />[Android](https://play.google.com/store/apps/details?id=app.speedbible.mobile) |
 | <img src="/images/evidence/app-mamatalk.svg" alt="마마토크 앱 카드 — 무손실 원음으로 듣는 태교동화" width="140" style="height:auto;border-radius:10px" loading="lazy" /><br />**마마토크** | 태교음악 · 영어동화 | 44.1kHz WAV 원음 태교동화와 국악 정악, 한·영 자막 | 임산부·영유아 부모 | [소개](https://brain-hz.com/apps/mamatalk)<br />[웹 듣기](https://mamatalk.space)<br />[iOS](https://apps.apple.com/kr/app/id6797025159)<br />[Android](https://play.google.com/store/apps/details?id=app.mamatalk.mobile) |
 | <img src="/images/evidence/app-korean.svg" alt="대충한국어(Speed Korean) 앱 카드 — 외국인을 위한 한국어 속청 앱" width="140" style="height:auto;border-radius:10px" loading="lazy" /><br />**Speed Korean** (대충한국어) | 한국어 듣기 | 한국어 2→5배속 속청·쉐도잉·K-POP, 세 교재 각 60과 | 한국어를 배우는 외국인, K-POP·K-뷰티로 익히고 싶은 분 | [소개](https://brain-hz.com/apps/korean)<br />[웹 듣기](https://speedkorean.app)<br />[Android](https://play.google.com/store/apps/details?id=com.osam.speedkorean) |
-| <img src="/images/evidence/app-topik.svg" alt="Speed TOPIK 앱 카드 — 외국인을 위한 TOPIK I 듣기·읽기·모의고사 앱" width="140" style="height:auto;border-radius:10px" loading="lazy" /><br />**Speed TOPIK** | TOPIK I 준비 | TOPIK I 16유형 연습 160문항·모의고사 2회·대화 20과·단어 372개 | TOPIK I(1~2급)을 준비하는 외국인 학습자 | [Google Play](https://play.google.com/store/apps/details?id=com.eduo.koreanexam) |
+| <img src="/images/evidence/app-topik.svg" alt="Speed TOPIK 앱 카드 — 외국인을 위한 TOPIK I 듣기·읽기·모의고사 앱" width="140" style="height:auto;border-radius:10px" loading="lazy" /><br />**Speed TOPIK** | TOPIK I 준비 | TOPIK I 16유형 연습 160문항·모의고사 2회·대화 20과·단어 372개 | TOPIK I(1~2급)을 준비하는 외국인 학습자 | [iOS](https://apps.apple.com/kr/app/id6853028618)<br />[Google Play](https://play.google.com/store/apps/details?id=com.eduo.koreanexam) |
 
 ## 한 줄 안내
 
