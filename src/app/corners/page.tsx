@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CORNERS, coursesForCorner } from "@/lib/corners";
+import { CORNERS, coursesForCorner, featuredCoursesForCorner } from "@/lib/corners";
 
 const title = "채널별 코너";
 const description =
-  "대충 코딩 스쿨 강좌를 카카오톡·인스타·쇼츠·유튜브·홈페이지·자동화·영어·무손실 채널별 코너로 모아 봅니다.";
+  "대충 코딩 스쿨 강좌를 카카오톡·인스타·쇼츠·유튜브·홈페이지·자동화·무손실 대충영어 채널별 코너로 모아 봅니다.";
 
 export const metadata: Metadata = {
   title,
@@ -37,6 +37,12 @@ export default function CornersPage() {
               <h2 className="mt-3 text-2xl font-black tracking-tight">{corner.title}</h2>
               <p className="mt-1 font-bold text-accent">{corner.tagline}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{corner.description}</p>
+              <p className="mt-3 text-sm font-bold leading-relaxed">
+                대표 강좌:{" "}
+                {featuredCoursesForCorner(corner)
+                  .map((c, i) => `${i + 1}. ${c.title.split(" — ")[0]} (${c.level})`)
+                  .join(" → ")}
+              </p>
               <span className="mt-4 inline-flex h-9 items-center justify-center rounded-full bg-[#14532d] px-4 text-sm font-black leading-none text-white">
                 코너 들어가기 →
               </span>
