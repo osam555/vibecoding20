@@ -29,11 +29,10 @@ const NAV: NavItem[] = [
         title: "강좌 분류",
         items: [
           { href: "/lectures?tab=pickle-muse", label: "피클·뮤즈 에이전트", desc: "AI 비서에게 일 맡기기", icon: "agent" },
-          { href: "/lectures?tab=shorts-programs", label: "쇼츠 자동화 프로그램", desc: "클릭해서 바로 쓰는 도구", icon: "play" },
+          { href: "/lectures?tab=shorts-video", label: "쇼츠·영상제작", desc: "프로그램부터 대본·편집·업로드까지", icon: "film" },
           { href: "/lectures?tab=kakao", label: "카톡 자동화", desc: "내 상황에 맞는 방법 비교", icon: "chat" },
           { href: "/lectures?tab=homepage-automation", label: "홈페이지·자동화", desc: "홈페이지와 웹 서비스 만들기", icon: "code" },
           { href: "/corners", label: "채널별 코너", desc: "카카오톡·인스타·쇼츠로 찾기", icon: "list" },
-          { href: "/lectures?tab=video", label: "영상 제작 자동화", desc: "대본부터 업로드까지", icon: "film" },
         ],
       },
       {
