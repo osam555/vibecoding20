@@ -61,6 +61,7 @@ const EVIDENCE_CARDS = [
   { badge: "앱", label: "속청성경", desc: "한·영·중 성경 듣기 훈련", src: "/images/evidence/app-bible.svg", href: "https://brain-hz.com/apps/bible" },
   { badge: "앱", label: "마마토크", desc: "무손실 원음 태교음악과 영어동화", src: "/images/evidence/app-mamatalk.svg", href: "https://brain-hz.com/apps/mamatalk" },
   { badge: "앱", label: "Speed Korean", desc: "외국인을 위한 한국어 속청 앱", src: "/images/evidence/app-korean.svg", href: "https://brain-hz.com/apps/korean" },
+  { badge: "앱", label: "Speed TOPIK", desc: "외국인을 위한 TOPIK I 듣기·읽기·모의고사 앱", src: "/images/evidence/app-topik.svg", href: "https://play.google.com/store/apps/details?id=com.eduo.koreanexam" },
   { badge: "책", label: "《대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-daechung.svg", href: "https://product.kyobobook.co.kr/detail/S000218549943" },
   { badge: "책", label: "《영어듣기 대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-english-listening.svg", href: "https://product.kyobobook.co.kr/detail/S000221034988" },
   { badge: "책", label: "《웨이브 속청 30일의 기적》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-wave.svg", href: "https://product.kyobobook.co.kr/detail/S000220736240" },
@@ -125,15 +126,16 @@ export default function Home() {
             <div>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-4 py-1.5 text-xs font-bold text-accent">
                 <span className="hero-dot" />
-                무료 · 입문자용 · 하루 1강
+                무료 공개 · 왕초보~중급 · 채널별 7개 코너
               </p>
               <h1 className="text-3xl font-black leading-[1.2] tracking-tight break-keep sm:text-4xl lg:text-[3.2rem]">
-                <span className="hero-text-gradient">홈페이지·쇼츠·카톡 자동화</span>,
+                영어 듣기부터{" "}
+                <span className="hero-text-gradient inline-block whitespace-nowrap">내 홈페이지·내 앱</span>까지,
                 <br />
-                모두 <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
+                <span className="hero-text-gradient">말로 시켜서</span> 만듭니다.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 대충영어·청각회춘·속청성경·대충한국어·Speed TOPIK 등 실제 앱과 brain-hz.com을 운영하며 쌓은 방법을 그대로 나눕니다. 매월 1·2·3주 일요일 밤 9시(줌).
+                대충영어 코딩스쿨, 줄여서 대충코딩. 서울대·전 외교관 오쌤이 직접 운영합니다. 대충영어·청각회춘·속청성경·대충한국어·Speed TOPIK 등 실제 앱과 brain-hz.com을 운영하며 쌓은 방법을 그대로 나눕니다.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
@@ -212,8 +214,8 @@ export default function Home() {
           <div className="hero-stats mt-6 grid grid-cols-2 gap-3 pb-12 sm:grid-cols-4 sm:gap-4">
             {[
               {
-                num: "9개 강좌",
-                label: "랜딩페이지 · 홈페이지 · 쇼츠 등",
+                num: `${COURSES.length}개 강좌`,
+                label: `대표 ${FEATURED_SLUGS.length}개 · 랜딩페이지·홈페이지·쇼츠 등`,
                 href: "#courses",
                 badge: "강좌 목록 ↓",
               },

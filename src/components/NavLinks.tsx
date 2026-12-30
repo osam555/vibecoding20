@@ -18,7 +18,7 @@ const ICONS = {
 } as const;
 
 type SubItem = { href: string; label: string; desc: string; icon: keyof typeof ICONS };
-type NavItem = { href: string; label: string; highlight?: boolean; groups?: { title: string; items: SubItem[] }[] };
+type NavItem = { href: string; label: string; desktopLabel?: string; highlight?: boolean; groups?: { title: string; items: SubItem[] }[] };
 
 const NAV: NavItem[] = [
   {
@@ -44,6 +44,10 @@ const NAV: NavItem[] = [
         ],
       },
     ],
+  },
+  {
+    href: "/corners",
+    label: "코너",
   },
   {
     href: "/jaksim",
@@ -79,7 +83,7 @@ const NAV: NavItem[] = [
     ],
   },
   { href: "/homepage", label: "홈피 구축사례" },
-  { href: "/shorts-programs", label: "쇼츠 자동화 프로그램" },
+  { href: "/shorts-programs", label: "쇼츠 자동화 프로그램", desktopLabel: "쇼츠 프로그램" },
 ];
 
 const HOVER_CLOSE_MS = 140;
@@ -144,7 +148,8 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
         <Link
           href={item.href}
           aria-current={pathname === item.href ? "page" : undefined}
-          className={`block whitespace-nowrap rounded-lg px-2.5 py-1.5 transition ${
+          title={item.desktopLabel ? item.label : undefined}
+          className={`block whitespace-nowrap rounded-lg px-2 py-1.5 transition ${
             item.highlight
               ? active
                 ? "bg-accent font-bold text-white"
@@ -152,7 +157,7 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
               : `${active ? "bg-accent-soft" : ""} ${tone}`
           } ${FOCUS}`}
         >
-          {item.label}
+          {item.desktopLabel ?? item.label}
         </Link>
       </li>
     );
@@ -181,7 +186,7 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
           href={item.href}
           onClick={close}
           aria-current={pathname === item.href ? "page" : undefined}
-          className={`whitespace-nowrap rounded-lg py-1.5 pl-2.5 pr-1 transition ${tone} ${FOCUS}`}
+          className={`whitespace-nowrap rounded-lg py-1.5 pl-2 pr-1 transition ${tone} ${FOCUS}`}
         >
           {item.label}
         </Link>
@@ -192,7 +197,7 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
           aria-controls={panelId}
           aria-label={`${item.label} 하위 메뉴`}
           onClick={() => setMode((m) => (m === "pinned" ? "closed" : "pinned"))}
-          className={`rounded-lg p-1.5 text-muted transition hover:text-foreground ${FOCUS}`}
+          className={`rounded-lg p-1 text-muted transition hover:text-foreground ${FOCUS}`}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={open ? "rotate-180" : ""}>
             <path d="M2 4l4 4 4-4" />
@@ -220,7 +225,7 @@ export function NavLinks() {
   const pathname = usePathname();
   return (
     <nav aria-label="주 메뉴" className="hidden lg:block">
-      <ul className="flex items-center gap-0.5 text-sm">
+      <ul className="flex items-center text-sm">
         {NAV.map((item) => (
           <DesktopItem key={item.href} item={item} pathname={pathname} />
         ))}
@@ -259,7 +264,7 @@ export function MobileNav() {
   return (
     <details ref={ref} className="group/menu lg:hidden">
       <summary
-        className={`flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-line bg-card px-3 text-sm font-bold [&::-webkit-details-marker]:hidden ${FOCUS}`}
+        className={`flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-line bg-card px-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden sm:px-3 ${FOCUS}`}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M2 4h12M2 8h12M2 12h12" className="group-open/menu:hidden" />
@@ -298,6 +303,13 @@ export function MobileNav() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/search"
+            onClick={close}
+            className={`mt-2 flex min-h-11 items-center justify-between rounded-xl border border-line px-3 text-sm font-black text-foreground ${FOCUS}`}
+          >
+            사이트 검색 <span aria-hidden="true" className="text-muted">→</span>
+          </Link>
           <Link
             href="/admin"
             onClick={close}

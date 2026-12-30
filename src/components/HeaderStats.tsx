@@ -37,10 +37,10 @@ export function HeaderStats() {
       data-header-visitor-counter
       aria-label={`오늘 방문 ${today}명`}
       title="오늘 방문객 수"
-      className="flex shrink-0 items-center rounded-full border border-line bg-card px-2.5 py-1 text-[11px] font-bold leading-none text-muted sm:px-3 sm:text-xs"
+      className="flex shrink-0 items-center rounded-full border border-line bg-card px-2 py-1 text-[11px] font-bold leading-none text-muted sm:px-3 sm:text-xs"
     >
       <span className="whitespace-nowrap">
-        오늘 [<span className="font-black text-foreground">{today}</span>]명
+        오늘 <span className="font-black text-foreground">{today}</span>명
       </span>
     </div>
   );
