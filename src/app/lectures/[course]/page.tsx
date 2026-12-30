@@ -22,6 +22,7 @@ import { KeywordChips } from "@/components/KeywordChips";
 import { JaksimCta } from "@/components/JaksimCta";
 import { LevelBadge } from "@/components/LevelBadge";
 import { CourseLabels } from "@/components/CourseLabels";
+import { BeginnerPrompt } from "@/components/BeginnerPrompt";
 
 type Params = { course: string };
 
@@ -133,6 +134,9 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       <>
         <JsonLd data={jsonLd} />
         <CourseViewTracker slug={c.slug} />
+        <div className="mx-auto max-w-5xl px-4 pt-12">
+          <BeginnerPrompt course={c} lessons={lessons} />
+        </div>
         <Pickle100xGuide />
       </>
     );
@@ -210,6 +214,8 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         )}
         <ShareButtons title={c.title} description={c.tagline} path={`/lectures/${course}`} />
       </PageHeader>
+
+      <BeginnerPrompt course={c} lessons={lessons} />
 
       {course === "miniapp-crm" && (
         <div className="mt-10">
