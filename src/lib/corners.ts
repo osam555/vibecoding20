@@ -39,10 +39,10 @@ export const CORNERS: Corner[] = [
   },
   {
     slug: "shorts",
-    title: "쇼츠 코너",
+    title: "쇼츠·영상제작 코너",
     tagline: "소재 찾기부터 자동 업로드까지",
     description:
-      "릴스 공장, 쇼츠 헌터·대본 작성·릴팩형 제작·자동 업로드, 해외 쇼츠 재가공, 모션그래픽 쇼츠까지 세로 영상 강좌를 한곳에 모았습니다.",
+      "릴스 공장, 쇼츠 헌터·대본 작성·릴팩형 제작·자동 업로드, 해외 쇼츠 재가공, 모션그래픽 쇼츠와 롱폼 영상 자동화까지 쇼츠·영상제작 강좌를 한곳에 모았습니다.",
     channels: ["쇼츠", "영상"],
     featuredSlugs: ["reels-factory", "shorts-hunter", "shorts-automation-plan"],
   },

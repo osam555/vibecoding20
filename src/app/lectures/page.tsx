@@ -11,7 +11,7 @@ import { CORNERS, coursesForCorner } from "@/lib/corners";
 
 const title = "코딩스쿨 강좌";
 const description =
-  "대충영어 코딩스쿨(대충코딩)의 강좌 목록. 피클·뮤즈 에이전트, 쇼츠 자동화 프로그램, 카톡 자동화, 홈페이지·자동화, 영상 제작 자동화를 코딩 몰라도 따라 할 수 있게 안내합니다. 카카오톡·인스타·쇼츠 채널별 코너로도 모아 볼 수 있습니다.";
+  "대충영어 코딩스쿨(대충코딩)의 강좌 목록. 피클·뮤즈 에이전트, 쇼츠·영상제작, 카톡 자동화, 홈페이지·자동화를 코딩 몰라도 따라 할 수 있게 안내합니다. 카카오톡·인스타·쇼츠 채널별 코너로도 모아 볼 수 있습니다.";
 
 export const metadata: Metadata = {
   title,
@@ -30,11 +30,16 @@ const PICKLE_MUSE_ORDER = [
   "agent-homepage",
 ] as const;
 
-const SHORTS_PROGRAM_ORDER = [
+const SHORTS_VIDEO_ORDER = [
+  "reels-factory",
   "shorts-hunter",
   "script-writer",
   "reelpack",
   "auto-upload",
+  "topic-shorts",
+  "shorts",
+  "video-automation",
+  "book-shorts-promo",
 ] as const;
 
 const KAKAO_ORDER = [
@@ -46,13 +51,6 @@ const KAKAO_ORDER = [
   "kakao-chatbot",
 ] as const;
 
-const VIDEO_ORDER = [
-  "topic-shorts",
-  "shorts",
-  "video-automation",
-  "book-shorts-promo",
-] as const;
-
 const TABS = [
   {
     id: "pickle-muse",
@@ -61,10 +59,10 @@ const TABS = [
       "피클과 뮤즈 에이전트로 조사·콘텐츠·발행·쇼츠 제작을 자동화하고 수익화로 잇는 강좌입니다.",
   },
   {
-    id: "shorts-programs",
-    label: "쇼츠 자동화 프로그램",
+    id: "shorts-video",
+    label: "쇼츠·영상제작",
     description:
-      "쇼츠 헌터부터 대본 작성, 릴팩형 자동 제작, 자동 업로드까지 클릭해서 바로 쓰는 웹 프로그램입니다.",
+      "쇼츠 헌터·대본 작성·릴팩형 제작·자동 업로드 프로그램부터 릴스 공장, 모션그래픽 쇼츠, 롱폼 영상 자동화까지 소재 찾기·대본·음성·편집·업로드를 한곳에 모았습니다.",
   },
   {
     id: "kakao",
@@ -83,12 +81,6 @@ const TABS = [
     label: "질의응답",
     description:
       "특강에서 실제로 나온 질문과 답변입니다. 앞으로 계속 쌓이는 코너입니다. 무손실 음원, 대충영어 5단계, 청각나이 측정 같은 질문을 하나씩 강좌로 정리했습니다.",
-  },
-  {
-    id: "video",
-    label: "영상 제작 자동화",
-    description:
-      "쇼츠·롱폼 영상을 소재 찾기부터 대본·음성·편집·업로드까지 자동화하는 강좌입니다. 모션그래픽 쇼츠와 쇼츠·영상 자동화 파이프라인을 한곳에 모았습니다.",
   },
 ] as const;
 
@@ -180,35 +172,36 @@ export default async function LecturesPage({
   const activeTab: TabId =
     tab === "qa"
       ? "qa"
-      : tab === "shorts-programs"
-      ? "shorts-programs"
+      : tab === "shorts-video" || tab === "shorts-programs" || tab === "video"
+      ? "shorts-video"
       : tab === "kakao"
         ? "kakao"
         : tab === "homepage-automation" || tab === "vibe"
         ? "homepage-automation"
-        : tab === "video"
-          ? "video"
-          : "pickle-muse";
+        : "pickle-muse";
   const active = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
   const inTrack = (c: Course, track: NonNullable<Course["track"]>) =>
     c.track === track || (c.extraTracks?.includes(track) ?? false);
-  const orderedCourses = (order: readonly string[], track: NonNullable<Course["track"]>) => {
+  const orderedCourses = (
+    order: readonly string[],
+    track: NonNullable<Course["track"]> | readonly NonNullable<Course["track"]>[],
+  ) => {
+    const tracks = Array.isArray(track) ? track : [track];
     const ordered = order
       .map((slug) => COURSES.find((c) => c.slug === slug))
       .filter((c) => c !== undefined);
     const rest = COURSES.filter(
-      (c) => inTrack(c, track) && !order.includes(c.slug),
+      (c) => tracks.some((t) => inTrack(c, t)) && !order.includes(c.slug),
     );
     return [...ordered, ...rest];
   };
   const pickleMuseCourses = orderedCourses(PICKLE_MUSE_ORDER, "pickle-muse");
-  const shortsProgramCourses = orderedCourses(
-    SHORTS_PROGRAM_ORDER,
+  const shortsVideoCourses = orderedCourses(SHORTS_VIDEO_ORDER, [
     "shorts-programs",
-  );
+    "video",
+  ]);
   const kakaoCourses = orderedCourses(KAKAO_ORDER, "kakao");
-  const videoCourses = orderedCourses(VIDEO_ORDER, "video");
   const homepageAutomationCourses = COURSES.filter(
     (c) =>
       !inTrack(c, "pickle-muse") &&
@@ -223,19 +216,16 @@ export default async function LecturesPage({
       ? qaCourses
       : activeTab === "pickle-muse"
       ? pickleMuseCourses
-      : activeTab === "shorts-programs"
-        ? shortsProgramCourses
+      : activeTab === "shorts-video"
+        ? shortsVideoCourses
         : activeTab === "kakao"
         ? kakaoCourses
-        : activeTab === "video"
-          ? videoCourses
-          : homepageAutomationCourses;
+        : homepageAutomationCourses;
   const counts: Record<TabId, number> = {
     "pickle-muse": pickleMuseCourses.length,
-    "shorts-programs": shortsProgramCourses.length,
+    "shorts-video": shortsVideoCourses.length,
     kakao: kakaoCourses.length,
     "homepage-automation": homepageAutomationCourses.length,
-    video: videoCourses.length,
     qa: qaCourses.length,
   };
 
