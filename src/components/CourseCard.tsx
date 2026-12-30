@@ -8,6 +8,7 @@ import { WindowBar } from "@/components/scene/WindowBar";
 import { YoutubeCopyButton } from "@/components/YoutubeCopyButton";
 import { ShareButtons } from "@/components/ShareButtons";
 import { LevelBadge } from "@/components/LevelBadge";
+import { CourseLabels } from "@/components/CourseLabels";
 
 export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
   const isProgram = Boolean(course.programUrl);
@@ -68,6 +69,7 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
       )}
       {course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
       <div className="flex flex-1 flex-col">
+        <div className="mt-3"><CourseLabels labels={course.labels} /></div>
         <p className="mt-3 line-clamp-2 text-base font-medium leading-relaxed">{course.tagline}</p>
         <p className={`mt-2 text-[15px] leading-relaxed text-muted ${expanded ? "" : "line-clamp-2"}`}>
           {course.description}

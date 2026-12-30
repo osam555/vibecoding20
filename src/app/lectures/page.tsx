@@ -241,7 +241,7 @@ export default async function LecturesPage({
   const isBeginner = (c: Course) =>
     c.level === "왕초보";
   const searched = query
-    ? COURSES.filter((c) => matchesQuery(`${c.title} ${c.tagline} ${c.description} ${c.level} ${(c.keywords ?? []).join(" ")} ${(c.highlights ?? []).join(" ")}`, query))
+    ? COURSES.filter((c) => matchesQuery(`${c.title} ${c.tagline} ${c.description} ${c.level} ${c.labels.join(" ")} ${(c.keywords ?? []).join(" ")} ${(c.highlights ?? []).join(" ")}`, query))
     : tabCourses;
   const courses = beginnerOnly ? searched.filter(isBeginner) : searched;
 

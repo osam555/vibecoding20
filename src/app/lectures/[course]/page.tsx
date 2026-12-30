@@ -21,6 +21,7 @@ import { breadcrumbJsonLd, courseJsonLd, faqJsonLd } from "@/lib/seo";
 import { KeywordChips } from "@/components/KeywordChips";
 import { JaksimCta } from "@/components/JaksimCta";
 import { LevelBadge } from "@/components/LevelBadge";
+import { CourseLabels } from "@/components/CourseLabels";
 
 type Params = { course: string };
 
@@ -171,12 +172,13 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           <LevelBadge level={c.level} />
           {c.badge && (
-            <span className="rounded-full border border-line px-2.5 py-1 font-bold text-muted">
+            <span className="inline-flex h-7 items-center justify-center rounded-full border border-line px-2.5 font-bold leading-none text-muted">
               {c.badge.replace(/\s*·\s*\d+강\s*$/, "")}
             </span>
           )}
           {lessons.length > 0 && <span className="font-bold text-muted">{lessons.length}강</span>}
         </div>
+        <div className="mt-2"><CourseLabels labels={c.labels} /></div>
         <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{c.title}</h1>
         <p className="mt-2 text-lg text-muted">{c.tagline}</p>
         <p className="mt-4 max-w-2xl leading-relaxed">{c.description}</p>
