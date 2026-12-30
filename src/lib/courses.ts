@@ -6,6 +6,8 @@ export type Course = {
   tagline: string;
   description: string;
   level: "왕초보" | "초급" | "중급";
+  /** 카드 표시용 키워드 레이블 정확히 3개: 채널·주제 / 도구 / 목적 (색상 3가지) */
+  labels: readonly [string, string, string];
   audience: string;
   outcome: string;
   parts: readonly string[];
@@ -35,6 +37,7 @@ export type Course = {
 export const COURSES: Course[] = [
   {
     slug: "reels-factory",
+    labels: ["쇼츠", "클로드", "영상제작"],
     needs: "컴퓨터, 짧은 녹음 1개, 따라 할 릴스 2~3편",
     track: "video",
     extraTracks: ["pickle-muse"],
@@ -62,6 +65,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "instagram-sonja",
+    labels: ["인스타", "뮤즈", "마케팅"],
     needs: "내 인스타그램 계정 1개, 인사이트에서 팔로워·조회자 연령 확인",
     track: "video",
     extraTracks: ["pickle-muse"],
@@ -91,6 +95,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "live-recording-to-course",
+    labels: ["유튜브", "뮤즈", "영상제작"],
     needs: "내 강의 녹화본 1개, 컴퓨터 또는 휴대폰, 연결할 상품·신청 페이지 주소",
     track: "video",
     extraTracks: ["pickle-muse"],
@@ -117,6 +122,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "jaksim-special",
+    labels: ["영어듣기", "청각회춘", "작심과정"],
     needs: "휴대폰 또는 컴퓨터, 이어폰 권장",
     track: "pickle-muse",
     uploadedAt: "2026-12-27",
@@ -145,6 +151,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-speed-feels-different",
+    labels: ["영어듣기", "무손실", "속청"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-speed-feels-different.jpg",
@@ -166,6 +173,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-daechung-5steps",
+    labels: ["영어듣기", "대충영어", "말하기"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-daechung-5steps.jpg",
@@ -187,6 +195,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-hearing-age-measurement",
+    labels: ["청각회춘", "측정", "영어듣기"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-hearing-age-measurement.jpg",
@@ -208,6 +217,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-app-wav-ai-tts",
+    labels: ["무손실", "WAV", "AI음성"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-app-wav-ai-tts.jpg",
@@ -229,6 +239,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-lossless-how-to-listen",
+    labels: ["무손실", "이어폰", "장비"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-lossless-how-to-listen.jpg",
@@ -250,6 +261,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "lossless-audio",
+    labels: ["무손실", "스피커", "장비"],
     track: "qa",
     uploadedAt: "2026-12-29",
     ogImage: "/share/course-qa-lossless-how-to-listen.jpg",
@@ -276,6 +288,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-subtitle-on-off",
+    labels: ["영어듣기", "속청", "자막"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-subtitle-on-off.jpg",
@@ -297,6 +310,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "qa-site-stuck-community",
+    labels: ["홈페이지", "단톡방", "문제해결"],
     track: "qa",
     uploadedAt: "2026-12-28",
     ogImage: "/share/course-qa-site-stuck-community.jpg",
@@ -320,6 +334,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "instagram-ad-concepts",
+    labels: ["인스타", "뮤즈", "마케팅"],
     needs: "홍보할 상품·과정 하나, 실제 앱 화면 또는 실제 사진, 인스타그램 계정",
     track: "video",
     uploadedAt: "2026-12-26",
@@ -346,6 +361,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "muse-homepage-vercel",
+    labels: ["홈페이지", "뮤즈", "배포"],
     needs: "뮤즈 계정, 버쎌 계정, 만들고 싶은 홈페이지 아이디어",
     track: "pickle-muse",
     uploadedAt: "2026-12-23",
@@ -372,6 +388,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "pickle-100x",
+    labels: ["자동화", "피클", "활용"],
     needs: "피클(AI 비서) 앱이 설치된 스마트폰 — 원하는 사례 하나만 골라 시작해도 됩니다",
     track: "pickle-muse",
     uploadedAt: "2026-12-23",
@@ -402,6 +419,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "miniapp-crm",
+    labels: ["카카오톡", "피클", "고객관리"],
     needs: "피클(AI 비서) 앱이 설치된 스마트폰, 구글 계정(구글 시트), 정리할 고객·지인 명단",
     track: "kakao",
     extraTracks: ["pickle-muse"],
@@ -438,6 +456,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-5years-story",
+    labels: ["카카오톡", "피클", "자동발송"],
     needs: "카카오톡 계정, 피클(AI 비서), 안드로이드 폰(드로이드팟 설정)",
     track: "kakao",
     uploadedAt: "2026-12-21",
@@ -475,6 +494,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts-automation-plan",
+    labels: ["쇼츠", "자동화", "기획"],
     needs: "없음 — 기획서부터 읽고 소재 주제 하나 정하기",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
@@ -500,6 +520,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts-hunter",
+    labels: ["쇼츠", "프로그램", "소재찾기"],
     needs: "YouTube Data API 키(없으면 수동 입력)",
     programUrl: "/tools/shorts-hunter-v1.html",
     uploadedAt: "2026-12-20",
@@ -527,6 +548,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "script-writer",
+    labels: ["쇼츠", "프로그램", "대본"],
     needs: "OpenAI·Claude·Gemini 중 하나의 API 키(없으면 프롬프트 복사)",
     programUrl: "/tools/script-writer-v1.html",
     uploadedAt: "2026-12-20",
@@ -553,6 +575,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "reelpack",
+    labels: ["쇼츠", "프로그램", "영상제작"],
     needs: "OpenAI·Claude·Gemini 중 하나의 API 키(없으면 프롬프트 복사)",
     programUrl: "/tools/reelpack-v1.html",
     uploadedAt: "2026-12-20",
@@ -579,6 +602,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "auto-upload",
+    labels: ["유튜브", "프로그램", "자동업로드"],
     needs: "구글 클라우드 OAuth 클라이언트 ID",
     programUrl: "/tools/auto-upload-v1.html",
     uploadedAt: "2026-12-20",
@@ -606,6 +630,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "pickle-ai-assistant",
+    labels: ["자동화", "피클", "AI비서"],
     needs: "스마트폰, 피클 계정",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
@@ -641,6 +666,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "overseas-shorts-automation",
+    labels: ["쇼츠", "자동화", "재가공"],
     needs: "해외 쇼츠 소재, GPT·AI 성우 도구",
     uploadedAt: "2026-12-20",
     track: "pickle-muse",
@@ -669,6 +695,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "claude-skills-prompt",
+    labels: ["자동화", "클로드", "프롬프트"],
     needs: "Claude 계정, 저장할 프롬프트 하나",
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
@@ -697,6 +724,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "muse-instagram",
+    labels: ["인스타", "뮤즈", "자동화"],
     needs: "뮤즈 계정, 인스타그램 계정",
     uploadedAt: "2026-12-19",
     track: "pickle-muse",
@@ -723,6 +751,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "agent-homepage",
+    labels: ["홈페이지", "에이전트", "제작"],
     needs: "챗지피티·제미나이 계정, 뮤즈·피클 계정, Vercel 계정",
     track: "pickle-muse",
     uploadedAt: "2026-12-19",
@@ -758,6 +787,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "unified-inbox",
+    labels: ["자동화", "AI비서", "통합관리"],
     needs: "노트북, Claude Code, 연결할 채널 계정",
     uploadedAt: "2026-11-09",
     title: "AI 통합 비서 만들기",
@@ -790,6 +820,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-droidpod",
+    labels: ["카카오톡", "피클", "자동발송"],
     needs: "남는 안드로이드 폰",
     track: "kakao",
     uploadedAt: "2026-12-20",
@@ -819,6 +850,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-joyride",
+    labels: ["카카오톡", "ChatGPT", "화면조작"],
     needs: "Android 13 이상 폰, ChatGPT 로그인",
     track: "kakao",
     uploadedAt: "2026-12-20",
@@ -848,6 +880,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-personal-automation",
+    labels: ["카카오톡", "자동화", "개인계정"],
     needs: "카카오톡 계정, 노트북(방식별 부계정·공기계)",
     track: "kakao",
     uploadedAt: "2026-11-09",
@@ -875,6 +908,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "topic-shorts",
+    labels: ["쇼츠", "모션그래픽", "영상제작"],
     needs: "쇼츠 주제 하나, 노트북",
     uploadedAt: "2026-10-20",
     track: "video",
@@ -908,6 +942,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "landing-page",
+    labels: ["홈페이지", "랜딩페이지", "마케팅"],
     needs: "노트북, Claude Code 계정, 소개할 제품·행사 정보",
     uploadedAt: "2026-09-21",
     title: "랜딩페이지 만들기",
@@ -942,6 +977,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage",
+    labels: ["홈페이지", "바이브코딩", "제작"],
     needs: "노트북, Claude 계정",
     uploadedAt: "2026-09-20",
     title: "홈페이지 만들기",
@@ -976,6 +1012,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-youtube",
+    labels: ["홈페이지", "유튜브", "따라하기"],
     needs: "클로드 계정, 깃허브 계정, 내 사진·소개 글",
     uploadedAt: "2026-10-06",
     title: "홈페이지 기초 — 유튜브 따라하기",
@@ -1005,6 +1042,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "homepage-cli",
+    labels: ["홈페이지", "CLI", "고급제작"],
     needs: "홈페이지 만들기 과정 완료, 노트북, Claude Code",
     uploadedAt: "2026-09-21",
     title: "홈페이지 만들기 — 고급",
@@ -1038,6 +1076,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "naver-blog",
+    labels: ["블로그", "자동화", "마케팅"],
     needs: "네이버 계정, 노트북, Claude Code",
     uploadedAt: "2026-09-20",
     title: "네이버 블로그 생성 자동화",
@@ -1070,6 +1109,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "shorts",
+    labels: ["쇼츠", "자동화", "영상제작"],
     needs: "노트북, Claude Code, Google 계정, Typecast·ElevenLabs 중 하나",
     uploadedAt: "2026-09-20",
     track: "video",
@@ -1104,6 +1144,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "video-automation",
+    labels: ["영상", "자동화", "제작"],
     needs: "노트북, 대본 주제, Typecast·Google Flow 계정",
     uploadedAt: "2026-09-25",
     track: "video",
@@ -1141,6 +1182,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "sns",
+    labels: ["SNS", "자동화", "배포"],
     needs: "노트북, Claude Code, 배포할 SNS 계정",
     uploadedAt: "2026-09-20",
     title: "SNS 배포 자동화",
@@ -1175,6 +1217,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "aside",
+    labels: ["자동화", "Aside", "업무"],
     needs: "노트북, Claude Code 데스크탑 앱",
     uploadedAt: "2026-09-21",
     title: "Aside 업무 자동화",
@@ -1214,6 +1257,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "vibe-coding",
+    labels: ["홈페이지", "클로드", "웹서비스"],
     needs: "노트북, Claude Code, Supabase 계정",
     uploadedAt: "2026-09-20",
     title: "웹 서비스 만들기 20강",
@@ -1248,6 +1292,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "personal-wiki",
+    labels: ["자료관리", "클로드", "위키"],
     needs: "노트북, 클로드 데스크탑, 모아 둔 자료",
     uploadedAt: "2026-10-06",
     title: "개인 위키 만들기와 활용",
@@ -1283,6 +1328,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "antigravity",
+    labels: ["바이브코딩", "앤티그래비티", "제작"],
     needs: "노트북, 구글 계정",
     uploadedAt: "2026-10-06",
     title: "앤티그래비티로 만들기",
@@ -1313,6 +1359,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "book-shorts-promo",
+    labels: ["쇼츠", "자동화", "책홍보"],
     needs: "내 책 원고, 노트북",
     uploadedAt: "2026-10-06",
     track: "video",
@@ -1349,6 +1396,7 @@ export const COURSES: Course[] = [
   },
   {
     slug: "kakao-chatbot",
+    labels: ["카카오톡", "챗봇", "자동응답"],
     needs: "안드로이드 공기계, 카톡 부계정, 오픈채팅방",
     track: "kakao",
     uploadedAt: "2026-10-06",
