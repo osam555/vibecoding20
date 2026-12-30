@@ -19,6 +19,15 @@ export type Corner = {
  */
 export const CORNERS: Corner[] = [
   {
+    slug: "english-lossless",
+    title: "무손실 대충영어 코너",
+    tagline: "속청과 무손실 음원, 왜 웨이브인가",
+    description:
+      "작심 3개월 특강, 대충영어 5단계, 청각나이 측정, 무손실 음원 코너와 장비까지 무손실 대충영어 강좌를 한곳에 모았습니다.",
+    channels: ["영어듣기", "청각회춘", "무손실"],
+    featuredSlugs: ["qa-daechung-5steps", "lossless-audio", "jaksim-special"],
+  },
+  {
     slug: "kakao",
     title: "카카오톡 코너",
     tagline: "카톡 자동화, 내 길부터 고르기",
@@ -73,15 +82,6 @@ export const CORNERS: Corner[] = [
       "피클 100배 사용하기, 1인 AI 비서 팀, 클로드 스킬, 블로그 자동화, 개인 위키까지 자동화 강좌를 한곳에 모았습니다.",
     channels: ["자동화", "블로그", "자료관리"],
     featuredSlugs: ["pickle-100x", "pickle-ai-assistant", "unified-inbox"],
-  },
-  {
-    slug: "english-lossless",
-    title: "무손실 대충영어 코너",
-    tagline: "속청과 무손실 음원, 왜 웨이브인가",
-    description:
-      "작심 3개월 특강, 대충영어 5단계, 청각나이 측정, 무손실 음원 코너와 장비까지 무손실 대충영어 강좌를 한곳에 모았습니다.",
-    channels: ["영어듣기", "청각회춘", "무손실"],
-    featuredSlugs: ["qa-daechung-5steps", "lossless-audio", "jaksim-special"],
   },
 ];
 
