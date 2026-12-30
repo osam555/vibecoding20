@@ -222,6 +222,19 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <ShareButtons title={c.title} description={c.tagline} path={`/lectures/${course}`} />
       </PageHeader>
 
+      {course === "landing-page" && (
+        <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-sm">
+          <Image
+            src="/share/landing-page-thumb-20261230.png"
+            alt="랜딩페이지 만들기 — 왕초보 무료 · 8강 · 전환율 설계"
+            width={1200}
+            height={630}
+            priority
+            className="aspect-[1200/630] w-full object-cover"
+          />
+        </div>
+      )}
+
       <BeginnerPrompt course={c} lessons={lessons} />
 
       {course === "miniapp-crm" && (
