@@ -9,6 +9,8 @@ part: 롱폼 · 왜 무손실 대충영어?
 
 ![귀는 몰라도 뇌는 안다](/images/lossless-papers/longform-10.svg?v=4)
 
+### 출처 — Oohashi 등 2000 · Kuribayashi & Nittono 2017 · Teshima & Magatani 2012
+
 ## 먼저 영상 보기 (4분)
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/w1GwCW-lob4" title="MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다 | 왜 무손실 대충영어?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
@@ -71,7 +73,7 @@ part: 롱폼 · 왜 무손실 대충영어?
 ## 복사 프롬프트
 
 ```text
-[역할] 너는 무손실 음원을 쉬운 말로 설명하는 사람이다.
+[역할] 너는 무손실 압축음을 쉬운 말로 설명하는 사람이다.
 [입력] 설명할 상대: [예: 초등학생 자녀를 둔 학부모]
 지금 쓰는 영어 교재 형식: [예: MP3 다운로드]
 [단계] 1) 손실 압축음과 무손실 원음의 차이를 사진 비유 하나로 설명하라.
@@ -91,5 +93,6 @@ part: 롱폼 · 왜 무손실 대충영어?
 
 ## 다음으로 이어 보기
 
-- [무손실 음원 코너](/lectures/lossless-audio) — 이어폰·스피커 고르기
-- [작심 3개월 과정 신청](https://brain-hz.com/jaksim) — 1월 3일 밤 9시 오픈
+- [무손실 압축음 코너](/lectures/lossless-audio) — 이어폰·스피커 고르기
+- [청각나이 1분 맛보기](https://brain-hz.com/hearing-age?ref=paper-l10-course)
+- [작심 3개월 과정 신청](https://brain-hz.com/jaksim?ref=paper-l10-course) — 1월 3일 밤 9시 오픈
