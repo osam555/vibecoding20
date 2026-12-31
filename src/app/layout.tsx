@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { FooterStats } from "@/components/FooterStats";
 import { HeaderStats } from "@/components/HeaderStats";
 import { PwaRegister } from "@/components/PwaRegister";
+import { PaperVideoPopup } from "@/components/PaperVideoPopup";
 import { Analytics } from "@vercel/analytics/react";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
@@ -189,7 +190,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ↑ 맨 위로
         </a>
         <PwaRegister />
+        {/* Analytics 가 window.va 대기열을 먼저 만들도록 그 뒤에 둔다 (페이퍼 팝업 track 이 바로 쌓이도록) */}
         <Analytics />
+        <PaperVideoPopup />
       </body>
     </html>
   );
