@@ -2,7 +2,7 @@
 title: 왜 무손실 대충영어? 롱폼 #1 귀는 몰라도 뇌는 안다 (남녀 대화식)
 course: sound-brain-papers
 lesson: longform-01
-video_id: ""
+video_id: "1Ui0-aaSoSQ"
 version: 3
 updated: 2026-12-31
 source: MBC 다큐 〈생명의 소리, 아날로그〉 (2005); Oohashi et al. 2000 Journal of Neurophysiology; Kuribayashi & Nittono 2017 Frontiers in Psychology; Teshima & Magatani 2012
