@@ -7,6 +7,8 @@ minutes: 10
 part: 롱폼 · 왜 무손실 대충영어?
 ---
 
+![귀는 몰라도 뇌는 안다](/images/lossless-papers/longform-10.svg?v=4)
+
 ## 먼저 영상 보기 (4분)
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/w1GwCW-lob4" title="MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다 | 왜 무손실 대충영어?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
