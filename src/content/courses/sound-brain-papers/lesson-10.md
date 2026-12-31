@@ -7,14 +7,14 @@ minutes: 10
 part: 롱폼 · 왜 무손실 대충영어?
 ---
 
-## 먼저 영상 보기 (3분 59초)
+## 먼저 영상 보기 (4분)
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/1Ui0-aaSoSQ" title="MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다 | 왜 무손실 대충영어?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/w1GwCW-lob4" title="MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다 | 왜 무손실 대충영어?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 <details>
 <summary>전체 대본 보기</summary>
 
-영상: 왜 무손실 대충영어? 롱폼 #1 귀는 몰라도 뇌는 안다 — https://youtu.be/1Ui0-aaSoSQ
+영상: 왜 무손실 대충영어? 롱폼 #1 귀는 몰라도 뇌는 안다 — https://youtu.be/w1GwCW-lob4
 
 1. 훅: 2005년 MBC 다큐 〈생명의 소리, 아날로그〉, MP3를 들려주자 태아가 1초 만에 얼굴을 찡그렸습니다. 방송 한 장면으로 단정할 수는 없어 논문까지 함께 봅니다.
 2. 인트로: 대충영어 오쌤입니다. 오늘 주제는 하나, 귀는 몰라도 뇌는 안다.
