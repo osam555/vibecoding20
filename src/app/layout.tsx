@@ -10,6 +10,7 @@ import { FooterStats } from "@/components/FooterStats";
 import { HeaderStats } from "@/components/HeaderStats";
 import { PwaRegister } from "@/components/PwaRegister";
 import { PaperVideoPopup } from "@/components/PaperVideoPopup";
+import { OnboardingSurvey } from "@/components/OnboardingSurvey";
 import { Analytics } from "@vercel/analytics/react";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 import { JsonLd } from "@/components/JsonLd";
@@ -193,6 +194,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Analytics 가 window.va 대기열을 먼저 만들도록 그 뒤에 둔다 (페이퍼 팝업 track 이 바로 쌓이도록) */}
         <Analytics />
         <PaperVideoPopup />
+        {/* 첫 방문 1탭 관심 분야 설문 (홈에서만 자동으로 열리고, 홈의 작은 버튼으로 다시 연다) */}
+        <OnboardingSurvey />
       </body>
     </html>
   );

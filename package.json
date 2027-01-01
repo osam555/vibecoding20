@@ -14,6 +14,7 @@
     "test:content": "node --test scripts/content-text.test.mjs",
     "test:presence": "node --test scripts/presence.test.mjs",
     "test:popup": "node --test scripts/paper-video-popup.test.mjs",
+    "test:onboarding": "node --test scripts/onboarding-survey.test.mjs",
     "lint": "eslint"
   },
   "dependencies": {
