@@ -2,8 +2,8 @@
  * 「2027 대충영어 작심 3개월」 시리즈 코너(/jaksim)에서 쓰는 설정과 회차 데이터.
  * 최종 확정 7일 배포표(12/28 월 ~ 1/3 일):
  *   - 1화 전체 요약: 12/28(월) 영상 → 12/29(화) 영상+강좌 개요
- *   - 2화 1강 청각회춘: 12/30(수) 영상 → 12/31(목) 영상+1강
- *   - 3화 2강 대충영어: 1/1(금) 영상 → 1/2(토) 영상+2강 (D-1)
+ *   - 2화 1강 청각회춘: 12/30(수)~12/31(목) 글·배속 영상 공개
+ *   - 3화 2강 대충영어: 1/1(금)~1/2(토) 글·MP3 vs WAV 비교 영상 공개
  *   - 4화 3강 AI 자동화: 1/3(일) 오전 영상+3강
  *   - 정식 오픈 · 1차 측정: 1/3(일) 밤 9시
  * 기존 특강 강좌(/lectures/jaksim-special)와 각 강의 URL은 그대로 연결만 합니다.
@@ -13,25 +13,24 @@ export type JaksimVideoKey = "01" | "02" | "03" | "04";
 
 /**
  * ── 🎬 하루 1편 롱폼 영상(1화~4화) — 교체 포인트 ────────────────────────────
- * 12/28(월) 1화부터 1/3(일) 4화까지 7일 배포표대로 유튜브에 올라오는 가로 16:9 롱폼 영상입니다.
- * 영상이 공개되면 아래 JAKSIM_VIDEO_IDS 의 해당 회차에만 유튜브 ID(11자리) 또는 유튜브 주소를
- * 넣어 주세요. /jaksim 의 해당 카드 상태 배지가 바뀌고, 「롱폼 영상 시리즈」 자리의
- * 자리표시가 16:9 유튜브 임베드로 바뀝니다. 다른 파일은 고칠 필요 없습니다.
+ * 전용 롱폼 영상 ID입니다. 1화 전체 요약만 전용 롱폼이 공개됐고, 2화·3화는
+ * 각 강의 글 안에 이미 공개된 배속 영상·MP3 vs WAV 비교 영상을 회차 videos 로 연결합니다.
+ * 4화 전용 영상이 공개되면 아래 "04" 에 유튜브 ID(11자리) 또는 유튜브 주소를 넣어 주세요.
  *   예) "01": "xxxxxxxxxxx",                  // 1화 (12/28 월) 전체 요약
  *       "02": "https://youtu.be/yyyyyyyyyyy", // 2화 (12/30 수) 1강 청각회춘
  */
 export const JAKSIM_VIDEO_IDS: Record<JaksimVideoKey, string | null> = {
   "01": "T2uH4gBRM78", // 1화 (12/28 월 영상 · 12/29 화 영상+강좌 개요) — 전체 요약
-  "02": null, // 2화 (12/30 수 영상 · 12/31 목 영상+1강) — 1강 청각회춘
-  "03": null, // 3화 (1/1 금 영상 · 1/2 토 영상+2강 D-1) — 2강 대충영어
+  "02": null, // 2화 전용 롱폼 없음 — 강의 글의 배속 영상을 videos 로 연결
+  "03": null, // 3화 전용 롱폼 없음 — 강의 글의 MP3 vs WAV 비교 영상을 videos 로 연결
   "04": null, // 4화 (1/3 일 오전 영상+3강) — 3강 AI 자동화
 };
 
 /** 회차별 롱폼 영상 제목 — 유튜브에 올린 제목에 맞춰 바꿔 주세요. */
 export const JAKSIM_VIDEO_TITLES: Record<JaksimVideoKey, string> = {
   "01": "MP3 들으세요? 소리 품질의 비밀 | 2027 대충영어 작심 3개월 특강 전체 요약",
-  "02": "2화 1강 청각회춘 — 소리오염 · 8~13kHz 청각나이 테스트 (가로 16:9 롱폼 영상)",
-  "03": "3화 2강 대충영어 — 음질·가격표 · MP3 vs WAV · 원리와 사례 (가로 16:9 롱폼 영상)",
+  "02": "실제 2·3·4배속 들어보기 — 1강 청각회춘",
+  "03": "MP3 vs WAV 직접 들어보기 — 같은 한글 속청 비교",
   "04": "4화 3강 AI 자동화 — 나만의 AI 비서 (가로 16:9 롱폼 영상)",
 };
 
@@ -93,15 +92,14 @@ export type JaksimEpisode = {
   imageContain?: boolean;
   /** 1화~4화 롱폼 영상 회차 키. 없으면 영상 없는 카드 */
   videoKey?: JaksimVideoKey;
+  /** 강의 글 안에 이미 공개된 실제 영상 (전용 롱폼과 구분해 표시) */
+  videos?: { id: string; label: string }[];
 };
 
 /** 회차별 카드. 1화~4화는 JAKSIM_VIDEO_IDS 에 유튜브 링크가 채워지면 자동으로 「공개」로 바뀐다. */
 export function jaksimSeries(): JaksimEpisode[] {
   const v1 = jaksimVideoId("01");
-  const v2 = jaksimVideoId("02");
-  const v3 = jaksimVideoId("03");
   const v4 = jaksimVideoId("04");
-  const articleBadge = (v: string) => (v ? "글 · 영상 공개" : "글 공개 · 영상 준비 중");
 
   return [
     {
@@ -129,7 +127,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "전체 요약",
       topic: "가로 16:9 롱폼 · 영상 + 강좌 개요",
       description:
-        "오쌤 프로필, 소리오염, MP3 vs WAV 가격표, 대충영어 원리와 사례, AI 자동화, 1/3 정식 오픈 안내까지 특강 전체를 한 편으로 정리한 가로 16:9 롱폼 영상입니다. 12/29(화)에는 영상과 함께 강좌 개요가 올라옵니다.",
+        "오쌤 프로필, 소리오염, MP3 vs WAV 가격표, 대충영어 원리와 사례, AI 자동화, 1/3 정식 오픈 안내까지 특강 전체를 한 편으로 정리한 가로 16:9 롱폼 영상입니다. 영상과 강좌 개요가 함께 공개돼 있습니다.",
       schedule: ["12/28(월) 영상", "12/29(화) 영상+강좌 개요"],
       href: v1 ? `https://www.youtube.com/watch?v=${v1}` : "#longform",
       external: Boolean(v1),
@@ -146,11 +144,12 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "1강 청각회춘",
       topic: "소리오염 · 8~13kHz 테스트",
       description:
-        "산업화가 남긴 세 가지 오염(소리오염)과 8,000~13,000Hz 청각나이 맛보기 테스트. 실제 2·3·4배속을 체험하고, 측정 3회로 청각나이 변화와 영어 듣기 변화를 비교합니다.",
-      schedule: ["글 공개 · 영상 준비 중"],
+        "산업화가 남긴 세 가지 오염(소리오염)과 8,000~13,000Hz 청각나이 맛보기 테스트. 글과 함께 실제 2·3·4배속 영상이 공개돼 있고, 측정 3회로 청각나이 변화와 영어 듣기 변화를 비교합니다.",
+      schedule: ["글·배속 영상 공개"],
       href: "/lectures/jaksim-special/lesson-01",
-      status: v2 ? "open" : "article",
-      badge: articleBadge(v2),
+      status: "open",
+      badge: "글·배속 영상 공개",
+      videos: [{ id: "VpXI-tApdHQ", label: "실제 2·3·4배속 들어보기" }],
       cta: "1강 청각회춘 보기 →",
       image: "/images/jaksim-special/jaksim-sound-pollution-16x9.png",
       imageAlt: "01 청각회춘 1/2 — 산업화가 남긴 세 가지 오염(소리오염)",
@@ -164,11 +163,15 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "2강 대충영어",
       topic: "음질·가격표 · MP3/WAV · 원리·사례",
       description:
-        "소리 품질의 비밀 MP3 vs WAV와 음원별 1곡 판매 가격표(MP3·AAC·FLAC 16/24bit·ALAC·WAV)를 맨 앞에서 다루고, 같은 문장 전/후 체험과 50% 룰, 기록으로 남은 세 사람의 변화 사례를 봅니다.",
-      schedule: ["글 공개 · 영상 준비 중"],
+        "소리 품질의 비밀 MP3 vs WAV와 음원별 1곡 판매 가격표(MP3·AAC·FLAC 16/24bit·ALAC·WAV)를 맨 앞에서 다루고, 같은 한글 속청을 WAV 무손실 원음과 MP3 손실 압축으로 비교하는 영상 2편이 글과 함께 공개돼 있습니다. 같은 문장 전/후 체험과 50% 룰, 기록으로 남은 세 사람의 변화 사례도 봅니다.",
+      schedule: ["글·MP3 vs WAV 비교 영상 공개"],
       href: "/lectures/jaksim-special/lesson-02",
-      status: v3 ? "open" : "article",
-      badge: articleBadge(v3),
+      status: "open",
+      badge: "글·비교 영상 공개",
+      videos: [
+        { id: "6xhwSSWzceQ", label: "WAV 무손실 원음 — 직접 들어보기" },
+        { id: "4JU_nKGYVH4", label: "MP3 손실 압축 — 직접 들어보기" },
+      ],
       cta: "2강 대충영어 보기 →",
       image: "/images/jaksim-special/jaksim-audio-formats-16x9.png",
       imageAlt: "소리 품질의 비밀 — MP3 vs WAV, 음원별 1곡 판매 가격표 비교",
@@ -186,7 +189,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       schedule: ["1/3(일) 오전 영상+3강"],
       href: "/lectures/jaksim-special/lesson-03",
       status: v4 ? "open" : "article",
-      badge: articleBadge(v4),
+      badge: v4 ? "글 · 영상 공개" : "글 공개",
       cta: "3강 AI 자동화 보기 →",
       image: "/images/jaksim-special/jaksim-pillar-03-ai-16x9.png",
       imageAlt: "03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게 맡깁니다",
@@ -227,10 +230,10 @@ export type JaksimDay = {
 export const JAKSIM_DAILY_PLAN: JaksimDay[] = [
   { date: "12/28(월)", items: ["1화 영상 · 전체 요약"], episodes: ["01"] },
   { date: "12/29(화)", items: ["1화 영상+강좌 개요"], episodes: ["01"] },
-  { date: "12/30(수)", items: ["2화 글 공개 · 영상 준비 중"], episodes: ["02"] },
-  { date: "12/31(목)", items: ["2화 글 공개 · 영상 준비 중"], episodes: ["02"] },
-  { date: "1/1(금)", items: ["3화 글 공개 · 영상 준비 중"], episodes: ["03"] },
-  { date: "1/2(토)", items: ["3화 글 공개 · 영상 준비 중"], episodes: ["03"] },
+  { date: "12/30(수)", items: ["2화 1강 청각회춘 — 글·배속 영상 공개"], episodes: ["02"] },
+  { date: "12/31(목)", items: ["2화 글+1강 공개"], episodes: ["02"] },
+  { date: "1/1(금)", items: ["3화 2강 대충영어 — 글·MP3 vs WAV 비교 영상 공개"], episodes: ["03"] },
+  { date: "1/2(토)", items: ["3화 글+2강 공개 (D-1)"], episodes: ["03"] },
   {
     date: "1/3(일)",
     items: ["1월 AI 1강 카톡 발송·현황 정리", "밤 9시 · 정식 오픈 · 1차 측정"],
@@ -239,7 +242,7 @@ export const JAKSIM_DAILY_PLAN: JaksimDay[] = [
   },
 ];
 
-/** 상태 배지 색 — 공개는 초록, 제작 중은 노랑, 글 공개(영상 예정)는 초록 테두리, 예정은 파랑 */
+/** 상태 배지 색 — 공개는 초록, 제작 중은 노랑, 글 공개는 초록 테두리, 예정은 파랑 */
 export const JAKSIM_STATUS_STYLE: Record<JaksimStatus, string> = {
   open: "bg-accent text-white",
   producing: "bg-amber-300 text-[#1f1700]",

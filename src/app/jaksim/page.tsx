@@ -18,7 +18,7 @@ import {
 
 const title = "작심 3개월 시리즈 — 2027 대충영어 7일 배포표(12/28~1/3)";
 const description =
-  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료(오쌤 프로필·핵심 요약)부터 12/28(월) 1화 전체 요약, 12/30(수) 2화 1강 청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화, 1/3(일) 밤 9시 정식 오픈·1차 측정까지 7일 배포표로 한곳에 모았습니다.";
+  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료부터 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상까지 공개됐고, 1/3(일) 오전 4화 3강 AI 자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다.";
 
 export const metadata: Metadata = {
   title,
@@ -159,7 +159,39 @@ function VideoSlot({ ep, featured = false }: { ep: JaksimEpisode; featured?: boo
         </p>
       )}
 
-      {videoId ? (
+      {ep.videos && ep.videos.length > 0 ? (
+        <div className="mt-3 grid gap-4">
+          {ep.videos.map((v) => (
+            <figure key={v.id}>
+              <figcaption className="mb-1.5 text-sm font-black text-accent">{v.label}</figcaption>
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-line bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${v.id}`}
+                  title={v.label}
+                  className="h-full w-full"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                href={`https://www.youtube.com/watch?v=${v.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 inline-flex min-h-[44px] items-center text-sm font-black text-accent hover:underline"
+              >
+                유튜브에서 영상 보기 ↗
+              </a>
+            </figure>
+          ))}
+          <Link
+            href={ep.href}
+            className="inline-flex min-h-[44px] items-center text-sm font-black text-accent hover:underline sm:text-base"
+          >
+            {ep.title} 글 전체 보기 →
+          </Link>
+        </div>
+      ) : videoId ? (
         <>
           <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-line bg-black">
             <iframe
@@ -281,9 +313,9 @@ export default function JaksimPage() {
         </p>
         <p className="mt-4 max-w-2xl leading-relaxed">
           2026년 12월 27일(일) 밤 9시 사전 브리핑·맛보기 특강을 00 강좌 자료부터 05 정식
-          오픈까지 시리즈로 모았습니다. 12/28(월) 1화 전체 요약을 시작으로 12/30(수) 2화 1강
-          청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화가 하루 1편씩
-          올라오고, 1/3(일) 밤 9시 정식 오픈·1차 측정으로 이어집니다.
+          오픈까지 시리즈로 모았습니다. 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상,
+          3화 2강 대충영어 글·MP3 vs WAV 비교 영상이 공개됐고, 1/3(일) 오전 4화 3강 AI
+          자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다.
         </p>
         <div className="mt-5 rounded-xl border border-line bg-card p-4 text-sm leading-relaxed sm:text-base">
           <p className="font-bold">
@@ -320,7 +352,7 @@ export default function JaksimPage() {
         </div>
         <ShareButtons
           title="2027 대충영어 작심 3개월 시리즈 — 7일 배포표(12/28~1/3)"
-          description="1화 전체 요약(12/28)부터 2화 1강 청각회춘(12/30), 3화 2강 대충영어(1/1), 4화 3강 AI 자동화(1/3 오전), 1/3 밤 9시 정식 오픈까지"
+          description="1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상 공개 — 1/3 밤 9시 정식 오픈까지"
           path="/jaksim"
         />
       </PageHeader>
@@ -329,7 +361,7 @@ export default function JaksimPage() {
       <section id="schedule" className="mt-12 scroll-mt-24">
         <p className="text-sm font-black text-accent">12/28(월) → 1/3(일) · 7일 배포표</p>
         <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-          하루씩 이렇게 올라옵니다
+          하루씩 이렇게 공개됐습니다
         </h2>
         <ol className="mt-5 divide-y divide-line rounded-2xl border border-line bg-card">
           {JAKSIM_DAILY_PLAN.map((day) => (
@@ -375,8 +407,7 @@ export default function JaksimPage() {
             </h2>
           </div>
           <p className="text-sm font-bold text-muted" role="status">
-            공개 {count("open")} · 제작 중 {count("producing")} · 글 공개(영상 준비 중){" "}
-            {count("article")} · 예정 {count("upcoming")}
+            공개 {count("open")} · 글 공개 {count("article")} · 예정 {count("upcoming")}
           </p>
         </div>
         <div className="mt-5 grid gap-4">
@@ -386,15 +417,15 @@ export default function JaksimPage() {
         </div>
       </section>
 
-      {/* 하루 1편 롱폼 영상 시리즈 (1화~4화) */}
+      {/* 영상 시리즈 (1화~4화) */}
       <section id="longform" className="mt-12 scroll-mt-24">
-        <p className="text-sm font-black text-accent">12/28(월) → 1/3(일) · 하루 1편</p>
+        <p className="text-sm font-black text-accent">1화~3화 영상 공개 · 4화는 1/3(일) 오전</p>
         <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-          롱폼 영상 시리즈
+          영상 시리즈
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-          1화부터 4화까지 7일 배포표대로 가로 16:9 롱폼 영상이 올라옵니다. 공개된 영상은 이
-          자리에서 바로 재생됩니다.
+          1화 전체 요약 롱폼, 2화 실제 2·3·4배속 영상, 3화 MP3 vs WAV 비교 영상 2편이
+          공개돼 이 자리에서 바로 재생됩니다. 4화 3강 AI 자동화는 1/3(일) 오전에 이어집니다.
         </p>
         <div className="mt-5 grid gap-4">
           {featuredVideo && <VideoSlot ep={featuredVideo} featured />}
