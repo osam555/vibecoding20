@@ -340,7 +340,7 @@ export const COURSES: Course[] = [
     needs: "휴대폰, 이어폰 권장",
     track: "qa",
     uploadedAt: "2026-12-30",
-    ogImage: "/share/course-qa-lossless-how-to-listen.jpg",
+    ogImage: "/share/course-five-apps.svg",
     title: "오쌤의 6개 앱 한눈에 고르기 — 대충영어·청각회춘·속청성경·마마토크·Speed Korean·Speed TOPIK",
     tagline: "목적부터 고르세요 — 영어 듣기, 청각 나이, 성경, 태교·영어동화, 한국어 듣기, TOPIK I",
     description: "오쌤이 운영하는 6개 앱을 목적별로 소개합니다. 1강 영어듣기 대충영어 BrainHz 속청, 2강 청각회춘(청각 나이·고주파 듣기 훈련), 3강 속청성경(한·영·중 3개 음성, 1~4배속), 4강 마마토크(무손실 원음 태교동화·국악), 5강 Speed Korean(대충한국어), 6강 Speed TOPIK(TOPIK I 1~2급) 순서입니다. 대충영어·청각회춘·속청성경·마마토크는 압축하지 않은 WAV 원음을 쓰고, 각 앱의 가격·무료 범위와 확인한 링크를 2026-12-30(링크는 2026-12-31 Speed TOPIK iOS 출시 포함) 기준으로 적었습니다. 스토어 가격은 바뀔 수 있으니 설치 전에 다시 확인하세요.",
