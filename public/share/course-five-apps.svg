@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a5c"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="600" y="92" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="40" font-weight="700" fill="#bfdbfe">목적부터 고르세요</text>
+  <text x="600" y="172" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="72" font-weight="900" fill="#ffffff">오쌤의 6개 앱 한눈에 고르기</text>
+  <g font-family="'Noto Sans KR',sans-serif" text-anchor="middle">
+    <rect x="70" y="220" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="235" y="292" font-size="48" font-weight="900" fill="#ffffff">대충영어</text>
+    <text x="235" y="342" font-size="32" font-weight="700" fill="#d1fae5">영어 듣기</text>
+    <rect x="435" y="220" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="600" y="292" font-size="48" font-weight="900" fill="#ffffff">청각회춘</text>
+    <text x="600" y="342" font-size="32" font-weight="700" fill="#d1fae5">청각 나이</text>
+    <rect x="800" y="220" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="965" y="292" font-size="48" font-weight="900" fill="#ffffff">속청성경</text>
+    <text x="965" y="342" font-size="32" font-weight="700" fill="#d1fae5">성경 듣기</text>
+    <rect x="70" y="400" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="235" y="472" font-size="48" font-weight="900" fill="#ffffff">마마토크</text>
+    <text x="235" y="522" font-size="32" font-weight="700" fill="#d1fae5">태교 · 영어동화</text>
+    <rect x="435" y="400" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="600" y="472" font-size="44" font-weight="900" fill="#ffffff">Speed Korean</text>
+    <text x="600" y="522" font-size="32" font-weight="700" fill="#d1fae5">한국어 듣기</text>
+    <rect x="800" y="400" width="330" height="150" rx="24" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+    <text x="965" y="472" font-size="44" font-weight="900" fill="#ffffff">Speed TOPIK</text>
+    <text x="965" y="522" font-size="32" font-weight="700" fill="#d1fae5">TOPIK I 준비</text>
+  </g>
+</svg>
