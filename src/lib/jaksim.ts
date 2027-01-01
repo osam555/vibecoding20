@@ -185,7 +185,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "3강 AI 자동화",
       topic: "나만의 AI 비서",
       description:
-        "1월 AI 과정 필살기 1은 카톡 발송·현황 정리, 필살기 2는 말로 시켜 홈페이지 만들기입니다. 1/3 1강 카톡, 1/10 2강 홈페이지, 1/17 3강 카톡 발송·현황 정리 순서로 진행합니다. 카톡 발송 상세 강의안은 /lectures/kakao-send-lecture 에서 볼 수 있습니다.",
+        "1월 AI 자동화는 1/3 1회 나만의 AI 비서 시작, 1/10 2회 코딩 없이 내 홈페이지 공개, 1/17 3회 카톡·메신저 관리 자동화 순서로 진행하고, 2~3월까지 이어지는 9회·27개 확정 커리큘럼은 아래 「AI 자동화 9회 · 27개 커리큘럼」에서 볼 수 있습니다. 카톡 발송 상세 강의안은 /lectures/kakao-send-lecture 에서 볼 수 있습니다.",
       schedule: ["1/3(일) 오전 영상+3강"],
       href: "/lectures/jaksim-special/lesson-03",
       status: v4 ? "open" : "article",
@@ -236,7 +236,7 @@ export const JAKSIM_DAILY_PLAN: JaksimDay[] = [
   { date: "1/2(토)", items: ["3화 글+2강 공개 (D-1)"], episodes: ["03"] },
   {
     date: "1/3(일)",
-    items: ["1월 AI 1강 카톡 발송·현황 정리", "밤 9시 · 정식 오픈 · 1차 측정"],
+    items: ["1월 AI 자동화 1회 — 나만의 AI 비서 시작", "밤 9시 · 정식 오픈 · 1차 측정"],
     episodes: ["04", "05"],
     highlight: true,
   },
@@ -249,3 +249,290 @@ export const JAKSIM_STATUS_STYLE: Record<JaksimStatus, string> = {
   article: "border border-accent/50 bg-accent-soft text-accent",
   upcoming: "bg-sky-600 text-white",
 };
+
+/**
+ * ── 🤖 AI 자동화 9회 · 27개 확정 커리큘럼 (2027-01-02 확정) ──────────────────
+ * 매월 1·2·3주차 일요일 밤 9시(4주차 휴강) 총 9회.
+ * 회차마다 쉬움 2개 + 중요 1개 = 3개 × 9회 = 27개.
+ * 청각 측정은 청각회춘 파트로 분리하고, 이 커리큘럼은 AI 자동화 전용이다.
+ * 원문: drafts/jaksim-ai-9days-27items.md
+ */
+export const JAKSIM_AI_SCHEDULE = "매월 1·2·3주차 일요일 밤 9시 (4주차 휴강) · 총 9회";
+export const JAKSIM_AI_PRINCIPLE = "청각 측정은 청각회춘 파트로 분리 (본 커리큘럼은 AI 자동화 전용)";
+export const JAKSIM_AI_CONFIRMED_AT = "2027-01-02 확정";
+
+/** 쉬움 = 바로 따라 하는 실습, 중요 = 3개월 내내 써먹는 핵심 */
+export type JaksimAiItemKind = "easy" | "key";
+
+export type JaksimAiItem = {
+  /** 배지 문구 — 쉬움① · 쉬움② · 중요★ */
+  label: string;
+  kind: JaksimAiItemKind;
+  /** 실습·핵심 내용. 백틱으로 감싼 부분(`?ref=...`)은 코드 모양으로 보여 준다. */
+  text: string;
+};
+
+export type JaksimAiSession = {
+  /** 1 ~ 9 */
+  round: number;
+  /** "1회" */
+  label: string;
+  /** "1/3(일)" */
+  date: string;
+  /** 구조화 데이터용 날짜 */
+  isoDate: string;
+  /** 회차 제목 */
+  title: string;
+  items: JaksimAiItem[];
+};
+
+export type JaksimAiMonth = {
+  /** "1개월차" */
+  month: string;
+  /** "1~3회" */
+  rounds: string;
+  /** 월별 주제 */
+  theme: string;
+  /** "1/3 · 1/10 · 1/17" */
+  dates: string;
+  sessions: JaksimAiSession[];
+};
+
+export const JAKSIM_AI_CURRICULUM: JaksimAiMonth[] = [
+  {
+    month: "1개월차",
+    rounds: "1~3회",
+    theme: "내 AI 비서 고용 & 첫 자산 만들기",
+    dates: "1/3 · 1/10 · 1/17",
+    sessions: [
+      {
+        round: 1,
+        label: "1회",
+        date: "1/3(일)",
+        isoDate: "2027-01-03",
+        title: "나만의 AI 비서 시작",
+        items: [
+          { label: "쉬움①", kind: "easy", text: "피클 가입·내 이름·말투·자율성(어디까지 맡길지) 설정" },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: 'Gmail·캘린더 연결해서 "내일 일정+중요 메일" 첫 요약 받기',
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "매일 아침 브리핑 자동 예약 걸기 (내 머릿속 일 10개 넘기기)",
+          },
+        ],
+      },
+      {
+        round: 2,
+        label: "2회",
+        date: "1/10(일)",
+        isoDate: "2027-01-10",
+        title: "코딩 없이 내 홈페이지 공개",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "내 소개·상품 3줄 적고 AI한테 첫 화면 문구·구성 초안 받기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "버튼·링크·문의 폼 넣어서 모바일 화면 미리보기 확인하기",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "실제 주소(Vercel 등)로 내 홈페이지 1장 정식 공개하기",
+          },
+        ],
+      },
+      {
+        round: 3,
+        label: "3회",
+        date: "1/17(일)",
+        isoDate: "2027-01-17",
+        title: "카톡·메신저 관리 자동화",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "자주 쓰는 인사·안내 문구 3종과 링크 미리보기 점검하기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "보낼 대상 명단·중복 제외 기준 정리(먼저 리스트업 습관)",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "피클로 카톡 예약·안내 발송 흐름 세팅 & 결과 검증하기",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    month: "2개월차",
+    rounds: "4~6회",
+    theme: "콘텐츠·홍보 공장 만들기",
+    dates: "2/7 · 2/14 · 2/21",
+    sessions: [
+      {
+        round: 4,
+        label: "4회",
+        date: "2/7(일)",
+        isoDate: "2027-02-07",
+        title: "AI로 이미지·카드뉴스 만들기",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "한 줄 문장으로 행사·홍보 이미지 2안 만들어 비교하기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: '"이전 이미지 유지하고 문구만 수정" 누적 수정법 익히기',
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "SNS용 카드뉴스·썸네일 A/B 2종 세트 템플릿 완성하기",
+          },
+        ],
+      },
+      {
+        round: 5,
+        label: "5회",
+        date: "2/14(일)",
+        isoDate: "2027-02-14",
+        title: "AI 음성·숏폼 영상 제작",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "내 글 30초 대본으로 줄이고 자연스러운 AI 음성 입히기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "핵심 장면 부분 줌인·자막 크기 조절해서 가독성 올리기",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "유튜브·인스타 겸용 숏폼 1편 끝까지 제작 & 실제 공개하기",
+          },
+        ],
+      },
+      {
+        round: 6,
+        label: "6회",
+        date: "2/21(일)",
+        isoDate: "2027-02-21",
+        title: "고객 DB·미니앱으로 관리하기",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "문의자·신청자 연락처(전화·이메일) 한 표로 깔끔히 모으기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "5인/지인 공유용 개인 시트·링크 보기 권한 안전하게 나누기",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "체크리스트·출석·현황판 같은 나만의 미니앱 1개 만들기",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    month: "3개월차",
+    rounds: "7~9회",
+    theme: "수익화·팀 운영·완전 자동화",
+    dates: "3/7 · 3/14 · 3/21",
+    sessions: [
+      {
+        round: 7,
+        label: "7회",
+        date: "3/7(일)",
+        isoDate: "2027-03-07",
+        title: "검색·AI 노출(SEO·GEO) 챙기기",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "내 홈페이지 제목·썸네일·미리보기 문구(OG) 점검하기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "구글·네이버에서 내 서비스가 잘 잡히는지 직접 검색 확인",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "AI 검색과 404/중복 주소를 정리해 고객이 길 안 잃게 만들기",
+          },
+        ],
+      },
+      {
+        round: 8,
+        label: "8회",
+        date: "3/14(일)",
+        isoDate: "2027-03-14",
+        title: "광고·전환 숫자 읽고 고치기",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "내 링크에 추적 꼬리표(`?ref=...`) 달아 어디서 왔는지 보기",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: '소액 테스트 전에 "승인→예산→게재" 안전 체크리스트 돌리기',
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "반응 좋은 소재만 남기는 1주 회고 루틴(A/B 비교) 세우기",
+          },
+        ],
+      },
+      {
+        round: 9,
+        label: "9회",
+        date: "3/21(일)",
+        isoDate: "2027-03-21",
+        title: "1인 AI 비서 팀 완주 & 운영",
+        items: [
+          {
+            label: "쉬움①",
+            kind: "easy",
+            text: "역할 나누기: 피클(실행·관리) vs 뮤즈(기획·대본·SNS) 등 분업",
+          },
+          {
+            label: "쉬움②",
+            kind: "easy",
+            text: "비밀값(비밀번호·카드) 안전 보관 원칙 & 백업 루틴 점검",
+          },
+          {
+            label: "중요★",
+            kind: "key",
+            text: "다음 3개월 동안 혼자 돌아가는 나만의 자동화 지도 완성하기",
+          },
+        ],
+      },
+    ],
+  },
+];

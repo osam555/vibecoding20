@@ -7,6 +7,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, breadcrumbJsonLd } from "@/lib/seo";
 import { PAGE_IMAGES, shareMetadata } from "@/lib/share";
 import {
+  JAKSIM_AI_CONFIRMED_AT,
+  JAKSIM_AI_CURRICULUM,
+  JAKSIM_AI_PRINCIPLE,
+  JAKSIM_AI_SCHEDULE,
   JAKSIM_DAILY_PLAN,
   JAKSIM_LINKS,
   JAKSIM_STATUS_STYLE,
@@ -18,7 +22,7 @@ import {
 
 const title = "작심 3개월 시리즈 — 2027 대충영어 7일 배포표(12/28~1/3)";
 const description =
-  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료부터 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상까지 공개됐고, 1/3(일) 오전 4화 3강 AI 자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다.";
+  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료부터 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상까지 공개됐고, 1/3(일) 오전 4화 3강 AI 자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다. 3개월 AI 자동화 9회·27개 확정 커리큘럼(매월 1·2·3주차 일요일 밤 9시)도 함께 공개합니다.";
 
 export const metadata: Metadata = {
   title,
@@ -252,6 +256,117 @@ function VideoSlot({ ep, featured = false }: { ep: JaksimEpisode; featured?: boo
   );
 }
 
+/** 백틱으로 감싼 짧은 코드(`?ref=...`)는 코드 모양으로 보여 준다. */
+function AiItemText({ text }: { text: string }) {
+  const parts = text.split("`");
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <code
+            key={i}
+            className="rounded bg-background px-1 py-0.5 font-mono text-[0.9em] font-bold text-accent"
+          >
+            {part}
+          </code>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** AI 자동화 9회 · 27개 확정 커리큘럼 (1개월차 · 2개월차 · 3개월차) */
+function AiCurriculum() {
+  const sessionCount = JAKSIM_AI_CURRICULUM.reduce((n, m) => n + m.sessions.length, 0);
+  const itemCount = JAKSIM_AI_CURRICULUM.reduce(
+    (n, m) => n + m.sessions.reduce((k, s) => k + s.items.length, 0),
+    0,
+  );
+  return (
+    <section id="ai-curriculum" className="mt-12 scroll-mt-24">
+      <p className="text-sm font-black text-accent">2027 대충영어 작심 3개월 · AI 자동화</p>
+      <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
+        <h2 className="text-2xl font-black tracking-tight break-keep sm:text-3xl">
+          AI 자동화 9회 · 27개 커리큘럼
+        </h2>
+        <p className="text-sm font-bold text-muted" role="status">
+          총 {sessionCount}회 · 총 {itemCount}개 (회차당 쉬움 2개 + 중요 1개)
+        </p>
+      </div>
+      <p className="mt-2 max-w-3xl leading-relaxed text-muted">
+        {JAKSIM_AI_SCHEDULE}. 회차마다 쉬운 실습 2개와 중요한 핵심 1개 = 3개 × 9회 = 총{" "}
+        {itemCount}개를 하나씩 직접 완성합니다.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="rounded-lg border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent">
+          {JAKSIM_AI_PRINCIPLE}
+        </span>
+        <span className="text-xs font-bold text-muted">{JAKSIM_AI_CONFIRMED_AT}</span>
+      </div>
+      <div className="mt-5 grid gap-4">
+        {JAKSIM_AI_CURRICULUM.map((month) => (
+          <div key={month.month} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-black text-white">
+                {month.month}
+              </span>
+              <span className="font-mono text-xs font-black text-accent">{month.rounds}</span>
+              <span className="text-xs font-bold text-muted">{month.dates}</span>
+            </div>
+            <h3 className="mt-1.5 text-lg font-black leading-snug tracking-tight break-keep sm:text-xl">
+              {month.theme}
+            </h3>
+            <div className="mt-3 grid gap-3 lg:grid-cols-3">
+              {month.sessions.map((session) => (
+                <article
+                  key={session.round}
+                  id={`ai-${session.round}`}
+                  className="flex scroll-mt-24 flex-col rounded-xl border border-line bg-background p-3.5 sm:p-4"
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="font-mono text-2xl font-black leading-none text-accent">
+                      {String(session.round).padStart(2, "0")}
+                    </span>
+                    <span className="text-xs font-bold text-muted">
+                      {session.label} · {session.date}
+                    </span>
+                  </div>
+                  <h4 className="mt-1 text-base font-black leading-snug tracking-tight break-keep">
+                    {session.title}
+                  </h4>
+                  <ul className="mt-2.5 grid gap-2">
+                    {session.items.map((item) => (
+                      <li
+                        key={item.label}
+                        className="flex items-start gap-2 text-sm leading-relaxed"
+                      >
+                        <span
+                          className={`mt-0.5 inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-black ${
+                            item.kind === "key"
+                              ? "bg-accent text-white"
+                              : "border border-accent/40 bg-accent-soft text-accent"
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <AiItemText text={item.text} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function JaksimPage() {
   const series = jaksimSeries();
   const openEpisode = series.find((e) => e.number === "05") ?? series[5];
@@ -276,6 +391,19 @@ export default function JaksimPage() {
         url: ep.href.startsWith("http")
           ? ep.href
           : `${SITE_URL}${ep.href.startsWith("#") ? `/jaksim${ep.href}` : ep.href}`,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "2027 대충영어 작심 3개월 AI 자동화 9회 · 27개 커리큘럼",
+      itemListElement: JAKSIM_AI_CURRICULUM.flatMap((m) => m.sessions).map((session, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${session.label} (${session.date}) · ${session.title} — ${session.items
+          .map((item) => `[${item.label}] ${item.text.replace(/`/g, "")}`)
+          .join(" / ")}`,
+        url: `${SITE_URL}/jaksim#ai-${session.round}`,
       })),
     },
   ];
@@ -348,6 +476,12 @@ export default function JaksimPage() {
             className="inline-flex min-h-[52px] items-center rounded-xl border border-line bg-card px-5 py-3.5 text-base font-black transition hover:border-accent"
           >
             청각나이 1분 테스트 ↗
+          </a>
+          <a
+            href="#ai-curriculum"
+            className="inline-flex min-h-[52px] items-center rounded-xl border border-line bg-card px-5 py-3.5 text-base font-black text-accent transition hover:border-accent"
+          >
+            AI 자동화 9회 · 27개 커리큘럼 ↓
           </a>
         </div>
         <ShareButtons
@@ -491,6 +625,9 @@ export default function JaksimPage() {
           </div>
         </div>
       </section>
+
+      {/* AI 자동화 9회 · 27개 확정 커리큘럼 (2027-01-02 확정) */}
+      <AiCurriculum />
     </div>
   );
 }
