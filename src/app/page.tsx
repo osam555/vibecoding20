@@ -359,7 +359,7 @@ export default function Home() {
             })}
           </div>
           <p className="mt-4 text-base font-bold leading-relaxed">
-            📅 12/27(일) 사전 시작 · 🎬 12/28(월)~1/3(일) 하루 1편 롱폼 · 🗓 1/3(일) 밤 9시 정식 오픈
+            📅 12/27(일) 사전 시작 · 🎬 1화 전체 요약·2화 배속 영상·3화 MP3 vs WAV 비교 영상 공개 · 🗓 1/3(일) 밤 9시 정식 오픈
             <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 100,000원 · 신규 300,000원 · 소개받은 신규 270,000원 · 기간 중 앱 무료</span>
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
