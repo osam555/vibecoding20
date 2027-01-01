@@ -2,16 +2,20 @@ import type { Course } from "@/lib/courses";
 
 const LEVEL_STYLES: Record<Course["level"], { dots: string; className: string }> = {
   "왕초보": {
-    dots: "●○○",
+    dots: "●○○○",
     className: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200",
   },
   "초급": {
-    dots: "●●○",
+    dots: "●●○○",
     className: "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200",
   },
   "중급": {
-    dots: "●●●",
+    dots: "●●●○",
     className: "bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200",
+  },
+  "고급": {
+    dots: "●●●●",
+    className: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200",
   },
 };
 
