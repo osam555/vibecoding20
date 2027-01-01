@@ -307,16 +307,14 @@ export default function Home() {
               <span>✨</span> 2027 새해 특별 모집 · 정원 50명
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-card px-3 py-1 text-xs font-black text-accent">
-              12/28(월) ~ 1/3(일) · 7일 배포표
+              작심 3개월 과정이 1월 3일 개강합니다
             </span>
           </div>
           <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
             2027 대충영어 작심 3개월 <span className="text-accent">시리즈 코너</span>
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-            대충영어 · 청각회춘 · AI 자동화까지 한 번에! 12/28(월) 1화 전체 요약부터 12/30(수)
-            2화 1강 청각회춘, 1/1(금) 3화 2강 대충영어, 1/3(일) 오전 4화 3강 AI 자동화까지
-            하루 1편씩 7일 배포표로 올라오고, 1/3(일) 밤 9시 정식 오픈·1차 측정으로 이어집니다.
+            청각 측정부터 영어 듣기, 1월 AI 과정까지 함께 갑니다. 필살기 1은 카톡 발송·현황 정리, 필살기 2는 말로 시켜 홈페이지 만들기입니다. 1/3(일) 밤 9시 구글 미트로 정식 오픈·1차 측정을 합니다.
           </p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {jaksimSeries().map((ep) => {
@@ -362,7 +360,7 @@ export default function Home() {
           </div>
           <p className="mt-4 text-base font-bold leading-relaxed">
             📅 12/27(일) 사전 시작 · 🎬 12/28(월)~1/3(일) 하루 1편 롱폼 · 🗓 1/3(일) 밤 9시 정식 오픈
-            <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 10만 원 · 신규 30만 원</span>
+            <span className="mt-1 block">💳 기존 남은 분 무료 · 지난 분 100,000원 · 신규 300,000원 · 소개받은 신규 270,000원 · 기간 중 앱 무료</span>
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

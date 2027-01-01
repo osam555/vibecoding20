@@ -277,7 +277,7 @@ export default function JaksimPage() {
           작심 3개월 시리즈
         </h1>
         <p className="mt-2 text-lg text-muted">
-          7일 배포표로 만나는 청각회춘 · 대충영어 · AI 자동화
+          작심 3개월 과정이 1월 3일 개강합니다
         </p>
         <p className="mt-4 max-w-2xl leading-relaxed">
           2026년 12월 27일(일) 밤 9시 사전 브리핑·맛보기 특강을 00 강좌 자료부터 05 정식
@@ -291,7 +291,7 @@ export default function JaksimPage() {
             밤 9시 정식 오픈·1차 측정
           </p>
           <p className="mt-1 text-muted">
-            매월 1·2·3주차 일요일 밤 9시 · 3개월 총 9회 · 측정 3회 · 정원 50명
+            매월 1·2·3주차 일요일 밤 9시 구글 미트 · 3개월 총 9회 · 측정 3회 · 정원 50명 · 기간 중 앱 무료
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -302,12 +302,12 @@ export default function JaksimPage() {
             시리즈 00 강좌 자료부터 보기 →
           </Link>
           <a
-            href={JAKSIM_LINKS.classes}
+            href="https://brain-hz.com/jaksim"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[52px] items-center rounded-xl border border-accent bg-card px-5 py-3.5 text-base font-black text-accent transition hover:bg-accent hover:text-white"
           >
-            과정 안내·신청 ↗
+            작심 신청하기 ↗
           </a>
           <a
             href={JAKSIM_LINKS.hearingAge}
@@ -375,7 +375,7 @@ export default function JaksimPage() {
             </h2>
           </div>
           <p className="text-sm font-bold text-muted" role="status">
-            공개 {count("open")} · 제작 중 {count("producing")} · 글 공개(영상 예정){" "}
+            공개 {count("open")} · 제작 중 {count("producing")} · 글 공개(영상 준비 중){" "}
             {count("article")} · 예정 {count("upcoming")}
           </p>
         </div>
@@ -428,10 +428,11 @@ export default function JaksimPage() {
             <li>📅 사전 브리핑·맛보기 12/27(일) 밤 9시 · 정식 오픈·1차 측정 1/3(일) 밤 9시</li>
             <li>🗓 월 3회 — 1·2·3주차 일요일 밤 9시, 4주차 휴강 · 3개월 총 9회 · 측정 3회</li>
             <li>
-              💳 기존 수강 기간 남은 분 무료 / 지난 분 10만 원 / 신규 30만 원 (소개 링크
-              27만 원)
+              💳 기존 수강 기간 남은 분 무료 / 지난 분 100,000원 / 신규 300,000원 / 소개받은 신규 270,000원
             </li>
-            <li>👥 정원 50명</li>
+            <li>👥 정원 50명 · 구글 미트 수업 · 기간 중 앱 무료</li>
+            <li>🎁 수료 후 기본 과정 등록 시 300,000원 차감 · 소개비 실제 입금액 20%(10명 이상 소개 시 30% 소급)</li>
+            <li>↩️ 환불: 정식 오픈 전 전액, 이후 총 기간 1/3 전 2/3, 1/2 전 1/2, 이후 없음</li>
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
@@ -440,7 +441,7 @@ export default function JaksimPage() {
               rel="noopener noreferrer"
               className="rounded-xl bg-accent px-5 py-3 font-bold text-white transition hover:opacity-90"
             >
-              brain-hz.com/classes에서 과정 보기 →
+              작심 신청하기 →
             </a>
             <a
               href={JAKSIM_LINKS.kakaoRoom}

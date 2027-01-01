@@ -101,7 +101,7 @@ export function jaksimSeries(): JaksimEpisode[] {
   const v2 = jaksimVideoId("02");
   const v3 = jaksimVideoId("03");
   const v4 = jaksimVideoId("04");
-  const articleBadge = (v: string) => (v ? "글 · 영상 공개" : "글 공개 · 영상 예정");
+  const articleBadge = (v: string) => (v ? "글 · 영상 공개" : "글 공개 · 영상 준비 중");
 
   return [
     {
@@ -112,7 +112,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "오쌤 프로필 & 핵심 요약",
       topic: "특강 강좌 전체 · 최종 슬라이드 8장",
       description:
-        "오승종(오쌤) 강사 소개 — 서울대·외교관·특허, 앱 5개·저서 5권. 「들리는 귀 · 영어 · AI 비서」 3대 축 전체 요약과 발표 슬라이드 8장, 특강에서 바로 여는 링크를 한곳에 모았습니다.",
+        "오승종(오쌤) 강사 소개 — 서울대·외교관·특허, 앱 6개·저서 5권. 「들리는 귀 · 영어 · AI 비서」 3대 축 전체 요약과 발표 슬라이드 8장, 특강에서 바로 여는 링크를 한곳에 모았습니다.",
       schedule: ["강좌 자료 · 지금 공개"],
       href: "/lectures/jaksim-special",
       status: "open",
@@ -146,8 +146,8 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "1강 청각회춘",
       topic: "소리오염 · 8~13kHz 테스트",
       description:
-        "산업화가 남긴 세 가지 오염(소리오염)과 8,000~13,000Hz 청각나이 맛보기 테스트. 실제 2·3·4배속을 체험하고, 2주간 3번 측정해 청각나이 변화와 영어 듣기 변화를 비교합니다.",
-      schedule: ["12/30(수) 영상", "12/31(목) 영상+1강"],
+        "산업화가 남긴 세 가지 오염(소리오염)과 8,000~13,000Hz 청각나이 맛보기 테스트. 실제 2·3·4배속을 체험하고, 측정 3회로 청각나이 변화와 영어 듣기 변화를 비교합니다.",
+      schedule: ["글 공개 · 영상 준비 중"],
       href: "/lectures/jaksim-special/lesson-01",
       status: v2 ? "open" : "article",
       badge: articleBadge(v2),
@@ -165,7 +165,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       topic: "음질·가격표 · MP3/WAV · 원리·사례",
       description:
         "소리 품질의 비밀 MP3 vs WAV와 음원별 1곡 판매 가격표(MP3·AAC·FLAC 16/24bit·ALAC·WAV)를 맨 앞에서 다루고, 같은 문장 전/후 체험과 50% 룰, 기록으로 남은 세 사람의 변화 사례를 봅니다.",
-      schedule: ["1/1(금) 영상", "1/2(토) 영상+2강 (D-1)"],
+      schedule: ["글 공개 · 영상 준비 중"],
       href: "/lectures/jaksim-special/lesson-02",
       status: v3 ? "open" : "article",
       badge: articleBadge(v3),
@@ -182,7 +182,7 @@ export function jaksimSeries(): JaksimEpisode[] {
       title: "3강 AI 자동화",
       topic: "나만의 AI 비서",
       description:
-        "내 일정·홍보·고객관리를 AI 비서에게 맡깁니다. AI 비서 협업, 카톡·고객관리 자동화, 홈페이지·쇼츠·인스타 홍보까지 실제 사례를 보고, 이어서 1/3(일) 밤 9시 정식 오픈과 1차 측정 안내로 이어집니다.",
+        "1월 AI 과정 필살기 1은 카톡 발송·현황 정리, 필살기 2는 말로 시켜 홈페이지 만들기입니다. 1/3 1강 카톡, 1/10 2강 홈페이지, 1/17 3강 카톡 발송·현황 정리 순서로 진행합니다. 카톡 발송 상세 강의안은 /lectures/kakao-send-lecture 에서 볼 수 있습니다.",
       schedule: ["1/3(일) 오전 영상+3강"],
       href: "/lectures/jaksim-special/lesson-03",
       status: v4 ? "open" : "article",
@@ -198,15 +198,15 @@ export function jaksimSeries(): JaksimEpisode[] {
       label: "정식 오픈",
       short: "정식 오픈 · 1차 측정",
       title: "정식 오픈 · 1차 측정",
-      topic: "1/3(일) 밤 9시 · brain-hz.com/classes",
+      topic: "1/3(일) 밤 9시 · 구글 미트",
       description:
-        "작심 3개월 과정 정식 오픈과 1차 측정일입니다. 일정·가격·신청 안내는 brain-hz.com/classes에서 확인하세요.",
+        "작심 3개월 과정이 1월 3일 개강합니다. 구글 미트 수업이며, 기간 중 앱 무료, 수료 후 기본 과정 등록 시 300,000원 차감됩니다.",
       schedule: ["1/3(일) 밤 9시 정식 오픈 · 1차 측정"],
-      href: JAKSIM_LINKS.classes,
+      href: "https://brain-hz.com/jaksim",
       external: true,
       status: "upcoming",
       badge: "예정",
-      cta: "brain-hz.com/classes 안내 보기 ↗",
+      cta: "작심 신청하기 ↗",
       image: "/images/jaksim-special/schedule.svg",
       imageAlt: "작심 3개월 일정 — 12월 27일 사전 브리핑, 1월 3일 정식 오픈, 월 3회 총 9회",
       imageContain: true,
@@ -227,13 +227,13 @@ export type JaksimDay = {
 export const JAKSIM_DAILY_PLAN: JaksimDay[] = [
   { date: "12/28(월)", items: ["1화 영상 · 전체 요약"], episodes: ["01"] },
   { date: "12/29(화)", items: ["1화 영상+강좌 개요"], episodes: ["01"] },
-  { date: "12/30(수)", items: ["2화 영상 · 1강 청각회춘"], episodes: ["02"] },
-  { date: "12/31(목)", items: ["2화 영상+1강"], episodes: ["02"] },
-  { date: "1/1(금)", items: ["3화 영상 · 2강 대충영어"], episodes: ["03"] },
-  { date: "1/2(토)", items: ["3화 영상+2강 (D-1)"], episodes: ["03"] },
+  { date: "12/30(수)", items: ["2화 글 공개 · 영상 준비 중"], episodes: ["02"] },
+  { date: "12/31(목)", items: ["2화 글 공개 · 영상 준비 중"], episodes: ["02"] },
+  { date: "1/1(금)", items: ["3화 글 공개 · 영상 준비 중"], episodes: ["03"] },
+  { date: "1/2(토)", items: ["3화 글 공개 · 영상 준비 중"], episodes: ["03"] },
   {
     date: "1/3(일)",
-    items: ["오전 · 4화 영상+3강", "밤 9시 · 정식 오픈 · 1차 측정"],
+    items: ["1월 AI 1강 카톡 발송·현황 정리", "밤 9시 · 정식 오픈 · 1차 측정"],
     episodes: ["04", "05"],
     highlight: true,
   },
