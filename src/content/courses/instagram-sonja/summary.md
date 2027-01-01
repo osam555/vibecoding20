@@ -1,6 +1,6 @@
 ---
 title: 인스타 손자병법 시리즈 요약
-updated: '2026-12-29'
+updated: '2027-01-01'
 ---
 
 ## 조회는 많은데 손님이 안 오는 인스타, 손자병법 6수로 고치기
@@ -35,12 +35,12 @@ updated: '2026-12-29'
 |---|---|---|---|
 | 1편 | 지피지기(知彼知己) | 팔로워와 조회층이 다르면 도달 문제다 | 공개 |
 | 2편 | 치인불치어인(致人而不致於人) | 처음 2초에 고민으로 불러라 | 공개 |
-| 3편 | 이정합 이기승(以正合 以奇勝) | 설명 나열 말고 한 문장 전/후 체험 | 예정 |
+| 3편 | 이정합 이기승(以正合 以奇勝) | 설명 나열 말고 한 문장 전/후 체험 | 공개 |
 | 4편 | 병귀승 불귀구(兵貴勝 不貴久) | 하루 5건 말고 전환 소재 1일 1편 | 예정 |
 | 5편 | 상병벌모(上兵伐謀) | 고정 게시 3개로 신청까지 길 깔기 | 예정 |
 | 6편 | 병무상세 수무상형(兵無常勢 水無常形) | 조회 말고 숫자를 바꿔라 | 예정 |
 
-3~6편은 제작되는 대로 이 강좌에 영상이 추가됩니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
+4~6편은 제작되는 대로 이 강좌에 영상이 추가됩니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
 
 <div class="tip-box"><div class="tip-box-title">🎯 시작 전에 준비할 것</div><p style="margin:0;line-height:1.9">내 인스타그램 계정 1개. 인사이트에서 팔로워 연령과 최근 릴스 조회자 연령을 볼 수 있으면 됩니다. 1강에서 확인 순서를 안내합니다.</p></div>
 
@@ -66,3 +66,9 @@ updated: '2026-12-29'
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/IQZJmyjeFMY" title="인스타 손자병법 2편 치인불치어인 — 아직도 단어장 외우세요?" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 아무나 보라고 올리면 아무도 안 봅니다. 처음 2초에 고민으로 부르는 공식과 실험 목표치(백 명에 다섯 명 → 열다섯 명, 보장 아님)를 2강에서 다룹니다.
+
+## 3편 이정합 이기승 공개
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/vrSDzPlqiiE" title="인스타 손자병법 3편 이정합이기승" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+
+많이 설명할수록, 안 봅니다. 한 문장 전/후 체험형 조회 중앙값 279회, 나열형 60~160회라는 실제 숫자와 체험형 구성을 3강에서 다룹니다.
