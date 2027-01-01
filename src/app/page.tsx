@@ -44,12 +44,14 @@ const FAQ = [
 const FEATURED_SLUGS = [
   "agent-homepage",
   "pickle-100x",
-  "muse-homepage-vercel",
   "kakao-droidpod",
-  "shorts-hunter",
-  "instagram-ad-concepts",
-  "miniapp-crm",
-  "landing-page",
+  "kakao-5years-story",
+  "pickle-ai-assistant",
+  "instagram-sonja",
+  "muse-instagram",
+  "five-apps",
+  "sound-brain-papers",
+  "sound-life-documentary",
 ] as const;
 
 const EVIDENCE_CARDS = [
@@ -214,7 +216,7 @@ export default function Home() {
             {[
               {
                 num: `${COURSES.length}개 강좌`,
-                label: `대표 ${FEATURED_SLUGS.length}개 · 랜딩페이지·홈페이지·쇼츠 등`,
+                label: `대표 ${FEATURED_SLUGS.length}개 · 홈페이지·카톡·인스타·무손실`,
                 href: "#courses",
                 badge: "강좌 목록 ↓",
               },
@@ -498,7 +500,7 @@ export default function Home() {
       </section>
 
       <section id="courses" className="mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 9개</h2>
+        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 10개</h2>
         <p className="mt-2 text-base text-muted">처음이라면 에이전트로 홈피 구축부터. 전체 강좌는 목록에서 검색해 보세요.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED_SLUGS.map((slug) => COURSES.find((c) => c.slug === slug))
