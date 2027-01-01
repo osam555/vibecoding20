@@ -37,10 +37,10 @@ updated: '2027-01-01'
 | 2편 | 치인불치어인(致人而不致於人) | 처음 2초에 고민으로 불러라 | 공개 |
 | 3편 | 이정합 이기승(以正合 以奇勝) | 설명 나열 말고 한 문장 전/후 체험 | 공개 |
 | 4편 | 병귀승 불귀구(兵貴勝 不貴久) | 하루 5건 말고 전환 소재 1일 1편 | 공개 |
-| 5편 | 상병벌모(上兵伐謀) | 고정 게시 3개로 신청까지 길 깔기 | 예정 |
+| 5편 | 상병벌모(上兵伐謀) | 고정 게시 3개로 신청까지 길 깔기 | 공개 |
 | 6편 | 병무상세 수무상형(兵無常勢 水無常形) | 조회 말고 숫자를 바꿔라 | 예정 |
 
-5~6편은 제작되는 대로 이 강좌에 영상이 추가됩니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
+6편은 제작되는 대로 이 강좌에 영상이 추가됩니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
 
 <div class="tip-box"><div class="tip-box-title">🎯 시작 전에 준비할 것</div><p style="margin:0;line-height:1.9">내 인스타그램 계정 1개. 인사이트에서 팔로워 연령과 최근 릴스 조회자 연령을 볼 수 있으면 됩니다. 1강에서 확인 순서를 안내합니다.</p></div>
 
@@ -78,3 +78,9 @@ updated: '2027-01-01'
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/lFkmEgsiAXc" title="인스타 손자병법 4편 병귀승 불귀구" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 하루 다섯 개 올려도 손님은 안 옵니다. 최근 30일 조회 10,074회인데 바이오 링크 클릭 2번, 댓글 0건이라는 실제 숫자와 전환 소재 하루 1편 규칙을 4강에서 다룹니다.
+
+## 5편 상병벌모 공개
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/wFq2QGwM8cc" title="인스타 손자병법 5편 상병벌모" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+
+프로필까지 왔는데 신청은 안 합니다. 최근 30일 프로필 방문 32번인데 바이오 링크 클릭은 2번뿐이라는 실제 숫자와, 싸우기 전에 이기는 고정 게시 3개(맛보기 체험·작심 안내·대표 소개와 사례)를 5강에서 다룹니다.
