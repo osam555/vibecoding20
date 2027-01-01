@@ -38,9 +38,9 @@ updated: '2027-01-01'
 | 3편 | 이정합 이기승(以正合 以奇勝) | 설명 나열 말고 한 문장 전/후 체험 | 공개 |
 | 4편 | 병귀승 불귀구(兵貴勝 不貴久) | 하루 5건 말고 전환 소재 1일 1편 | 공개 |
 | 5편 | 상병벌모(上兵伐謀) | 고정 게시 3개로 신청까지 길 깔기 | 공개 |
-| 6편 | 병무상세 수무상형(兵無常勢 水無常形) | 조회 말고 숫자를 바꿔라 | 예정 |
+| 6편 | 다산승 소산불승 | 조회 말고 클릭·신청 숫자를 세라 | 공개 |
 
-6편은 제작되는 대로 이 강좌에 영상이 추가됩니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
+6편까지 모두 공개됐습니다. 각 편 구성은 같습니다. 첫 2초 구절+숫자 훅 → 실제 표로 증거 → 오늘 할 일 1개와 댓글 숫자 질문.
 
 <div class="tip-box"><div class="tip-box-title">🎯 시작 전에 준비할 것</div><p style="margin:0;line-height:1.9">내 인스타그램 계정 1개. 인사이트에서 팔로워 연령과 최근 릴스 조회자 연령을 볼 수 있으면 됩니다. 1강에서 확인 순서를 안내합니다.</p></div>
 
@@ -84,3 +84,9 @@ updated: '2027-01-01'
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/wFq2QGwM8cc" title="인스타 손자병법 5편 상병벌모" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
 프로필까지 왔는데 신청은 안 합니다. 최근 30일 프로필 방문 32번인데 바이오 링크 클릭은 2번뿐이라는 실제 숫자와, 싸우기 전에 이기는 고정 게시 3개(맛보기 체험·작심 안내·대표 소개와 사례)를 5강에서 다룹니다.
+
+## 6편 다산승 소산불승 공개
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/KhHeYXmy-Vg" title="인스타 손자병법 6편 다산승 소산불승" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+
+조회수 만 번, 그런데 클릭은 두 번. 팔로워 955명, 최근 30일 조회 10,074회로 61% 늘었는데 바이오 링크 클릭은 2번뿐이라는 실제 숫자와, 게시 후 24시간·7일에 프로필 방문·링크 클릭·신청 수 세 가지만 적어 검증하는 법을 마지막 편 6강에서 다룹니다.
