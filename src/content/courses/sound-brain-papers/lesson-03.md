@@ -45,16 +45,16 @@ part: 차이가 있었다는 연구
 - 1~2강처럼 고음을 살린 소리와 자른 소리를 비교한 연구이지, MP3와 WAV를 직접 비교한 연구는 아닙니다.
 - 손실 압축음이 뇌·몸에 직접 해롭다는 의학 증거는 아직 없습니다. 차이가 없었다는 연구(6강)도 함께 읽어 주세요.
 
-## 영상 보기 (2026년 12월 31일 공개)
+## 영상 보기 (2027년 1월 1일 수정본 공개)
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/BMkO4o-QD6s" title="귀보다 몸이 먼저 반응했다 | Ito 2016 자율신경 연구" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/9ZvWsPfU8Gs" title="온전한 소리에 몸이 반응한다 | Ito et al. 2016 자율신경 연구" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
 
-영상: 귀보다 몸이 먼저 반응했다 | Ito 2016 자율신경 연구 — https://youtu.be/BMkO4o-QD6s
+영상: 온전한 소리에 몸이 반응한다 | Ito et al. 2016 자율신경 연구 — https://youtu.be/9ZvWsPfU8Gs
 
 - **훅**: 소리를 바꾸자, 심장 박동의 흔들림이 달라졌습니다
 - **여자 질문**: 「자율신경이 소리에도 반응해요?」 「활발해지면 좋은 거예요, 나쁜 거예요?」 「영어 공부랑 무슨 상관이에요?」
 - **실험 숫자**: 건강한 일본인 45명이 100년 넘은 오르골 연주(192kHz·24비트 녹음)를 안 들리는 고음(20kHz 위)을 살린 쪽과 잘라낸 쪽으로 각 3분씩 들었습니다. 둘 다 24비트였고 MP3와의 비교가 아닙니다. 온전한 소리에서 몸이 깨어나는 쪽 지표(LF, LF/HF, CVaa)가 통계적으로 유의하게 컸고, 쉬게 하는 쪽 지표인 HF는 유의한 차이가 없었습니다.
-- **쉽게 말하면**: 또렷한 전화 통화는 몸이 편하게 듣고, 끊기는 통화는 몸이 긴장하죠. 소리가 온전하면 몸이 깨어난다는 보고입니다.
+- **쉽게 말하면**: 소리가 온전한 쪽에서 몸이 반응했다는 보고입니다. 이 지표만으로는 긍정도 부정도 단정할 수 없고, 45명 표본에서 몸이 소리 차이에 반응했다는 것까지가 측정 결과입니다.
 - **균형 고지**: 건강이 좋아진다는 효능으로 말하지 않습니다. 몸이 반응했다는 측정 결과까지만 말씀드립니다. 젊고 건강한 분들, 오르골 한 곡의 실험실 결과이며 손실 압축음이 해롭다는 의학 증거는 아직 없습니다.
 - **우리 앱 연결**: 대충영어는 대부분 WAV 원음입니다. 핵심은 무손실 무압축 웨이브를 추구한다는 겁니다. 대충영어 6개 앱은 24비트 무손실 무압축 WAV 원음을 추구합니다. 일부 음원은 16비트·AAC도 있습니다.
 - **CTA**: 청각나이 맛보기로 1분만 확인해 보세요. 작심 3개월 과정이 1월 3일 개강합니다. [청각나이 1분 맛보기](https://brain-hz.com/hearing-age?ref=paper-l03-course) · [작심 3개월 신청 안내](https://brain-hz.com/jaksim?ref=paper-l03-course)
