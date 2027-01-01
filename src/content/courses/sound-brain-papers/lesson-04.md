@@ -45,9 +45,11 @@ part: 차이가 있었다는 연구
 - 연구마다 음악·장비·측정 방법이 달라 결론이 갈립니다. "무손실이 뇌에 좋다"고 단정할 단계는 아닙니다.
 - 손실 압축음이 뇌·몸에 직접 해롭다는 의학 증거는 아직 없습니다. 차이가 없었다는 연구(6강)도 함께 읽어 주세요.
 
-## 남녀 대화식 롱폼 영상 — 준비 중 (2027년 1월 3일 공개 예정)
+## 영상 보기 (2027년 1월 1일 공개)
 
-> 🎬 **준비 중입니다. 아직 영상은 없습니다.** 아래는 공개 예정 영상의 대본 구성안입니다. 공개 예정일: **2027년 1월 3일(일)**. 완성·공개되면 이 자리에 유튜브 영상을 넣고 전체 대본을 함께 공개합니다.
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/olx2VBcgTTY" title="WAV와 MP3, 뇌파가 달랐다 | Teshima & Magatani 2012" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+
+영상: WAV와 MP3, 뇌파가 달랐다 | Teshima & Magatani 2012 — https://youtu.be/olx2VBcgTTY
 
 - **훅**: WAV vs MP3 뇌파
 - **여자 질문**: 「MP3와 WAV를 직접 비교한 연구도 있어요?」 「음량이 같으면 똑같이 들리는 거 아니에요?」 「그럼 MP3가 해로운 거예요?」
@@ -55,7 +57,7 @@ part: 차이가 있었다는 연구
 - **쉽게 말하면**: 원본 사진과 복사본은 멀리서 보면 같아도 가까이 보면 다릅니다. 버린 소리는 뇌파에 남았다는 보고입니다.
 - **균형 고지**: 작은 표본의 학회 발표 기록입니다. 손실 압축음이 해롭다는 의학 증거는 아직 없습니다. 과장하지 않습니다.
 - **우리 앱 연결**: 대충영어 6개 앱은 24비트 무손실 무압축 WAV 원음을 추구합니다. 일부 음원은 16비트·AAC도 있습니다.
-- **CTA**: 청각나이 맛보기로 1분만 확인해 보세요. 오늘 1월 3일 일요일 밤 9시, 작심 3개월이 열립니다. [청각나이 1분 맛보기](https://brain-hz.com/hearing-age?ref=paper-l04-course) · [작심 3개월 신청 안내](https://brain-hz.com/jaksim?ref=paper-l04-course)
+- **CTA**: 청각나이 맛보기로 1분만 확인해 보세요. 작심 3개월 과정이 1월 3일 개강합니다. [청각나이 1분 맛보기](https://brain-hz.com/hearing-age?ref=paper-l04-course) · [작심 3개월 신청 안내](https://brain-hz.com/jaksim?ref=paper-l04-course)
 - **썸네일**: 「WAV vs MP3 뇌파」 훅만 크게, 논문마다 다른 만화 그림입니다.
 - **다음 편**: 5강 — 훈련하면 구별한다 (2027년 1월 4일 공개 예정)
 
