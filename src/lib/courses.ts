@@ -48,7 +48,7 @@ export const COURSES: Course[] = [
     track: "kakao",
     extraTracks: ["pickle-muse"],
     uploadedAt: "2027-01-01",
-    ogImage: "https://i.ytimg.com/vi/57wGPSrlNj0/maxresdefault.jpg",
+    ogImage: "/share/course-kakao-send-lecture.svg",
     title: "카톡 발송 상세 강의안 — 초보자용",
     tagline: "안전 설정부터 현황판 미니앱, 드로이드팟 단계별 실습까지 — 1월 AI 과정 1강 60분 강의안",
     description:
