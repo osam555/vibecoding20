@@ -9,7 +9,7 @@ export type Corner = {
   channels: readonly string[];
   /** labels로 안 잡히지만 이 코너에도 함께 보여 줄 강좌 slug */
   extraSlugs?: readonly string[];
-  /** 대표 강좌 1~3개 slug. 난이도 쉬운 순서(왕초보→초급→중급)로 적는다 */
+  /** 대표 강좌 1~3개 slug. 난이도 쉬운 순서(왕초보→초급→중급→고급)로 적는다 */
   featuredSlugs: readonly string[];
 };
 
@@ -109,6 +109,7 @@ const LEVEL_ORDER: Record<Course["level"], number> = {
   "왕초보": 0,
   "초급": 1,
   "중급": 2,
+  "고급": 3,
 };
 
 /** 대표 강좌를 난이도 쉬운 순서로 돌려준다. 같은 등급이면 featuredSlugs 순서를 지킨다. */
