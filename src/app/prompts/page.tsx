@@ -47,7 +47,7 @@ export default function PromptsPage() {
             랜딩페이지 3종 ↗
           </Link>
           <Link
-            href="/lectures/homepage#samples"
+            href="/lectures/agent-homepage"
             className="rounded-lg border border-line bg-card px-3.5 py-2 text-xs font-bold transition hover:border-accent shadow-2xs"
           >
             홈페이지 3종 ↗

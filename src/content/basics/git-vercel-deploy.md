@@ -40,7 +40,7 @@ API 키처럼 코드에 쓰면 안 되는 값은 버셀 프로젝트 설정의 *
 
 ## 터미널로도 할 수 있어요
 
-`vercel`(프리뷰 배포), `vercel --prod`(프로덕션 배포)가 있어요. 실습: [홈페이지 만들기 8강](/lectures/homepage/lesson-08) · 배포가 막혔을 때: [배포 후 확인과 흔한 실패](/basics/deploy-troubleshooting)
+`vercel`(프리뷰 배포), `vercel --prod`(프로덕션 배포)가 있어요. 실습: [에이전트로 홈피 구축](/lectures/agent-homepage) · 배포가 막혔을 때: [배포 후 확인과 흔한 실패](/basics/deploy-troubleshooting)
 
 ---
 

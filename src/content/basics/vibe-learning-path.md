@@ -19,9 +19,9 @@ sources:
 [클로드 기초](/basics/claude-basics) → [준비물 체크리스트](/basics/vibe-checklist) → [깃](/basics/git-basics)·[깃허브](/basics/github-basics)·[버셀](/basics/vercel-basics) 기초 → [깃-버셀 연동](/basics/git-vercel-deploy). 말이 어렵다면 [용어 사전](/basics/vibe-glossary)을 옆에 열어 둬요.
 **끝나면**: 계정 준비, 깃·깃허브·버셀이 각각 뭘 하는지 설명할 수 있어요.
 
-## 1단계. 홈페이지 만들기 (요약본 + 11강)
+## 1단계. 에이전트로 홈피 구축
 
-급하면 [0강 요약본](/lectures/homepage/lesson-00)부터, 천천히는 1강부터요. 8강에서 깃허브·버셀 배포, 9강에서 도메인, 10강에서 검색 등록을 해요. → [홈페이지 만들기](/lectures/homepage)
+챗GPT·제미나이로 설계도를 만들고, 뮤즈·피클 같은 에이전트에게 말로 시켜 홈페이지를 만들어 버셀로 올립니다. → [에이전트로 홈피 구축](/lectures/agent-homepage)
 **끝나면**: 내 주소로 공개된 홈페이지가 생기고, 수정 → 커밋 → 푸시 → 반영 리듬을 혼자 돌려요.
 
 ## 2단계. 랜딩페이지 만들기 (8강)

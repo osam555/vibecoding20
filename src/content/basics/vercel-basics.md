@@ -41,7 +41,7 @@ sources:
 
 ## 터미널로도 할 수 있어요
 
-버셀 CLI의 `vercel`(프리뷰), `vercel --prod`(프로덕션)로도 배포할 수 있어요. 처음에는 웹 화면이 더 눈에 잘 보여요. 실습: [홈페이지 만들기 8강](/lectures/homepage/lesson-08)
+버셀 CLI의 `vercel`(프리뷰), `vercel --prod`(프로덕션)로도 배포할 수 있어요. 처음에는 웹 화면이 더 눈에 잘 보여요. 실습: [에이전트로 홈피 구축](/lectures/agent-homepage)
 
 ---
 

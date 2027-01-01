@@ -32,7 +32,7 @@ sources:
 - 여러 페이지, 문의 폼, 계속 이어지는 수정과 기록이 필요하다
 - 파일을 내 폴더에 두고 되돌리기까지 하고 싶다
 
-**옮기는 흐름**: 아티팩트 내용(HTML)을 클로드에게 "이 페이지를 내 프로젝트 폴더의 파일로 저장해줘"라고 시켜요 → [깃으로 저장](/basics/git-basics) → [깃허브에 올리기](/basics/github-basics) → [버셀 연결과 배포](/basics/git-vercel-deploy) → 필요하면 [도메인 연결](/basics/domain-basics). 전체 실습은 [홈페이지 만들기](/lectures/homepage)에 있어요. 아티팩트에서 코드를 어떻게 꺼내는지는 화면마다 달라서, 안 보이면 클로드에게 코드를 통째로 달라고 하면 돼요.
+**옮기는 흐름**: 아티팩트 내용(HTML)을 클로드에게 "이 페이지를 내 프로젝트 폴더의 파일로 저장해줘"라고 시켜요 → [깃으로 저장](/basics/git-basics) → [깃허브에 올리기](/basics/github-basics) → [버셀 연결과 배포](/basics/git-vercel-deploy) → 필요하면 [도메인 연결](/basics/domain-basics). 전체 실습은 [에이전트로 홈피 구축](/lectures/agent-homepage)에 있어요. 아티팩트에서 코드를 어떻게 꺼내는지는 화면마다 달라서, 안 보이면 클로드에게 코드를 통째로 달라고 하면 돼요.
 
 ## 3. 그 밖의 쓰임
 
