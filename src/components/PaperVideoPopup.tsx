@@ -19,6 +19,11 @@ import {
   youtubeEmbedUrl,
   youtubeThumbnailUrl,
 } from "@/lib/paper-video-popup";
+import {
+  ONBOARDING_SURVEY,
+  ONBOARDING_SURVEY_EVENT,
+  shouldHoldPaperCardForOnboarding,
+} from "@/lib/onboarding-survey";
 
 const YOUTUBE_ALLOW =
   "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -83,6 +88,33 @@ export function PaperVideoPopup() {
   const mounted = dismissedRaw !== undefined;
   const dismissedStored = isDismissedNow(dismissedRaw);
 
+  // 첫 방문 관심 설문(OnboardingSurvey)과 겹치지 않게 순서를 지킨다:
+  // 홈에서 설문이 아직 답하지 않은 상태(곧 자동으로 열림)이거나 설문 모달이 열려 있는 동안
+  // 미니 카드를 미룬다. 설문을 답하거나 건너뛰면 그다음에 카드가 보인다.
+  const onboardingRaw = useSyncExternalStore<string | null | undefined>(
+    subscribeNothing,
+    () => {
+      try {
+        return window.localStorage.getItem(ONBOARDING_SURVEY.storageKey);
+      } catch {
+        return null;
+      }
+    },
+    () => undefined,
+  );
+  const onboardingPending =
+    onboardingRaw !== undefined &&
+    shouldHoldPaperCardForOnboarding(currentPath, onboardingRaw);
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
+  useEffect(() => {
+    function onSurveyEvent(event: Event) {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      if (typeof detail?.open === "boolean") setOnboardingOpen(detail.open);
+    }
+    window.addEventListener(ONBOARDING_SURVEY_EVENT, onSurveyEvent);
+    return () => window.removeEventListener(ONBOARDING_SURVEY_EVENT, onSurveyEvent);
+  }, []);
+
   // 방금 "오늘 하루 안 보기"를 누른 경우 (localStorage 저장에 실패해도 이번 화면에서는 숨긴다)
   const [dismissedNow, setDismissedNow] = useState(false);
   const [blockedBySection, setBlockedBySection] = useState(false);
@@ -99,8 +131,10 @@ export function PaperVideoPopup() {
 
   const eligible = mounted && shouldShowPaperPopup(currentPath, config);
   const showCard = eligible && !dismissedStored && !dismissedNow;
-  // DroidPodInstallNotice·JaksimCta 가 화면에 보이는 동안에는 카드를 숨긴다(겹침 방지).
-  const renderCard = showCard && !blockedBySection;
+  // DroidPodInstallNotice·JaksimCta 가 화면에 보이는 동안, 그리고 첫 방문 관심 설문이
+  // 아직 끝나지 않았거나 열려 있는 동안에는 카드를 숨긴다(겹침 방지).
+  const renderCard =
+    showCard && !blockedBySection && !onboardingPending && !onboardingOpen;
 
   // 사전 준비 안내(DroidPodInstallNotice)와 작심 CTA(JaksimCta)가 화면에 걸쳐 있는 동안
   // 미니 카드를 숨겨, 전환에 중요한 안내·버튼을 가리지 않게 한다. 지나가면 다시 나타난다.
