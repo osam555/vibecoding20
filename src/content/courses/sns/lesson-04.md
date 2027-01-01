@@ -32,7 +32,7 @@ templates/brand.json을 만들어줘: 배경색, 글자색, 강조색 각 1개(�
 </div>
 </div>
 
-색이 없다면 [홈페이지 만들기 6강](/lectures/homepage/lesson-06)의 방법으로 세 가지만 정하세요.
+색이 없다면 [에이전트로 홈피 구축](/lectures/agent-homepage)의 방법으로 세 가지만 정하세요.
 
 ## 따라하기 2: 템플릿
 

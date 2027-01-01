@@ -29,11 +29,11 @@ const FAQ = [
   },
   {
     q: "어느 과정부터 시작하나요?",
-    a: "터미널을 열어본 적이 없다면 '홈페이지 만들기'부터. 여기서 설치·명령 창(터미널)·변경 기록(Git)·인터넷에 올리기(배포)를 전부 겪습니다. 그다음 '20강'으로 가면 준비 단계를 빠르게 넘길 수 있습니다.",
+    a: "터미널을 열어본 적이 없다면 '에이전트로 홈피 구축'부터. 말로 시켜 내 홈페이지 주소를 먼저 만들고, 그다음 '20강'으로 가면 준비 단계를 빠르게 넘길 수 있습니다.",
   },
   {
     q: "Windows에서도 되나요?",
-    a: "네. '홈페이지 만들기' 과정의 설치와 터미널 단계는 Windows와 macOS를 나란히 안내하고, 화면 위 버튼으로 내 컴퓨터에 맞는 설명만 볼 수 있습니다.",
+    a: "네. 홈페이지 강좌는 Windows와 macOS 모두에서 따라 할 수 있게 안내합니다.",
   },
   {
     q: "무엇이 필요한가요?",
@@ -43,7 +43,6 @@ const FAQ = [
 
 const FEATURED_SLUGS = [
   "agent-homepage",
-  "homepage",
   "pickle-100x",
   "muse-homepage-vercel",
   "kakao-droidpod",
@@ -235,7 +234,7 @@ export default function Home() {
               {
                 num: "Win · Mac",
                 label: "Windows & macOS 두 운영체제 지원",
-                href: "/lectures/homepage",
+                href: "/lectures/agent-homepage",
                 badge: "시작 가이드 ↗",
               },
             ].map((stat) => (
@@ -443,9 +442,9 @@ export default function Home() {
             {
               step: "2",
               title: "홈피 만들고 싶어요",
-              desc: "홈페이지 만들기부터. 설치부터 인터넷에 올리기까지 순서대로 따라갑니다.",
-              href: "/lectures/homepage",
-              cta: "홈페이지 만들기 →",
+              desc: "뮤즈로 홈페이지 만들고 배포하기부터. 말로 지시해 만들고 내 주소로 공개합니다.",
+              href: "/lectures/muse-homepage-vercel",
+              cta: "뮤즈로 홈페이지 만들기 →",
             },
             {
               step: "3",
@@ -500,7 +499,7 @@ export default function Home() {
 
       <section id="courses" className="mx-auto max-w-5xl px-4 py-16">
         <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 9개</h2>
-        <p className="mt-2 text-base text-muted">처음이라면 홈페이지 만들기부터. 전체 강좌는 목록에서 검색해 보세요.</p>
+        <p className="mt-2 text-base text-muted">처음이라면 에이전트로 홈피 구축부터. 전체 강좌는 목록에서 검색해 보세요.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED_SLUGS.map((slug) => COURSES.find((c) => c.slug === slug))
             .filter((c) => c !== undefined)

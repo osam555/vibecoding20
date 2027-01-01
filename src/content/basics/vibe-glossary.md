@@ -24,9 +24,9 @@ sources:
 | 에이전트 | 파일을 읽고 고치고 명령까지 실행하는 AI 도우미 | [클로드 기초](/basics/claude-basics) |
 | 모델 | 클로드의 종류. 입력창 근처에서 골라요 | [클로드 기초](/basics/claude-basics) |
 | 세션 | 대화 하나. 세션마다 기록과 폴더가 따로예요 | [클로드 기초](/basics/claude-basics) |
-| 프로젝트 폴더 | 클로드가 일하는 내 컴퓨터의 폴더 | [홈페이지 3강](/lectures/homepage/lesson-03) |
-| 권한 요청 | 고치기 전에 "해도 될까요?" 묻는 창 | [홈페이지 3강](/lectures/homepage/lesson-03) |
-| diff | 무엇이 바뀌는지 보여주는 비교 화면 | [홈페이지 3강](/lectures/homepage/lesson-03) |
+| 프로젝트 폴더 | 클로드가 일하는 내 컴퓨터의 폴더 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
+| 권한 요청 | 고치기 전에 "해도 될까요?" 묻는 창 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
+| diff | 무엇이 바뀌는지 보여주는 비교 화면 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
 | 플랜 모드 | 고치지 않고 계획만 세우는 모드 | [계획 먼저](/skills/plan-mode-and-context) |
 | 맥락(컨텍스트) | 클로드가 지금 대화에서 기억하는 내용 | [계획 먼저](/skills/plan-mode-and-context) |
 | 규칙 파일 | `CLAUDE.md`. 매 대화 시작 때 읽히는 안내서 | [바이브코딩 9강](/lectures/vibe-coding/lesson-09) |
@@ -56,12 +56,12 @@ sources:
 | 프로덕션 / 프리뷰 | 방문자가 보는 버전 / 미리 확인하는 버전 | [깃-버셀 연동](/basics/git-vercel-deploy) |
 | 환경변수 | 코드 밖에 두는 설정값 | [쇼츠 2강](/lectures/shorts/lesson-02) |
 | API 키 | 외부 서비스를 쓰는 비밀 열쇠 | [쇼츠 2강](/lectures/shorts/lesson-02) |
-| 도메인 / DNS | 사이트 주소 / 주소를 버셀로 이어주는 설정 | [홈페이지 9강](/lectures/homepage/lesson-09) |
-| HTTPS | 주소 앞 자물쇠. 버셀이 자동으로 붙여요 | [홈페이지 9강](/lectures/homepage/lesson-09) |
-| 서치 콘솔 / sitemap | 검색에 내 사이트를 알리는 곳 / 페이지 목록 | [홈페이지 10강](/lectures/homepage/lesson-10) |
+| 도메인 / DNS | 사이트 주소 / 주소를 버셀로 이어주는 설정 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
+| HTTPS | 주소 앞 자물쇠. 버셀이 자동으로 붙여요 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
+| 서치 콘솔 / sitemap | 검색에 내 사이트를 알리는 곳 / 페이지 목록 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
 | 빌드 | 사이트를 올릴 수 있는 형태로 만드는 단계 | [배포 후 확인](/basics/deploy-troubleshooting) |
 | 로그 | 무슨 일이 있었는지 남은 기록 | [배포 후 확인](/basics/deploy-troubleshooting) |
-| 404 | 그 주소에 페이지가 없다는 오류 | [홈페이지 10강](/lectures/homepage/lesson-10) |
+| 404 | 그 주소에 페이지가 없다는 오류 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
 
 ## 만들 때 만나는 개발 용어는?
 
@@ -73,7 +73,7 @@ sources:
 | npm / 패키지 | 남의 코드 묶음을 받아오는 도구 / 그 묶음 | [바이브코딩 2강](/lectures/vibe-coding/lesson-02) |
 | Next.js | 사이트를 만드는 틀(프레임워크) | [바이브코딩 8강](/lectures/vibe-coding/lesson-08) |
 | 컴포넌트 | 재사용하는 화면 조각 | [바이브코딩 11강](/lectures/vibe-coding/lesson-11) |
-| 반응형 | 폰에서도 PC에서도 맞게 보이기 | [홈페이지 6강](/lectures/homepage/lesson-06) |
+| 반응형 | 폰에서도 PC에서도 맞게 보이기 | [에이전트로 홈피 구축](/lectures/agent-homepage) |
 | JSON | 프로그램끼리 주고받는 데이터 문서 | [SNS 3강](/lectures/sns/lesson-03) |
 | 디버깅 | 오류 원인을 찾아 고치기 | [에러 디버깅](/skills/error-debugging) |
 | ffmpeg | 영상 이어 붙이는 도구 | [쇼츠 2강](/lectures/shorts/lesson-02) |

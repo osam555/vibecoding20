@@ -61,6 +61,17 @@ const nextConfig: NextConfig = {
         destination: "/github/:path*",
         permanent: true,
       },
+      // 삭제한 '홈페이지 만들기' 강좌의 옛 주소는 남은 홈페이지 강좌로 보낸다.
+      {
+        source: "/lectures/homepage",
+        destination: "/lectures/agent-homepage",
+        permanent: true,
+      },
+      {
+        source: "/lectures/homepage/:path*",
+        destination: "/lectures/agent-homepage",
+        permanent: true,
+      },
       {
         source: "/cases",
         destination: "/homepage",

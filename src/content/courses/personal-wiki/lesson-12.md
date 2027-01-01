@@ -102,7 +102,7 @@ wiki/bot/faq.md 와 corrections.md 를 합쳐 bot-pack/knowledge.json 을 만들
 | 하고 싶은 일 | 위키에서 가져올 것 | 이어 볼 과정 |
 |---|---|---|
 | 블로그 글 | 주제 페이지 + 근거 | [네이버 블로그 만들기](/lectures/naver-blog) |
-| 홈페이지·랜딩 문구 | 소개·FAQ 페이지 | [홈페이지 만들기](/lectures/homepage), [랜딩페이지 만들기](/lectures/landing-page) |
+| 홈페이지·랜딩 문구 | 소개·FAQ 페이지 | [에이전트로 홈피 구축](/lectures/agent-homepage), [랜딩페이지 만들기](/lectures/landing-page) |
 | SNS 글 | 핵심 요약 | [SNS 마케팅](/lectures/sns) |
 | 영상 대본 | 주제 페이지 | [쇼츠 만들기](/lectures/shorts) |
 | 내 서비스 | 정리된 도메인 지식 | [웹 서비스 만들기 20강](/lectures/vibe-coding) |

@@ -51,7 +51,6 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
     width: 1920,
     height: 1080,
   },
-  homepage: homeCard("homepage"),
   shorts: homeCard("shorts"),
   "naver-blog": homeCard("blog"),
   "vibe-coding": homeCard("webapp"),

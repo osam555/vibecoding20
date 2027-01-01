@@ -32,7 +32,7 @@ DNS 화면이 낯설면 [Chrome 확장·Aside 브라우저](/lectures/homepage-c
 
 > 연결하려는 도메인은 `내도메인`이고 구입처는 `구입처 이름`이야. 버셀 프로젝트 Domains 화면의 값 기준으로 DNS에 뭘 넣어야 하는지 단계별로 알려줘.
 
-실습 강의: [홈페이지 만들기 9강](/lectures/homepage/lesson-09) · [도메인 구입과 고급 설정(CLI)](/lectures/homepage-cli/lesson-14)
+실습 강의: [에이전트로 홈피 구축](/lectures/agent-homepage) · [도메인 구입과 고급 설정(CLI)](/lectures/homepage-cli/lesson-14)
 
 ---
 

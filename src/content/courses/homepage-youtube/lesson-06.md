@@ -39,7 +39,7 @@ part: 2부 · 영상으로 공개하기
 - 여러 페이지, 사진 갤러리, 문의 폼이 필요하다
 - 고칠 때마다 파일을 내려받고 다시 올리는 게 번거롭다, 이전 상태로 되돌리고 싶다
 
-옮기는 길은 이래요. 영상에서 만든 `index.html`을 Code 탭에서 폴더에 두고 "이 페이지를 계속 고치게 도와줘"라고 시킨 뒤 → [깃 기초](/basics/git-basics)로 저장 → [깃허브 기초](/basics/github-basics)로 올리기 → [버셀 기초](/basics/vercel-basics)와 [깃·버셀 배포](/basics/git-vercel-deploy)로 자동 배포 → [도메인 기초](/basics/domain-basics)로 내 주소 연결. 전체 실습은 [홈페이지 만들기](/lectures/homepage) 과정에서 하고, 그 뒤에는 [홈페이지 고급](/lectures/homepage-cli)이 이어져요.
+옮기는 길은 이래요. 영상에서 만든 `index.html`을 Code 탭에서 폴더에 두고 "이 페이지를 계속 고치게 도와줘"라고 시킨 뒤 → [깃 기초](/basics/git-basics)로 저장 → [깃허브 기초](/basics/github-basics)로 올리기 → [버셀 기초](/basics/vercel-basics)와 [깃·버셀 배포](/basics/git-vercel-deploy)로 자동 배포 → [도메인 기초](/basics/domain-basics)로 내 주소 연결. 전체 실습은 [에이전트로 홈피 구축](/lectures/agent-homepage) 과정에서 하고, 그 뒤에는 [홈페이지 고급](/lectures/homepage-cli)이 이어져요.
 
 ## 정리
 

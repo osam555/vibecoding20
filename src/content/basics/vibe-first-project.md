@@ -27,7 +27,7 @@ sources:
 
 | 만들 것 | 이런 사람에게 | 어디서 따라 해요 |
 |---|---|---|
-| 홈페이지 한 장 | 가게·개인 소개가 필요한 사람 | [홈페이지 0강 요약](/lectures/homepage/lesson-00) → [4강](/lectures/homepage/lesson-04) |
+| 홈페이지 한 장 | 가게·개인 소개가 필요한 사람 | [에이전트로 홈피 구축](/lectures/agent-homepage) → [에이전트로 홈피 구축](/lectures/agent-homepage) |
 | 랜딩페이지 한 장 | 상품·강좌·행사를 알릴 사람 | [랜딩페이지 만들기](/lectures/landing-page) |
 | 블로그 글 한 편 | 네이버 블로그를 꾸준히 쓰고 싶은 사람 | [블로그 자동화](/lectures/naver-blog) |
 | 쇼츠 영상 한 편 | 짧은 영상을 올리고 싶은 사람 | [쇼츠 자동화](/lectures/shorts) |
@@ -37,7 +37,7 @@ sources:
 
 아이디어 모음에는 [냉장고 재료 메뉴 추천](/ideas/fridge-menu), [한 줄 독서 기록](/ideas/reading-log), [매일 체크인 습관 트래커](/ideas/habit-checkin) 같은 예가 있어요. 각각 "누가 쓰나요 → 핵심 기능 3개 → 안 만들 것"이 정리돼 있어서 그대로 베껴 써도 돼요. 처음 조각은 **화면만** 만드는 거예요.
 
-**오쌤이 만든 사이트 보기** (같은 방식으로 만든 실제 사이트, 새 창으로 열려요): <a href="https://makeupforl.co.kr" target="_blank" rel="noopener noreferrer">makeupforl.co.kr</a> · <a href="https://www.punolchi.com" target="_blank" rel="noopener noreferrer">punolchi.com</a> · <a href="https://mp3-free.org" target="_blank" rel="noopener noreferrer">mp3-free.org</a>. 소개는 [홈페이지 1강](/lectures/homepage/lesson-01)에 있어요.
+**오쌤이 만든 사이트 보기** (같은 방식으로 만든 실제 사이트, 새 창으로 열려요): <a href="https://makeupforl.co.kr" target="_blank" rel="noopener noreferrer">makeupforl.co.kr</a> · <a href="https://www.punolchi.com" target="_blank" rel="noopener noreferrer">punolchi.com</a> · <a href="https://mp3-free.org" target="_blank" rel="noopener noreferrer">mp3-free.org</a>. 소개는 [에이전트로 홈피 구축](/lectures/agent-homepage)에 있어요.
 
 ## 한 번에 하나씩, 어떻게요?
 
