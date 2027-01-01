@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123524"/><stop offset="1" stop-color="#0b3b4f"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><circle cx="600" cy="300" r="150" fill="none" stroke="#f5d76e" stroke-width="10"/><circle cx="600" cy="300" r="95" fill="none" stroke="#ffffff" stroke-width="6" opacity=".8"/><circle cx="600" cy="300" r="42" fill="#f5d76e"/><path d="M180 520 Q300 430 420 520 T660 520 T900 520 T1140 520" fill="none" stroke="#7ee2a8" stroke-width="10" stroke-linecap="round"/><text x="600" y="110" text-anchor="middle" font-family="sans-serif" font-size="64" font-weight="700" fill="#ffffff">생명의 소리 다큐</text><text x="600" y="620" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="700" fill="#f5d76e">실험 9개, 사실과 주장 나누기</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d3b2e"/>
+      <stop offset="0.55" stop-color="#0b3b4f"/>
+      <stop offset="1" stop-color="#123a5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5d76e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f5d76e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="930" cy="300" r="330" fill="url(#glow)"/>
+
+  <!-- sound waves -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 585 Q120 515 260 585 T540 585 T820 585 T1100 585 T1380 585" stroke="#7ee2a8" stroke-width="9" opacity="0.55"/>
+    <path d="M-20 625 Q120 565 260 625 T540 625 T820 625 T1100 625 T1380 625" stroke="#f5d76e" stroke-width="7" opacity="0.4"/>
+    <path d="M640 92 q26 -26 52 0 q26 26 52 0" stroke="#7ee2a8" stroke-width="8" opacity="0.8"/>
+    <path d="M660 128 q18 -18 36 0 q18 18 36 0" stroke="#ffffff" stroke-width="6" opacity="0.55"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="90" cy="90" r="5" opacity="0.7"/><circle cx="560" cy="70" r="4" opacity="0.5"/>
+    <circle cx="1130" cy="90" r="5" opacity="0.7"/><circle cx="70" cy="470" r="4" opacity="0.45"/>
+    <circle cx="620" cy="520" r="4" opacity="0.4"/>
+  </g>
+
+  <!-- badge -->
+  <rect x="64" y="52" width="500" height="58" rx="29" fill="#f5d76e"/>
+  <text x="314" y="92" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="28" font-weight="800" fill="#17301f">MBC 다큐 〈생명의 소리, 아날로그〉</text>
+
+  <!-- title -->
+  <text x="64" y="228" font-family="'Noto Sans KR',sans-serif" font-size="96" font-weight="900" fill="#ffffff">생명의 소리</text>
+  <text x="64" y="342" font-family="'Noto Sans KR',sans-serif" font-size="96" font-weight="900" fill="#f5d76e">다큐 실험 9개</text>
+  <text x="66" y="424" font-family="'Noto Sans KR',sans-serif" font-size="40" font-weight="700" fill="#d9f6e3">MP3 태아 · 반응속도 · 식물까지</text>
+
+  <rect x="64" y="478" width="392" height="66" rx="33" fill="none" stroke="#7ee2a8" stroke-width="4"/>
+  <text x="260" y="522" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="36" font-weight="800" fill="#ffffff">사실과 주장, 나눠 읽기</text>
+
+  <!-- three scene cards -->
+  <!-- fetus -->
+  <g>
+    <rect x="700" y="64" width="436" height="168" rx="30" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="800" cy="148" r="62" fill="#f7c8c8"/>
+    <circle cx="800" cy="148" r="62" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.85"/>
+    <circle cx="778" cy="128" r="24" fill="#8a4b3a"/>
+    <path d="M806 116 q42 14 34 52 q-6 30 -40 34 q-30 3 -38 -22 q-7 -24 16 -34 q20 -9 34 6" fill="none" stroke="#8a4b3a" stroke-width="17" stroke-linecap="round"/>
+    <path d="M742 104 q-18 44 4 88" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <text x="892" y="138" font-family="'Noto Sans KR',sans-serif" font-size="44" font-weight="900" fill="#ffffff">태아 실험</text>
+    <text x="892" y="188" font-family="'Noto Sans KR',sans-serif" font-size="28" font-weight="700" fill="#ffd9d9">태아 45명 · 30명</text>
+  </g>
+
+  <!-- plant -->
+  <g>
+    <rect x="700" y="254" width="436" height="168" rx="30" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+    <path d="M800 392 q0 -78 0 -118" stroke="#7ee2a8" stroke-width="11" stroke-linecap="round"/>
+    <path d="M800 320 q-58 -8 -70 -58 q54 -4 70 58" fill="#4ade80"/>
+    <path d="M800 300 q58 -12 66 -66 q-56 0 -66 66" fill="#86efac"/>
+    <path d="M752 392 h96 l-14 22 h-68 z" fill="#b45309"/>
+    <rect x="738" y="386" width="124" height="16" rx="8" fill="#92400e"/>
+    <ellipse cx="724" cy="356" rx="17" ry="42" fill="#22c55e" transform="rotate(24 724 356)"/>
+    <ellipse cx="724" cy="356" rx="7" ry="34" fill="#bbf7d0" transform="rotate(24 724 356)"/>
+    <text x="892" y="328" font-family="'Noto Sans KR',sans-serif" font-size="44" font-weight="900" fill="#ffffff">식물 실험</text>
+    <text x="892" y="378" font-family="'Noto Sans KR',sans-serif" font-size="28" font-weight="700" fill="#bbf7d0">오이 · 아기장대</text>
+  </g>
+
+  <!-- reaction speed -->
+  <g>
+    <rect x="700" y="444" width="436" height="168" rx="30" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3"/>
+    <rect x="782" y="462" width="36" height="20" rx="8" fill="#f5d76e"/>
+    <path d="M800 482 v14" stroke="#f5d76e" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="800" cy="548" r="54" fill="#ffffff"/>
+    <circle cx="800" cy="548" r="54" fill="none" stroke="#f5d76e" stroke-width="8"/>
+    <g stroke="#334155" stroke-width="5" stroke-linecap="round">
+      <path d="M800 506 v12"/><path d="M842 548 h-12"/><path d="M800 590 v-12"/><path d="M758 548 h12"/>
+    </g>
+    <path d="M800 548 L800 514" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+    <path d="M800 548 L828 564" stroke="#17301f" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="800" cy="548" r="8" fill="#17301f"/>
+    <text x="892" y="518" font-family="'Noto Sans KR',sans-serif" font-size="44" font-weight="900" fill="#ffffff">반응속도</text>
+    <text x="892" y="568" font-family="'Noto Sans KR',sans-serif" font-size="28" font-weight="700" fill="#fde68a">비엔나 · 근전도</text>
+  </g>
+</svg>
