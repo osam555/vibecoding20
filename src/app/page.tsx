@@ -315,7 +315,7 @@ export default function Home() {
             2027 대충영어 작심 3개월 <span className="text-accent">시리즈 코너</span>
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">
-            청각 측정부터 영어 듣기, 1월 AI 과정까지 함께 갑니다. 필살기 1은 카톡 발송·현황 정리, 필살기 2는 말로 시켜 홈페이지 만들기입니다. 1/3(일) 밤 9시 구글 미트로 정식 오픈·1차 측정을 합니다.
+            청각 측정부터 영어 듣기, 1월 AI 과정까지 함께 갑니다. 1월 AI 자동화는 1/3 나만의 AI 비서 시작, 1/10 코딩 없이 내 홈페이지 공개, 1/17 카톡·메신저 관리 자동화 순서이고, 3개월 9회·27개 확정 커리큘럼을 시리즈 코너에서 볼 수 있습니다. 1/3(일) 밤 9시 구글 미트로 정식 오픈·1차 측정을 합니다.
           </p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {jaksimSeries().map((ep) => {
