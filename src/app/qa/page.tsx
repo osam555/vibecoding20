@@ -59,8 +59,8 @@ export default function QaPage() {
           작심 3개월 과정 특강 강좌 보기 →
         </Link>
         <span className="mx-2 text-muted">·</span>
-        <Link href="/lectures?tab=qa" className="font-bold text-accent hover:underline">
-          강좌 목록에서 질의응답 탭 보기 →
+        <Link href="/lectures?tab=english-lossless" className="font-bold text-accent hover:underline">
+          강좌 목록에서 무손실 대충영어 주제 보기 →
         </Link>
       </p>
       <KeywordChips keywords={["무손실", "소리영작", "청각나이", "속청 자막", "DAC 동글", "JBL Charge 6"]} title="인기·추천 키워드" />

@@ -168,8 +168,8 @@ export function Pickle100xGuide() {
       {/* ── Hero ── */}
       <header className="relative mx-auto max-w-5xl px-4 pb-6 pt-7 sm:pb-8 sm:pt-12">
         <nav className="text-sm font-bold text-emerald-200/70">
-          <Link href="/lectures?tab=pickle-muse" className="hover:text-amber-200">
-            ← 피클·뮤즈 에이전트 강좌
+          <Link href="/lectures?tab=automation" className="hover:text-amber-200">
+            ← 자동화 강좌
           </Link>
         </nav>
 

@@ -20,24 +20,17 @@ const ICONS = {
 type SubItem = { href: string; label: string; desc: string; icon: keyof typeof ICONS };
 type NavItem = { href: string; label: string; desktopLabel?: string; highlight?: boolean; hideGroupsOnMobile?: boolean; groups?: { title: string; items: SubItem[] }[] };
 
-// 채널별 코너 세부 항목을 메뉴에서 바로 고를 수 있게 한다.
-// 코너 목록·설명은 src/lib/corners.ts의 CORNERS와 맞춘다(클라이언트 번들에 강좌 전체를 넣지 않으려고 여기 적는다).
-const CORNER_MENU_ITEMS: SubItem[] = [
-  { href: "/corners/english-lossless", label: "무손실 대충영어", desc: "속청과 무손실 음원", icon: "play" },
-  { href: "/corners/kakao", label: "카카오톡", desc: "카톡 자동화, 내 길부터 고르기", icon: "chat" },
-  { href: "/corners/instagram", label: "인스타", desc: "조회보다 손님이 오는 인스타", icon: "star" },
-  { href: "/corners/shorts", label: "쇼츠·영상제작", desc: "소재 찾기부터 자동 업로드까지", icon: "film" },
-  { href: "/corners/youtube", label: "유튜브", desc: "강의 녹화본을 유튜브 자산으로", icon: "play" },
-  { href: "/corners/homepage", label: "홈페이지", desc: "말로 시켜서 내 홈페이지 만들기", icon: "code" },
-  { href: "/corners/automation", label: "자동화", desc: "피클·뮤즈·클로드로 일 맡기기", icon: "agent" },
-  { href: "/corners", label: "채널별 코너 전체", desc: "7개 코너 한눈에 보기", icon: "list" },
-];
-
-// 강좌 메뉴에서는 카카오톡·인스타·쇼츠 자동화를 서브메뉴로 바로 고를 수 있게 한다.
-const CHANNEL_AUTOMATION_ITEMS: SubItem[] = [
-  { href: "/corners/kakao", label: "카카오톡 자동화", desc: "카톡 발송·고객관리 자동화", icon: "chat" },
-  { href: "/corners/instagram", label: "인스타 자동화", desc: "릴스·캐러셀 제작과 업로드", icon: "star" },
-  { href: "/corners/shorts", label: "쇼츠 자동화", desc: "소재·대본·제작·업로드 자동화", icon: "film" },
+// 주제별 강좌 메뉴. /lectures의 주제 탭과 같은 7개 주제이며 src/lib/corners.ts의 CORNERS와 맞춘다
+// (클라이언트 번들에 강좌 전체를 넣지 않으려고 여기 적는다).
+const TOPIC_MENU_ITEMS: SubItem[] = [
+  { href: "/lectures?tab=english-lossless", label: "무손실 대충영어", desc: "속청·청각회춘·무손실 음원", icon: "play" },
+  { href: "/lectures?tab=kakao", label: "카카오톡", desc: "카톡 자동화, 내 길부터 고르기", icon: "chat" },
+  { href: "/lectures?tab=instagram", label: "인스타", desc: "조회보다 손님이 오는 인스타", icon: "star" },
+  { href: "/lectures?tab=shorts", label: "쇼츠·영상제작", desc: "소재 찾기부터 자동 업로드까지", icon: "film" },
+  { href: "/lectures?tab=youtube", label: "유튜브", desc: "강의 녹화본을 유튜브 자산으로", icon: "play" },
+  { href: "/lectures?tab=homepage", label: "홈페이지", desc: "말로 시켜서 내 홈페이지 만들기", icon: "code" },
+  { href: "/lectures?tab=automation", label: "자동화", desc: "피클·뮤즈·클로드로 일 맡기기", icon: "agent" },
+  { href: "/lectures", label: "전체 강좌", desc: "주제·난이도·검색으로 찾아보기", icon: "list" },
 ];
 
 const NAV: NavItem[] = [
@@ -45,16 +38,7 @@ const NAV: NavItem[] = [
     href: "/lectures",
     label: "강좌",
     groups: [
-      {
-        title: "강좌 분류",
-        items: [
-          { href: "/lectures?tab=pickle-muse", label: "피클·뮤즈 에이전트", desc: "AI 비서에게 일 맡기기", icon: "agent" },
-          { href: "/lectures?tab=shorts-video", label: "쇼츠·영상제작", desc: "프로그램부터 대본·편집·업로드까지", icon: "film" },
-          { href: "/lectures?tab=kakao", label: "카톡 자동화", desc: "내 상황에 맞는 방법 비교", icon: "chat" },
-          { href: "/lectures?tab=homepage-automation", label: "홈페이지·자동화", desc: "홈페이지와 웹 서비스 만들기", icon: "code" },
-        ],
-      },
-      { title: "채널별 코너", items: CHANNEL_AUTOMATION_ITEMS },
+      { title: "주제별 강좌", items: TOPIC_MENU_ITEMS },
       {
         title: "함께 보면 좋은 자료",
         items: [
@@ -64,13 +48,6 @@ const NAV: NavItem[] = [
         ],
       },
     ],
-  },
-  {
-    href: "/corners",
-    label: "코너",
-    // 모바일에서는 강좌 메뉴 안에 같은 목록이 이미 있어 중복으로 길어지지 않게 숨긴다.
-    hideGroupsOnMobile: true,
-    groups: [{ title: "채널별 코너", items: CORNER_MENU_ITEMS }],
   },
   {
     href: "/skills",

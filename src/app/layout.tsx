@@ -168,6 +168,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
             <FooterStats />
             <p className="mt-6">
+              <Link href="/lectures" className="font-bold text-foreground hover:text-accent">
+                강좌 목록
+              </Link>
+              <span className="mx-2 text-muted">·</span>
+              <Link href="/corners" className="font-bold text-foreground hover:text-accent">
+                목적별 추천 코스
+              </Link>
+              <span className="ml-2 text-muted">— 무엇부터 볼지 순서대로</span>
+            </p>
+            <p className="mt-6">
               <Link
                 href="/admin"
                 data-admin-button

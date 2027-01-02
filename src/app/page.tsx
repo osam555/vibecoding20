@@ -129,7 +129,7 @@ export default function Home() {
             <div>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-4 py-1.5 text-xs font-bold text-accent">
                 <span className="hero-dot" />
-                무료 공개 · 왕초보~고급 · 채널별 7개 코너
+                무료 공개 · 왕초보~고급 · 주제별 7개 분류
               </p>
               <h1 className="text-3xl font-black leading-[1.2] tracking-tight break-keep sm:text-4xl lg:text-[3.2rem]">
                 영어 듣기부터{" "}
