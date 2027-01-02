@@ -116,3 +116,17 @@ test("isDismissedNow 는 현재 시각 기준으로 판정한다", () => {
   assert.equal(isDismissedNow(null), false);
   assert.equal(isDismissedNow(undefined), false);
 });
+
+test("슬라이드는 대표 롱폼 + 논문 1~9편 전체를 담고 양끝에서 감싼다", async () => {
+  const { wrapSlideIndex } = await import("../src/lib/paper-video-popup.ts");
+  assert.equal(PAPER_VIDEO_POPUP.slides.length, 10);
+  assert.equal(PAPER_VIDEO_POPUP.slides[0].videoId, PAPER_VIDEO_POPUP.videoId);
+  assert.deepEqual(
+    PAPER_VIDEO_POPUP.slides.slice(1).map((s) => s.label),
+    ["논문 1편","논문 2편","논문 3편","논문 4편","논문 5편","논문 6편","논문 7편","논문 8편","논문 9편"],
+  );
+  assert.equal(new Set(PAPER_VIDEO_POPUP.slides.map((s) => s.videoId)).size, 10);
+  assert.equal(wrapSlideIndex(10, 10), 0);
+  assert.equal(wrapSlideIndex(-1, 10), 9);
+  assert.equal(wrapSlideIndex(3, 10), 3);
+});
