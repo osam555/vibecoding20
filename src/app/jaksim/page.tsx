@@ -17,6 +17,7 @@ import {
   JAKSIM_VIDEO_TITLES,
   jaksimSeries,
   jaksimVideoId,
+  type JaksimAiItem,
   type JaksimEpisode,
 } from "@/lib/jaksim";
 
@@ -277,6 +278,11 @@ function AiItemText({ text }: { text: string }) {
   );
 }
 
+/** 항목 전체 문구 — 실전 사례 링크가 있으면 " + 라벨"까지 붙인다. */
+function aiItemFullText(item: JaksimAiItem) {
+  return item.link ? `${item.text} + ${item.link.label}` : item.text;
+}
+
 /** AI 자동화 9회 · 27개 확정 커리큘럼 (1개월차 · 2개월차 · 3개월차) */
 function AiCurriculum() {
   const sessionCount = JAKSIM_AI_CURRICULUM.reduce((n, m) => n + m.sessions.length, 0);
@@ -353,6 +359,17 @@ function AiCurriculum() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <AiItemText text={item.text} />
+                          {item.link && (
+                            <>
+                              {" + "}
+                              <Link
+                                href={item.link.href}
+                                className="font-bold text-accent underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                              >
+                                {item.link.label}
+                              </Link>
+                            </>
+                          )}
                         </span>
                       </li>
                     ))}
@@ -401,7 +418,7 @@ export default function JaksimPage() {
         "@type": "ListItem",
         position: i + 1,
         name: `${session.label} (${session.date}) · ${session.title} — ${session.items
-          .map((item) => `[${item.label}] ${item.text.replace(/`/g, "")}`)
+          .map((item) => `[${item.label}] ${aiItemFullText(item).replace(/`/g, "")}`)
           .join(" / ")}`,
         url: `${SITE_URL}/jaksim#ai-${session.round}`,
       })),

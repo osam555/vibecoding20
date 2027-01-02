@@ -43,6 +43,7 @@ const SHORTS_VIDEO_ORDER = [
 ] as const;
 
 const KAKAO_ORDER = [
+  "kakao-channel-outreach",
   "miniapp-crm",
   "kakao-5years-story",
   "kakao-droidpod",
@@ -68,7 +69,7 @@ const TABS = [
     id: "kakao",
     label: "카톡 자동화",
     description:
-      "공식 채널·개인 계정·오픈채팅을 구분해 내 길부터 고르고, 개인 계정 자동화와 오픈채팅 챗봇 실습으로 이어지는 코너입니다.",
+      "드로이드팟 설치 없이 바로 하는 카카오 채널 문의자 243명 발송·정리부터, 공식 채널·개인 계정·오픈채팅을 구분해 내 상황에 맞는 길부터 고르세요.",
   },
   {
     id: "homepage-automation",
@@ -85,6 +86,14 @@ const TABS = [
 ] as const;
 
 const KAKAO_COMPARE = [
+  {
+    slug: "kakao-channel-outreach",
+    name: "카카오 채널 문의자 243명 발송·정리 (공식 채널)",
+    definition: "내 카카오톡 채널(공식 채널) 파트너센터의 1:1 문의방에 피클이 브라우저로 들어가 안내 문구를 보내고, 대화 속 연락처를 고객 DB로 정리하기",
+    needs: "카카오 채널 파트너센터 관리자 계정, 피클(AI 비서), 브라우저, 보낼 안내 문구 1개와 링크 — 드로이드팟 설치 없이 바로 가능",
+    fit: "내 채널로 먼저 문의한 사람에게 새 소식·안내를 다시 보내고 싶을 때",
+    caution: "내가 운영하는 채널에 문의한 사람에게만. 비밀번호·채팅창 입력은 맡기지 않고 관리자 추가 인증(OTP)만 사람이 직접. 문구·발송 시점은 사람 승인, 수신거부·차단은 자동 제외. 결과는 채널 환경에 따라 다를 수 있음",
+  },
   {
     slug: "kakao-personal-automation",
     name: "개인 계정 자동화 5가지",
@@ -124,11 +133,13 @@ function KakaoCompare() {
     <details className="mb-8 rounded-2xl border border-line bg-card p-5 sm:p-6">
       <summary className="cursor-pointer text-xl font-black tracking-tight">
         카톡 자동화, 뭐부터 할까?
-        <span className="ml-2 text-sm font-bold text-muted">네 가지 방법 비교 (눌러서 접기/펴기)</span>
+        <span className="ml-2 text-sm font-bold text-muted">다섯 가지 방법 비교 (눌러서 접기/펴기)</span>
       </summary>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        목적별 선택: 가볍게 시작하려면 개인 계정 5가지 비교부터, 오픈채팅 운영이면 오픈채팅 챗봇,
-        피클이 실제 발송까지 해야 하면 드로이드팟, 화면을 보며 조작하게 하려면 Joyride를 보세요.
+        드로이드팟 설치 없이 내 채널 문의자에게 바로 안내를 보내려면 카카오 채널 문의자 243명
+        발송·정리부터. 목적별 선택: 가볍게 시작하려면 개인 계정 5가지 비교부터, 오픈채팅 운영이면
+        오픈채팅 챗봇, 피클이 실제 발송까지 해야 하면 드로이드팟, 화면을 보며 조작하게 하려면
+        Joyride를 보세요.
         드로이드팟과 Joyride는 카톡만 되는 도구가 아니라 폰의 다른 앱도 열고 조작할 수 있으며,
         여기서는 카톡 자동화를 예로 비교합니다.
       </p>
