@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import {
   VIDEO_ID_MUSE_COLLAB,
@@ -7,7 +8,8 @@ import {
 } from "@/lib/pickle100x";
 
 /**
- * 「피클 100배 사용하기」(/lectures/pickle-100x) — 실전 자동화 사례 ② · ③ 섹션.
+ * 「피클 100배 사용하기」(/lectures/pickle-100x) — 실전 자동화 사례 ① · ② · ③ 섹션.
+ * ① 카카오 채널 문의자 243명 발송·정리(2027-01-01~02, 드로이드팟 설치 없이 바로 가능)가 맨 앞이다.
  * 2026-12-23~24 실제로 돌린 자동화 두 편을 가명(A님 · B님)·이름 가림 처리해 담았다.
  * 영상 2편은 2026-12-25 유튜브 공개 예정이고, 공개되면 src/lib/pickle100x.ts 의
  * VIDEO_ID_WELCOME_FLOW · VIDEO_ID_MUSE_COLLAB 두 상수만 채우면
@@ -109,6 +111,135 @@ function CautionBox({ children }: { children: React.ReactNode }) {
       <span className="mr-1.5 font-black text-rose-300">주의</span>
       {children}
     </p>
+  );
+}
+
+/* ────────────────────────── 사례 ① 카카오 채널 문의자 243명 발송·정리 ────────────────────────── */
+
+const KAKAO_STATS = [
+  { num: "243명", label: "3년치 1:1 문의방 전체" },
+  { num: "153명", label: "안내 문구 발송 완료" },
+  { num: "86명", label: "차단·방 나감 자동 스킵" },
+  { num: "0건", label: "발송 실패 (광고·스팸 4명 제외)" },
+  { num: "37명", label: "대화에서 뽑은 연락처" },
+] as const;
+
+const KAKAO_STEPS = [
+  {
+    no: "1",
+    title: "명단 파악 먼저",
+    body: "2025~2026년 15명 → 2024년 50명 → 2023년 178명. 기간별로 쪼개고 스팸·기발송·수신거부·차단/방 나감을 먼저 거릅니다(자동 스킵 86명).",
+  },
+  {
+    no: "2",
+    title: "인증은 안전하게",
+    body: "비밀번호·채팅창 입력은 맡기지 않고, 관리자 추가 인증(OTP)만 사람이 보안 카드로 직접 합니다.",
+  },
+  {
+    no: "3",
+    title: "문구 버전 관리",
+    body: "v1 기본 → v2 앱 출시 추가 → v3 토픽 제외 — 보내는 도중 바뀐 지시도 즉시 반영합니다.",
+  },
+  {
+    no: "4",
+    title: "멈춰도 중복 0건",
+    body: "한 명 처리할 때마다 .jsonl 한 줄로 기록해, 장시간 작업이 끊겨도 끊긴 곳부터 이어 갑니다.",
+  },
+  {
+    no: "5",
+    title: "고객 DB로 정리",
+    body: "대화 속 전화번호·이메일을 시트·미니앱으로 옮겨 다음 안내와 상담으로 이어 갑니다.",
+  },
+] as const;
+
+function KakaoChannelCase() {
+  return (
+    <article
+      id="auto-case-kakao-channel"
+      aria-labelledby="auto-case-kakao-title"
+      className="scroll-mt-36 rounded-3xl border-2 border-amber-300/50 bg-gradient-to-br from-[#17361f] via-[#0c2319] to-[#0a1d16] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-8"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-black text-[#1f1700] sm:text-sm">
+          실전 자동화 사례 ①
+        </span>
+        <span className="rounded-full border border-amber-200/50 px-3 py-1 text-xs font-black text-amber-200 sm:text-sm">
+          2027.01.01~02 실제 기록 · 개인정보 제외
+        </span>
+        <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-xs font-bold text-emerald-200 sm:text-sm">
+          드로이드팟 설치 없이 바로 가능
+        </span>
+      </div>
+
+      <h3
+        id="auto-case-kakao-title"
+        className="mt-3 text-2xl font-black leading-snug tracking-tight text-white sm:text-4xl"
+      >
+        카카오 채널 문의자 243명, AI 비서로 발송·정리
+      </h3>
+      <p className="mt-2 max-w-3xl text-base leading-relaxed text-emerald-50/85 sm:text-lg">
+        3년치 잠자는 1:1 문의방 243명에게 피클이 브라우저로 안내 문구를 보내고, 대화 속 연락처를
+        고객 DB로 정리했습니다.{" "}
+        <strong className="font-black text-white">드로이드팟 설치 없이</strong> 카카오 채널
+        파트너센터 관리자 계정과 피클만 있으면 바로 할 수 있습니다.
+      </p>
+
+      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {KAKAO_STATS.map((s) => (
+          <div
+            key={s.num}
+            className="rounded-2xl border border-emerald-300/25 bg-black/25 p-3"
+          >
+            <dt className="sr-only">{s.label}</dt>
+            <dd className="text-xl font-black text-amber-300 sm:text-2xl">{s.num}</dd>
+            <dd className="mt-0.5 text-xs leading-snug text-emerald-50/80 sm:text-sm">
+              {s.label}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-5">
+        <div className="text-sm font-black text-emerald-300 sm:text-base">
+          문의방 하나가 거쳐 가는 5단계
+        </div>
+        <ol className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5 lg:gap-2.5">
+          {KAKAO_STEPS.map((s) => (
+            <li
+              key={s.no}
+              className="rounded-2xl border border-emerald-300/25 bg-black/25 p-3"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-300 font-mono text-sm font-black text-[#1f1700] sm:h-8 sm:w-8 sm:text-base">
+                {s.no}
+              </span>
+              <div className="mt-2 text-base font-black leading-snug text-white sm:text-[17px]">
+                {s.title}
+              </div>
+              <p className="mt-1 text-sm leading-relaxed text-emerald-50/80 sm:text-[15px]">
+                {s.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-5">
+        <Link
+          href="/lectures/kakao-channel-outreach"
+          className="inline-flex items-center rounded-xl bg-amber-300 px-5 py-3 text-base font-black text-[#1f1700] transition hover:bg-amber-200 active:scale-[0.99] sm:text-lg"
+        >
+          카카오 채널 문의자 243명, AI 비서로 발송·정리한 실전 기록 — 6강 보기 →
+        </Link>
+      </div>
+
+      <CautionBox>
+        내가 운영하는 채널로 먼저 문의한 사람에게만 보냅니다 —{" "}
+        <strong className="font-black text-white">
+          비밀번호·채팅창 입력은 맡기지 않고 관리자 추가 인증(OTP)만 사람이 직접
+        </strong>
+        , 문구와 발송 시점은 사람이 승인합니다. 결과는 채널 환경·차단 여부에 따라 달라질 수 있습니다.
+      </CautionBox>
+    </article>
   );
 }
 
@@ -590,16 +721,20 @@ export function Pickle100xAutoCases() {
       className="relative mx-auto max-w-5xl scroll-mt-36 px-4 pt-12 sm:pt-16"
     >
       <span className="text-sm font-black text-amber-300">
-        실전 자동화 사례 ② · ③
+        실전 자동화 사례 ① · ② · ③
       </span>
       <h2
         id="auto-cases-title"
         className="mt-1 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl"
       >
-        오늘 실제로 돌아간 자동화 두 편
+        실제로 돌아간 자동화 세 편
       </h2>
       <p className="mt-2 max-w-2xl text-base leading-relaxed text-emerald-50/80 sm:text-lg">
-        2026년 12월 23~24일 실제로 돌린{" "}
+        2027년 1월 1~2일{" "}
+        <strong className="font-black text-white">
+          카카오 채널 문의자 243명 발송·정리
+        </strong>
+        (드로이드팟 설치 없이 바로 가능)와, 2026년 12월 23~24일 실제로 돌린{" "}
         <strong className="font-black text-white">홈피 신청 → 입장 승인 → 환영 자동화</strong>와{" "}
         <strong className="font-black text-white">AI 두 명에게 일 시키는 법(뮤즈 ↔ 피클 분업)</strong>
         을 이름만 가리고 그대로 담았습니다.{" "}
@@ -621,6 +756,7 @@ export function Pickle100xAutoCases() {
       </p>
 
       <div className="mt-6 space-y-5 sm:space-y-6">
+        <KakaoChannelCase />
         <WelcomeFlowCase videoId={welcomeVideoId} />
         <MuseCollabCase videoId={museVideoId} />
       </div>

@@ -44,6 +44,7 @@ const FAQ = [
 const FEATURED_SLUGS = [
   "agent-homepage",
   "pickle-100x",
+  "kakao-channel-outreach",
   "kakao-droidpod",
   "kakao-5years-story",
   "pickle-ai-assistant",
@@ -408,7 +409,7 @@ export default function Home() {
             <span className="min-w-0">
               <span className="flex flex-wrap items-center gap-2 text-xs font-black">
                 <span className="rounded-full bg-amber-300 px-3 py-1 text-[#1f1700]">
-                  NEW · 실전 자동화 2편
+                  NEW · 실전 자동화 3편
                 </span>
                 <span className="rounded-full border border-amber-300/60 px-3 py-1 text-amber-200">
                   실전 사례 10+1
@@ -419,7 +420,7 @@ export default function Home() {
               </span>
               <span className="mt-2 block max-w-xl text-base leading-relaxed text-emerald-50/85 sm:text-lg">
                 피클끼리 6분 만에 약속 잡은 실화부터 — 전화·예약·결제는 나한테 먼저 묻게 해 두고,
-                피클에게 일을 맡기는 실전 사례 10+1과 실제로 돌아간 자동화 2편.
+                피클에게 일을 맡기는 실전 사례 10+1과 실제로 돌아간 자동화 3편.
               </span>
             </span>
             <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-amber-300 px-5 py-3.5 text-base font-black text-[#1f1700] transition group-hover:bg-amber-200 sm:text-lg">
@@ -500,7 +501,7 @@ export default function Home() {
       </section>
 
       <section id="courses" className="mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 10개</h2>
+        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">대표 강좌 {FEATURED_SLUGS.length}개</h2>
         <p className="mt-2 text-base text-muted">처음이라면 에이전트로 홈피 구축부터. 전체 강좌는 목록에서 검색해 보세요.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED_SLUGS.map((slug) => COURSES.find((c) => c.slug === slug))

@@ -270,6 +270,8 @@ export type JaksimAiItem = {
   kind: JaksimAiItemKind;
   /** 실습·핵심 내용. 백틱으로 감싼 부분(`?ref=...`)은 코드 모양으로 보여 준다. */
   text: string;
+  /** 항목 끝에 " + 실전 사례: …" 형태로 붙는 내부 강좌 링크 (선택) */
+  link?: { href: string; label: string };
 };
 
 export type JaksimAiSession = {
@@ -317,6 +319,10 @@ export const JAKSIM_AI_CURRICULUM: JaksimAiMonth[] = [
             label: "쉬움②",
             kind: "easy",
             text: 'Gmail·캘린더 연결해서 "내일 일정+중요 메일" 첫 요약 받기',
+            link: {
+              href: "/lectures/kakao-channel-outreach",
+              label: "실전 사례: 카카오 채널 문의자 243명 AI 비서 발송·정리",
+            },
           },
           {
             label: "중요★",

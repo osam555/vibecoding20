@@ -29,6 +29,12 @@ const RELATED_COURSES = [
     title: "5년치 카톡 정리 & 183건 자동 발송",
     desc: "리스트업·중복 제거·팀채팅·순차 발송을 하루 만에 끝낸 실제 과정.",
   },
+  {
+    href: "/lectures/kakao-channel-outreach",
+    tag: "실전 자동화 사례 ①",
+    title: "카카오 채널 문의자 243명, AI 비서로 발송·정리한 실전 기록",
+    desc: "3년치 잠자는 1:1 문의방 243명 — 명단 파악부터 안전한 인증·문구 버전·고객 DB까지 6강.",
+  },
 ] as const;
 
 function CaseCard({ c, featured = false }: { c: Pickle100xCase; featured?: boolean }) {
@@ -169,7 +175,7 @@ export function Pickle100xGuide() {
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <span className="rounded-full bg-amber-300 px-3 py-1 font-black text-[#1f1700]">
-            실전 사례 10+1 · 자동화 2편
+            실전 사례 10+1 · 자동화 3편
           </span>
           <span className="rounded-full border border-emerald-300/40 px-3 py-1 font-bold text-emerald-200">
             시니어도 따라 하는 큰 글씨
@@ -418,7 +424,7 @@ export function Pickle100xGuide() {
         )}
       </section>
 
-      {/* ── 실전 자동화 사례 ② · ③ (12/25 영상 공개 예정 자리표시 포함) ── */}
+      {/* ── 실전 자동화 사례 ① · ② · ③ (① 카카오 채널 243명 발송·정리가 맨 앞) ── */}
       <Pickle100xAutoCases />
 
       {/* ── 함께 보면 좋은 강좌 ── */}
@@ -426,7 +432,7 @@ export function Pickle100xGuide() {
         <h2 className="text-xl font-black tracking-tight text-white sm:text-2xl">
           함께 보면 좋은 강좌
         </h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {RELATED_COURSES.map((r) => (
             <Link
               key={r.href}

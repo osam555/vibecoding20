@@ -9,7 +9,7 @@ export type Corner = {
   channels: readonly string[];
   /** labels로 안 잡히지만 이 코너에도 함께 보여 줄 강좌 slug */
   extraSlugs?: readonly string[];
-  /** 대표 강좌 1~3개 slug. 난이도 쉬운 순서(왕초보→초급→중급→고급)로 적는다 */
+  /** 대표 강좌 slug. 난이도 쉬운 순서(왕초보→초급→중급→고급)로 적는다 (카카오 코너처럼 4개까지 둘 수 있다) */
   featuredSlugs: readonly string[];
 };
 
@@ -32,9 +32,9 @@ export const CORNERS: Corner[] = [
     title: "카카오톡 코너",
     tagline: "카톡 자동화, 내 길부터 고르기",
     description:
-      "개인 계정 자동화, 오픈채팅 챗봇, 피클로 카톡 발송, 고객관리까지 카카오톡 강좌를 한곳에 모았습니다. 공식 채널·개인 계정·오픈채팅을 구분해 내 상황에 맞는 방법부터 고르세요.",
+      "드로이드팟 설치 없이 바로 하는 카카오 채널 문의자 243명 발송·정리가 맨 앞입니다. 개인 계정 자동화, 오픈채팅 챗봇, 피클로 카톡 발송, 고객관리까지 카카오톡 강좌를 한곳에 모았습니다. 공식 채널·개인 계정·오픈채팅을 구분해 내 상황에 맞는 방법부터 고르세요.",
     channels: ["카카오톡"],
-    featuredSlugs: ["miniapp-crm", "kakao-droidpod", "kakao-5years-story"],
+    featuredSlugs: ["kakao-channel-outreach", "miniapp-crm", "kakao-droidpod", "kakao-5years-story"],
   },
   {
     slug: "instagram",
