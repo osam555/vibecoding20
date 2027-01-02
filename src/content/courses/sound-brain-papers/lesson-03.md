@@ -21,7 +21,7 @@ part: 차이가 있었다는 연구
 
 - **누가, 어디에**: Ito 등, International Medical Journal (2016) · [ResearchGate](https://www.researchgate.net/publication/306015244_Effect_of_high-resolution_audio_on_function_of_autonomic_nervous_system)
 - **누구에게**: 건강한 성인 45명
-- **무엇을 했나**: 하이레졸루션 클래식 음악과 20kHz 위 고음을 자른 음악(24비트)을 들려주고, 심박 변이 분석으로 자율신경 반응을 비교했습니다.
+- **무엇을 했나**: 100년 넘은 독일제 오르골로 연주한 곡(모니우슈코의 「할카」 일부)을 녹음해, 고음까지 살린 하이레졸루션 음원과 20kHz 위 고음을 자른 음원(둘 다 24비트)을 들려주고, 심박 변이 분석으로 자율신경 반응을 비교했습니다.
 - **무엇이 나왔나**: 하이레졸루션 음악이 고음을 자른 음악보다 교감 신경과 부교감 신경을 더 활성화했습니다.
 
 ## 어려운 말, 쉬운 말
