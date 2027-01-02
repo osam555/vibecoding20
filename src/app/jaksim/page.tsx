@@ -23,7 +23,7 @@ import {
 
 const title = "작심 3개월 시리즈 — 2027 대충영어 7일 배포표(12/28~1/3)";
 const description =
-  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료부터 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상까지 공개됐고, 1/3(일) 오전 4화 3강 AI 자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다. 3개월 AI 자동화 9회·27개 확정 커리큘럼(매월 1·2·3주차 일요일 밤 9시)도 함께 공개합니다.";
+  "2027 대충영어 작심 3개월 시리즈 코너. 00 강좌 자료부터 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상, 3화 2강 대충영어 글·MP3 vs WAV 비교 영상과 4화 3강 AI 자동화 1회차 영상 3편까지 공개됐고, 밤 9시 정식 오픈·1차 측정으로 이어집니다. 3개월 AI 자동화 9회·27개 확정 커리큘럼(매월 1·2·3주차 일요일 밤 9시)도 함께 공개합니다.";
 
 export const metadata: Metadata = {
   title,
@@ -171,7 +171,7 @@ function VideoSlot({ ep, featured = false }: { ep: JaksimEpisode; featured?: boo
               <figcaption className="mb-1.5 text-sm font-black text-accent">{v.label}</figcaption>
               <div className="aspect-video w-full overflow-hidden rounded-xl border border-line bg-black">
                 <iframe
-                  src={`https://www.youtube.com/embed/${v.id}`}
+                  src={v.embedUrl ?? `https://www.youtube.com/embed/${v.id}`}
                   title={v.label}
                   className="h-full w-full"
                   loading="lazy"
@@ -180,12 +180,12 @@ function VideoSlot({ ep, featured = false }: { ep: JaksimEpisode; featured?: boo
                 />
               </div>
               <a
-                href={`https://www.youtube.com/watch?v=${v.id}`}
+                href={v.watchUrl ?? `https://www.youtube.com/watch?v=${v.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-1.5 inline-flex min-h-[44px] items-center text-sm font-black text-accent hover:underline"
               >
-                유튜브에서 영상 보기 ↗
+                {v.watchLabel ?? "유튜브에서 영상 보기 ↗"}
               </a>
             </figure>
           ))}
@@ -570,13 +570,13 @@ export default function JaksimPage() {
 
       {/* 영상 시리즈 (1화~4화) */}
       <section id="longform" className="mt-12 scroll-mt-24">
-        <p className="text-sm font-black text-accent">1화~3화 영상 공개 · 4화는 1/3(일) 오전</p>
+        <p className="text-sm font-black text-accent">1화~4화 영상 공개</p>
         <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
           영상 시리즈
         </h2>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted">
           1화 전체 요약 롱폼, 2화 실제 2·3·4배속 영상, 3화 MP3 vs WAV 비교 영상 2편이
-          공개돼 이 자리에서 바로 재생됩니다. 4화 3강 AI 자동화는 1/3(일) 오전에 이어집니다.
+          공개돼 이 자리에서 바로 재생됩니다. 4화 3강 AI 자동화 1회차 영상 3편도 공개됐습니다.
         </p>
         <div className="mt-5 grid gap-4">
           {featuredVideo && <VideoSlot ep={featuredVideo} featured />}

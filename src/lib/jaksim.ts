@@ -93,7 +93,7 @@ export type JaksimEpisode = {
   /** 1화~4화 롱폼 영상 회차 키. 없으면 영상 없는 카드 */
   videoKey?: JaksimVideoKey;
   /** 강의 글 안에 이미 공개된 실제 영상 (전용 롱폼과 구분해 표시) */
-  videos?: { id: string; label: string }[];
+  videos?: { id: string; label: string; embedUrl?: string; watchUrl?: string; watchLabel?: string }[];
 };
 
 /** 회차별 카드. 1화~4화는 JAKSIM_VIDEO_IDS 에 유튜브 링크가 채워지면 자동으로 「공개」로 바뀐다. */
@@ -186,10 +186,15 @@ export function jaksimSeries(): JaksimEpisode[] {
       topic: "나만의 AI 비서",
       description:
         "1월 AI 자동화는 1/3 1회 나만의 AI 비서 시작, 1/10 2회 코딩 없이 내 홈페이지 공개, 1/17 3회 카톡·메신저 관리 자동화 순서로 진행하고, 2~3월까지 이어지는 9회·27개 확정 커리큘럼은 아래 「AI 자동화 9회 · 27개 커리큘럼」에서 볼 수 있습니다. 카톡 발송 상세 강의안은 /lectures/kakao-send-lecture 에서 볼 수 있습니다.",
-      schedule: ["1/3(일) 오전 영상+3강"],
+      schedule: ["1회차 영상 3편 공개"],
       href: "/lectures/jaksim-special/lesson-03",
-      status: v4 ? "open" : "article",
-      badge: v4 ? "글 · 영상 공개" : "글 공개",
+      status: "open",
+      badge: "글 · 영상 공개",
+      videos: [
+        { id: "10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB", label: "작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정", embedUrl: "https://drive.google.com/file/d/10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB/preview", watchUrl: "https://drive.google.com/file/d/10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB/view", watchLabel: "영상 크게 보기 ↗" },
+        { id: "1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL", label: "작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약", embedUrl: "https://drive.google.com/file/d/1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL/preview", watchUrl: "https://drive.google.com/file/d/1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL/view", watchLabel: "영상 크게 보기 ↗" },
+        { id: "1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw", label: "작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기", embedUrl: "https://drive.google.com/file/d/1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw/preview", watchUrl: "https://drive.google.com/file/d/1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw/view", watchLabel: "영상 크게 보기 ↗" }
+      ],
       cta: "3강 AI 자동화 보기 →",
       image: "/images/jaksim-special/jaksim-pillar-03-ai-16x9.png",
       imageAlt: "03 AI 자동화 — 내 일정·홍보·고객관리를 AI 비서에게 맡깁니다",
