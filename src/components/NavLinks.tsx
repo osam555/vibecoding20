@@ -73,11 +73,6 @@ const NAV: NavItem[] = [
     groups: [{ title: "채널별 코너", items: CORNER_MENU_ITEMS }],
   },
   {
-    href: "/jaksim",
-    label: "작심 3개월",
-    highlight: true,
-  },
-  {
     href: "/skills",
     label: "스킬",
     groups: [
@@ -105,8 +100,6 @@ const NAV: NavItem[] = [
       },
     ],
   },
-  { href: "/homepage", label: "홈피 구축사례" },
-  { href: "/shorts-programs", label: "쇼츠 자동화 프로그램", desktopLabel: "쇼츠 프로그램" },
 ];
 
 const HOVER_CLOSE_MS = 140;
