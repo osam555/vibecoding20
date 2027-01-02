@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type TouchEvent as ReactTouchEvent,
 } from "react";
 import { track } from "@vercel/analytics";
 import {
@@ -16,6 +17,7 @@ import {
   isDismissedNow,
   serializeDismissal,
   shouldShowPaperPopup,
+  wrapSlideIndex,
   youtubeEmbedUrl,
   youtubeThumbnailUrl,
 } from "@/lib/paper-video-popup";
@@ -37,6 +39,7 @@ type PaperPopupEventName =
   | "paper_popup_impression"
   | "paper_popup_open"
   | "paper_popup_cta_click"
+  | "paper_popup_slide"
   | "paper_popup_dismiss";
 
 /**
@@ -121,8 +124,55 @@ export function PaperVideoPopup() {
   // 모달을 연 경로를 기억한다 — 다른 페이지로 이동하면 openPath 와 현재 경로가 달라져 자동으로 닫힌다.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath !== null && openPath === currentPath;
-  const [thumbnailSrc, setThumbnailSrc] = useState(() =>
-    youtubeThumbnailUrl(PAPER_VIDEO_POPUP.videoId),
+  const [slideIndex, setSlideIndex] = useState(0);
+  const slide = config.slides[wrapSlideIndex(slideIndex, config.slides.length)];
+  const [thumbnailFailedFor, setThumbnailFailedFor] = useState<string | null>(null);
+  const thumbnailSrc =
+    thumbnailFailedFor === slide.videoId
+      ? config.fallbackThumbnail
+      : youtubeThumbnailUrl(slide.videoId);
+  const touchStartXRef = useRef<number | null>(null);
+  const suppressOpenUntilRef = useRef(0);
+
+  const goSlide = useCallback(
+    (delta: number) => {
+      setSlideIndex((prev) => {
+        const next = wrapSlideIndex(prev + delta, config.slides.length);
+        trackPaperPopup("paper_popup_slide", {
+          videoId: config.slides[next].videoId,
+          slide: String(next + 1),
+        });
+        return next;
+      });
+    },
+    [config.slides],
+  );
+  const selectSlide = useCallback(
+    (index: number) => {
+      setSlideIndex(index);
+      trackPaperPopup("paper_popup_slide", {
+        videoId: config.slides[index].videoId,
+        slide: String(index + 1),
+      });
+    },
+    [config.slides],
+  );
+  // 좌우로 밀기(스와이프): 40px 이상 밀면 이전/다음 편으로 넘긴다.
+  const onTouchStart = useCallback((e: ReactTouchEvent) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  }, []);
+  const onTouchEnd = useCallback(
+    (e: ReactTouchEvent) => {
+      const startX = touchStartXRef.current;
+      touchStartXRef.current = null;
+      const endX = e.changedTouches[0]?.clientX;
+      if (startX === null || endX === undefined) return;
+      const dx = endX - startX;
+      if (Math.abs(dx) < 40) return;
+      suppressOpenUntilRef.current = Date.now() + 400;
+      goSlide(dx < 0 ? 1 : -1);
+    },
+    [goSlide],
   );
 
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -188,6 +238,13 @@ export function PaperVideoPopup() {
     closeButtonRef.current?.focus();
 
     function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        setSlideIndex((prev) =>
+          wrapSlideIndex(prev + (e.key === "ArrowRight" ? 1 : -1), PAPER_VIDEO_POPUP.slides.length),
+        );
+        return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         setOpenPath(null);
@@ -225,6 +282,7 @@ export function PaperVideoPopup() {
   }, [open]);
 
   const openModal = useCallback(() => {
+    if (Date.now() < suppressOpenUntilRef.current) return;
     setOpenPath(currentPath);
     trackPaperPopup("paper_popup_open");
   }, [currentPath]);
@@ -259,9 +317,11 @@ export function PaperVideoPopup() {
         <>
           {/* 모바일: 하단 얇은 컴팩트 카드 (↑ 맨 위로 버튼 위에 뜬다) / 데스크톱: 우측 하단 미니 카드 */}
           <aside
-            aria-label={`${config.badge} — ${config.hook}`}
+            aria-label={`${config.badge} — ${slide.label} ${slide.hook}`}
             data-paper-popup="card"
             className="fixed inset-x-3 bottom-[4.75rem] z-30 rounded-2xl border border-line bg-card shadow-[0_12px_36px_rgba(0,0,0,0.22)] md:inset-x-auto md:bottom-20 md:right-5 md:w-[360px]"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
             <div className="relative">
               <button
@@ -280,7 +340,7 @@ export function PaperVideoPopup() {
                     height={360}
                     loading="lazy"
                     decoding="async"
-                    onError={() => setThumbnailSrc(config.fallbackThumbnail)}
+                    onError={() => setThumbnailFailedFor(slide.videoId)}
                     className="h-full w-full object-cover"
                   />
                   <span
@@ -301,10 +361,10 @@ export function PaperVideoPopup() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="hidden w-fit rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-extrabold leading-tight text-accent md:inline-block">
-                    {config.badge}
+                    {slide.label} · {slideIndex + 1}/{config.slides.length}
                   </span>
                   <span className="block text-[13.5px] font-black leading-snug text-foreground line-clamp-2 md:mt-1 md:text-[15px]">
-                    {config.hook}
+                    {slide.hook}
                   </span>
                   <span className="mt-1 hidden items-center gap-1 text-[11px] font-bold text-accent md:flex">
                     <svg
@@ -315,7 +375,7 @@ export function PaperVideoPopup() {
                     >
                       <path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z" />
                     </svg>
-                    눌러서 바로 보기
+                    눌러서 바로 보기 · 좌우로 밀어 전체 보기
                   </span>
                 </span>
               </button>
@@ -341,11 +401,28 @@ export function PaperVideoPopup() {
               </button>
             </div>
             <div className="flex items-center justify-between gap-2 border-t border-line px-2.5 py-1 md:px-3 md:py-1.5">
-              <span className="truncate text-[11px] font-bold text-muted md:hidden">
-                {config.badge}
-              </span>
-              <span className="hidden text-[11px] font-bold text-muted md:inline">
-                🎬 논문영상 시리즈
+              <span className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => goSlide(-1)}
+                  aria-label="이전 논문 보기"
+                  data-paper-popup="slide-prev"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line text-sm font-black text-foreground transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  ‹
+                </button>
+                <span className="min-w-10 text-center text-[11px] font-black text-muted" aria-live="polite">
+                  {slide.label} {slideIndex + 1}/{config.slides.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => goSlide(1)}
+                  aria-label="다음 논문 보기"
+                  data-paper-popup="slide-next"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-line text-sm font-black text-foreground transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  ›
+                </button>
               </span>
               <button
                 type="button"
@@ -382,13 +459,13 @@ export function PaperVideoPopup() {
             <div className="flex items-start gap-2 px-3.5 pt-3.5 sm:px-5 sm:pt-5">
               <div className="min-w-0 flex-1">
                 <span className="inline-block w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-extrabold leading-tight text-accent sm:text-xs">
-                  {config.badge}
+                  {slide.label} · {slideIndex + 1}/{config.slides.length} — {config.badge}
                 </span>
                 <h2
                   id="paper-video-popup-title"
                   className="mt-1.5 text-[15px] font-black leading-snug tracking-tight sm:text-xl"
                 >
-                  {config.title}
+                  {slide.title}
                 </h2>
               </div>
               <button
@@ -413,19 +490,65 @@ export function PaperVideoPopup() {
               </button>
             </div>
 
-            <div className="mt-3 px-3.5 sm:px-5">
+            <div className="mt-3 px-3.5 sm:px-5" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
               <div
                 className="relative w-full overflow-hidden rounded-xl bg-black"
                 style={{ aspectRatio: "16 / 9" }}
               >
                 <iframe
-                  src={youtubeEmbedUrl(config.videoId)}
-                  title={config.title}
+                  key={slide.videoId}
+                  src={youtubeEmbedUrl(slide.videoId)}
+                  title={slide.title}
                   className="absolute inset-0 h-full w-full border-0"
                   allow={YOUTUBE_ALLOW}
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
+                <button
+                  type="button"
+                  onClick={() => goSlide(-1)}
+                  aria-label="이전 논문 보기"
+                  data-paper-popup="modal-slide-prev"
+                  className="absolute left-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-2xl font-black text-white shadow transition hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goSlide(1)}
+                  aria-label="다음 논문 보기"
+                  data-paper-popup="modal-slide-next"
+                  className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-2xl font-black text-white shadow transition hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  ›
+                </button>
+              </div>
+              <div
+                className="mt-2 flex gap-2 overflow-x-auto pb-1"
+                role="tablist"
+                aria-label="논문 전체 목록"
+                data-paper-popup="slide-strip"
+              >
+                {config.slides.map((item, index) => (
+                  <button
+                    key={item.videoId}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === slideIndex}
+                    aria-label={`${item.label} 보기`}
+                    data-paper-popup={`slide-thumb-${index + 1}`}
+                    onClick={() => selectSlide(index)}
+                    className={`w-[86px] shrink-0 overflow-hidden rounded-lg border-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      index === slideIndex ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 유튜브 썸네일 작은 정적 JPG */}
+                    <img src={youtubeThumbnailUrl(item.videoId)} alt="" width={480} height={360} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
+                    <span className="block truncate bg-card px-1 py-0.5 text-center text-[10px] font-black text-foreground">
+                      {item.label}
+                    </span>
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -462,6 +585,14 @@ export function PaperVideoPopup() {
                   className="w-fit text-[13px] font-bold text-accent underline underline-offset-4 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
                 >
                   {config.seriesLabel} →
+                </Link>
+                <Link
+                  href={slide.lessonHref}
+                  onClick={closeModal}
+                  data-paper-popup="lesson-link"
+                  className="w-fit text-[13px] font-bold text-accent underline underline-offset-4 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm"
+                >
+                  {slide.label} 강좌 보기 →
                 </Link>
                 <p className="text-[11px] leading-relaxed text-muted sm:text-right sm:text-xs">
                   {config.disclaimer}

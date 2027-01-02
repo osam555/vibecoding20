@@ -20,6 +20,15 @@ export type PaperVideoPopupCta = {
   href: string;
 };
 
+export type PaperVideoPopupSlide = {
+  /** 이름표 (예: 논문 1편) */
+  label: string;
+  title: string;
+  hook: string;
+  videoId: string;
+  lessonHref: string;
+};
+
 export type PaperVideoPopupConfig = {
   /** false 로 바꾸면 사이트 전체에서 미니 카드와 모달이 모두 사라진다. */
   enabled: boolean;
@@ -29,8 +38,10 @@ export type PaperVideoPopupConfig = {
   title: string;
   /** 미니 카드에 보여 주는 한 줄 훅 */
   hook: string;
-  /** 유튜브 11자리 영상 ID */
+  /** 유튜브 11자리 영상 ID (첫 슬라이드 = 대표 영상) */
   videoId: string;
+  /** 좌우 슬라이드로 볼 수 있는 전체 목록 (대표 롱폼 + 논문 1~9편) */
+  slides: readonly PaperVideoPopupSlide[];
   /** 모달 보조 링크: 시리즈 전체 목록 */
   seriesHref: string;
   seriesLabel: string;
@@ -56,6 +67,18 @@ export const PAPER_VIDEO_POPUP: PaperVideoPopupConfig = {
   title: "MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다",
   hook: "MP3를 들려주자 1초 만에 찡그린 태아",
   videoId: "w1GwCW-lob4",
+  slides: [
+    { label: "대표 롱폼", title: "MP3를 들려주자 1초 만에 찡그린 태아 — 귀는 몰라도 뇌는 안다", hook: "MP3를 들려주자 1초 만에 찡그린 태아", videoId: "w1GwCW-lob4", lessonHref: "/lectures/sound-brain-papers/lesson-10" },
+    { label: "논문 1편", title: "안 들리는 고음이 뇌를 편안하게 했다 — 하이퍼소닉 효과", hook: "안 들리는 고음이 뇌를 편안하게 했다", videoId: "baVxMtAYoKk", lessonHref: "/lectures/sound-brain-papers/lesson-01" },
+    { label: "논문 2편", title: "본인은 몰라도 뇌는 알아챘다 — 하이레졸루션 뇌파", hook: "본인은 몰라도 뇌는 알아챘다", videoId: "nEsNU916xQI", lessonHref: "/lectures/sound-brain-papers/lesson-02" },
+    { label: "논문 3편", title: "온전한 소리에 몸이 반응한다 — 자율신경", hook: "온전한 소리에 몸이 반응한다", videoId: "9ZvWsPfU8Gs", lessonHref: "/lectures/sound-brain-papers/lesson-03" },
+    { label: "논문 4편", title: "같은 노래라도 뇌는 다르게 받는다 — MP3 뇌파", hook: "같은 노래라도 뇌는 다르게 받는다", videoId: "olx2VBcgTTY", lessonHref: "/lectures/sound-brain-papers/lesson-04" },
+    { label: "논문 5편", title: "차이는 작지만 분명히 있었다 — 구별 가능 메타분석", hook: "차이는 작지만 분명히 있었다", videoId: "VBlHFR0FRQQ", lessonHref: "/lectures/sound-brain-papers/lesson-05" },
+    { label: "논문 6편", title: "이 연구에서는 차이를 찾지 못했다 — 청각 감각기억", hook: "이 연구에서는 차이를 찾지 못했다", videoId: "sHXlsG_P8QM", lessonHref: "/lectures/sound-brain-papers/lesson-06" },
+    { label: "논문 7편", title: "다 알아들어도 뇌는 더 일한다 — 동공과 듣기 노력", hook: "다 알아들어도 뇌는 더 일한다", videoId: "6lIRFMg3UgU", lessonHref: "/lectures/sound-brain-papers/lesson-07" },
+    { label: "논문 8편", title: "듣는 힘이 줄면 외우는 힘이 남는다 — 기억", hook: "듣는 힘이 줄면 외우는 힘이 남는다", videoId: "ppISa96mgIk", lessonHref: "/lectures/sound-brain-papers/lesson-08" },
+    { label: "논문 9편", title: "소리가 나쁘면 대답이 늦어진다 — 반응 속도", hook: "소리가 나쁘면 대답이 늦어진다", videoId: "DrvVavh9A2I", lessonHref: "/lectures/sound-brain-papers/lesson-09" },
+  ],
   seriesHref: "/lectures/sound-brain-papers",
   seriesLabel: "논문 9선 전체 보기",
   ctas: [
@@ -78,6 +101,12 @@ export const PAPER_VIDEO_POPUP: PaperVideoPopupConfig = {
   ],
   fallbackThumbnail: "/share/sound-brain-papers-thumb-20261231.png",
 };
+
+/** 슬라이드 번호를 양끝에서 반대편으로 감싼다 (마지막에서 다음 → 처음). */
+export function wrapSlideIndex(index: number, count: number): number {
+  if (count <= 0) return 0;
+  return ((index % count) + count) % count;
+}
 
 /** 모달에서 자동 재생하는 유튜브 임베드 주소 (예: .../embed/w1GwCW-lob4?autoplay=1&rel=0) */
 export function youtubeEmbedUrl(videoId: string = PAPER_VIDEO_POPUP.videoId): string {
