@@ -459,8 +459,8 @@ export default function JaksimPage() {
         <p className="mt-4 max-w-2xl leading-relaxed">
           2026년 12월 27일(일) 밤 9시 사전 브리핑·맛보기 특강을 00 강좌 자료부터 05 정식
           오픈까지 시리즈로 모았습니다. 1화 전체 요약 영상, 2화 1강 청각회춘 글·배속 영상,
-          3화 2강 대충영어 글·MP3 vs WAV 비교 영상이 공개됐고, 1/3(일) 오전 4화 3강 AI
-          자동화와 밤 9시 정식 오픈·1차 측정으로 이어집니다.
+          3화 2강 대충영어 글·MP3 vs WAV 비교 영상과 4화 3강 AI 자동화 1회차 영상 3편이
+          공개됐고, 1/3(일) 밤 9시 정식 오픈·1차 측정으로 이어집니다.
         </p>
         <div className="mt-5 rounded-xl border border-line bg-card p-4 text-sm leading-relaxed sm:text-base">
           <p className="font-bold">
@@ -645,6 +645,16 @@ export default function JaksimPage() {
 
       {/* AI 자동화 9회 · 27개 확정 커리큘럼 (2027-01-02 확정) */}
       <AiCurriculum />
+
+      {/* 하단 전환 — 신청 버튼 반복 (마감 시각 미정이라 넣지 않음) */}
+      <section className="mt-12 rounded-2xl border-2 border-accent bg-accent-soft/60 p-6 text-center sm:p-8">
+        <h2 className="text-2xl font-black tracking-tight break-keep">작심 3개월, 함께 시작하시겠어요?</h2>
+        <p className="mx-auto mt-2 max-w-xl leading-relaxed text-muted">청각 측정부터 영어 듣기, AI 자동화까지 3개월 9회 함께 갑니다. 먼저 청각나이 맛보기부터 해보셔도 됩니다.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="https://brain-hz.com/jaksim" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center rounded-xl bg-accent px-7 py-4 text-lg font-black text-white transition hover:opacity-90">작심 신청하기 ↗</a>
+          <a href={JAKSIM_LINKS.hearingAge} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center rounded-xl border border-accent bg-card px-7 py-4 text-lg font-black text-accent transition hover:bg-accent hover:text-white">청각나이 맛보기 ↗</a>
+        </div>
+      </section>
     </div>
   );
 }
