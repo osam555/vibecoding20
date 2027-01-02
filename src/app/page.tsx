@@ -66,8 +66,8 @@ const EVIDENCE_CARDS = [
   { badge: "책", label: "《대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-daechung.svg", href: "https://product.kyobobook.co.kr/detail/S000218549943" },
   { badge: "책", label: "《영어듣기 대충영어》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-english-listening.svg", href: "https://product.kyobobook.co.kr/detail/S000221034988" },
   { badge: "책", label: "《웨이브 속청 30일의 기적》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-wave.svg", href: "https://product.kyobobook.co.kr/detail/S000220736240" },
-  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ①》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-1.svg", href: "https://product.kyobobook.co.kr/detail/S000221265539" },
-  { badge: "책", label: "《초급·중급 영어회화 K-뷰티 900문장 ②》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-2.svg", href: "https://product.kyobobook.co.kr/detail/S000221265538" },
+  { badge: "책", label: "《초급 영어회화 K-뷰티 900문장 ①》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-1.svg", href: "https://product.kyobobook.co.kr/detail/S000221265539" },
+  { badge: "책", label: "《중급 영어회화 K-뷰티 900문장 ②》", desc: "오승종(오쌤)의 책", src: "/images/evidence/book-kbeauty-2.svg", href: "https://product.kyobobook.co.kr/detail/S000221265538" },
 ] as const;
 
 export default function Home() {
