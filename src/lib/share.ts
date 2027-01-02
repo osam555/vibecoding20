@@ -35,6 +35,8 @@ const COURSE_IMAGES: Record<string, ShareImage> = {
   "landing-page": { url: "/share/landing-page-thumb-20261230.png", ...WIDE },
   // 2026-12-31 소리·뇌 연구 논문 9선 — 핵심 한 줄을 담은 새 한글 썸네일(1200×630).
   "sound-brain-papers": { url: "/share/sound-brain-papers-thumb-20261231.png", ...WIDE },
+  // 2027-01-02 카카오 채널 문의자 243명 실전 기록 — 핵심 숫자를 담은 한글 썸네일(1200×630).
+  "kakao-channel-outreach": { url: "/share/course-kakao-channel-outreach.jpg", ...WIDE },
   // 질의응답 7개 강좌와 라이브 강의→강좌: 카톡이 못 여는 SVG 원본을 같은 그림 JPG(1200x630)로 만든다.
   // 다시 만들 때: node scripts/make-share-images.mjs svg
   "qa-speed-feels-different": { url: "/share/course-qa-speed-feels-different.jpg", ...WIDE },
