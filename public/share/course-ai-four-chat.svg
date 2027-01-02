@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="36" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+  <text x="100" y="170" font-family="'Noto Sans KR',sans-serif" font-size="44" font-weight="700" fill="#c7d2fe">AI 비서 팀</text>
+  <text x="100" y="300" font-family="'Noto Sans KR',sans-serif" font-size="96" font-weight="800" fill="#ffffff">AI 4대장 단톡방</text>
+  <text x="100" y="410" font-family="'Noto Sans KR',sans-serif" font-size="48" font-weight="600" fill="#ccfbf1">뮤즈 · 클로드 · 챗GPT · 제미나이</text>
+  <text x="100" y="500" font-family="'Noto Sans KR',sans-serif" font-size="40" fill="#e0e7ff">한 방에서 넷이 함께 답합니다</text>
+</svg>
