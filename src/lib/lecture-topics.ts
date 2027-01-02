@@ -132,6 +132,7 @@ const TOPIC_ORDER: Record<string, readonly string[]> = {
     "qa-site-stuck-community",
   ],
   automation: [
+    "openbot",
     "ai-four-chat",
     "pickle-100x",
     "pickle-ai-assistant",
