@@ -20,15 +20,15 @@ part: 3부 · AI 자동화
 
 ### 작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB/preview" title="작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/ooumBMu55YA" title="작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
 ### 작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL/preview" title="작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/XBbc8kSLgPg" title="작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
 ### 작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw/preview" title="작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/Qj-V5vX3Lbs" title="작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
 | 단계 | 하는 일 |
 |---|---|

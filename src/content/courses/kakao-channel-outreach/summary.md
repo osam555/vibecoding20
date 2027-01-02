@@ -7,7 +7,7 @@ updated: '2027-01-02'
 
 ### 작심 AI 자동화 1회차 실전 사례 — 잠든 문의자 243명, 실패 0건 발송
 
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1hMMeF_nC_2_nr6gqHUM5LDDELO6vJuEP/preview" title="작심 AI 자동화 1회차 실전 사례 — 잠든 문의자 243명, 실패 0건 발송" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://www.youtube.com/embed/zOjAc9qfCRI" title="작심 AI 자동화 1회차 실전 사례 — 잠든 문의자 243명, 실패 0건 발송" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
 ## 3년치 잠자는 문의자 243명을 다시 꺼냈습니다
 

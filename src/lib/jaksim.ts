@@ -191,9 +191,9 @@ export function jaksimSeries(): JaksimEpisode[] {
       status: "open",
       badge: "글 · 영상 공개",
       videos: [
-        { id: "10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB", label: "작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정", embedUrl: "https://drive.google.com/file/d/10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB/preview", watchUrl: "https://drive.google.com/file/d/10HZYkKL7dpg4RZvFVIGhW7hfaGxvHBOB/view", watchLabel: "영상 크게 보기 ↗" },
-        { id: "1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL", label: "작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약", embedUrl: "https://drive.google.com/file/d/1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL/preview", watchUrl: "https://drive.google.com/file/d/1LKuJ2HdRhe3VhGVfeOl3j1-XHeARtrSL/view", watchLabel: "영상 크게 보기 ↗" },
-        { id: "1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw", label: "작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기", embedUrl: "https://drive.google.com/file/d/1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw/preview", watchUrl: "https://drive.google.com/file/d/1N5Zk-KbGBHtonqhuFx0Darrwt_Ze-DSw/view", watchLabel: "영상 크게 보기 ↗" }
+        { id: "ooumBMu55YA", label: "작심 AI 자동화 1회-1 시키기 전에 이 한 줄 — 피클 가입·말투·자율성 설정", embedUrl: "https://www.youtube.com/embed/ooumBMu55YA", watchUrl: "https://youtu.be/ooumBMu55YA", watchLabel: "유튜브에서 보기 ↗" },
+        { id: "XBbc8kSLgPg", label: "작심 AI 자동화 1회-2 메일 요약부터 받으세요 — Gmail·캘린더 연결 첫 요약", embedUrl: "https://www.youtube.com/embed/XBbc8kSLgPg", watchUrl: "https://youtu.be/XBbc8kSLgPg", watchLabel: "유튜브에서 보기 ↗" },
+        { id: "Qj-V5vX3Lbs", label: "작심 AI 자동화 1회-3 아침 브리핑 자동 예약 — 매일 아침 정리받기", embedUrl: "https://www.youtube.com/embed/Qj-V5vX3Lbs", watchUrl: "https://youtu.be/Qj-V5vX3Lbs", watchLabel: "유튜브에서 보기 ↗" }
       ],
       cta: "3강 AI 자동화 보기 →",
       image: "/images/jaksim-special/jaksim-pillar-03-ai-16x9.png",
