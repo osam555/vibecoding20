@@ -4,6 +4,7 @@ import { COURSES } from "@/lib/courses";
 import { getAllLessons } from "@/lib/lessons";
 import { CourseCard } from "@/components/CourseCard";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { PickleCaseSlider } from "@/components/PickleCaseSlider";
 import { JsonLd } from "@/components/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
 import { jaksimSeries, JAKSIM_STATUS_STYLE } from "@/lib/jaksim";
@@ -263,6 +264,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 「이런 걸 만듭니다」 바로 아래 — 피클 실전 사례 10선 가로 슬라이드 (쉬움 → 보통 → 심화 순) */}
+      <PickleCaseSlider />
 
       {/* 증거 섹션 — 대표 본인의 홈페이지·앱·책 */}
       <section id="evidence" className="mx-auto max-w-6xl px-4 pt-12">
