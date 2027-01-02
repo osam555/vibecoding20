@@ -3,6 +3,12 @@ title: 카카오 채널 문의자 243명, AI 비서로 발송·정리한 실전 
 updated: '2027-01-02'
 ---
 
+## 대표 영상
+
+### 작심 AI 자동화 1회차 실전 사례 — 잠든 문의자 243명, 실패 0건 발송
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:1rem 0;background:#000"><iframe src="https://drive.google.com/file/d/1hMMeF_nC_2_nr6gqHUM5LDDELO6vJuEP/preview" title="작심 AI 자동화 1회차 실전 사례 — 잠든 문의자 243명, 실패 0건 발송" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+
 ## 3년치 잠자는 문의자 243명을 다시 꺼냈습니다
 
 「오쌤대충영어」 카카오 채널 파트너센터에는 2023년부터 2026년까지의 1:1 문의방이 그대로 남아 있습니다. 한 번 문의하고 끝난 방, 답을 끝까지 못 드린 방, 그냥 지나간 방. 새 고객을 데려오는 광고보다 **이미 우리를 알고 먼저 말을 걸어온 사람**이 가장 가까운 고객 명단입니다.
