@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -9,6 +10,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * - 카드는 **쉬움 → 보통 → 심화 오름차순**으로 놓는다(대표 지시 2027-01-02).
  *   난이도는 색 배지(쉬움 초록 · 보통 파랑 · 심화 주황)와 3칸 막대로 한눈에 구분한다.
  * - 모든 링크는 실제로 공개된 강좌·페이지 경로만 쓴다(404 금지, 개인정보 0건).
+ * - 카드마다 16:9 썸네일(public/share/pickle-case-01~10.jpg)을 둔다. 난이도 색과 같은
+ *   에메랄드(쉬움)·스카이(보통)·오렌지(심화) 계열의 시리즈 그림이라 10장이 한 벌로 보인다.
+ *   PC는 왼쪽 그림 + 오른쪽 글, 모바일은 위 그림 + 아래 글.
  * - 모바일은 가로 스와이프(네이티브 scroll-snap), PC는 좌/우 화살표와 점 인디케이터,
  *   현재 번호(1 / 10)로 위치를 보여 준다.
  */
@@ -22,6 +26,10 @@ type PickleCase = {
   desc: string;
   href: string;
   cta: string;
+  /** 16:9 카드 썸네일 (1200x675 JPEG) */
+  thumb: string;
+  /** 썸네일 그림 설명(그림이 안 뜰 때도 무엇이었는지 알 수 있게) */
+  thumbAlt: string;
 };
 
 const CASES: readonly PickleCase[] = [
@@ -32,6 +40,8 @@ const CASES: readonly PickleCase[] = [
     desc: "설치 없이 연결만 하면 끝 — 메일·일정·할 일을 매일 아침 자동으로 챙깁니다.",
     href: "/jaksim#ai-1",
     cta: "1회 커리큘럼 보기 →",
+    thumb: "/share/pickle-case-01.jpg",
+    thumbAlt: "해가 뜬 아침 체크리스트와 7시 시계 일러스트",
   },
   {
     difficulty: "쉬움",
@@ -40,6 +50,8 @@ const CASES: readonly PickleCase[] = [
     desc: "매달 3회·총 9회, 회차마다 쉬움 2개 + 중요 1개 — 27개 로드맵 그대로 따라 하기.",
     href: "/jaksim#ai-curriculum",
     cta: "27개 커리큘럼 보기 →",
+    thumb: "/share/pickle-case-02.jpg",
+    thumbAlt: "3×3 과정 타일과 27 숫자 배지 일러스트",
   },
   {
     difficulty: "쉬움",
@@ -48,6 +60,8 @@ const CASES: readonly PickleCase[] = [
     desc: "드로이드팟 설치 없이 누구나! 3년치 문의방 243명 중 153명 발송·실패 0건·연락처 37명 정리.",
     href: "/lectures/kakao-channel-outreach",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-03.jpg",
+    thumbAlt: "카톡 말풍선 여러 개와 종이비행기 배지 일러스트",
   },
   {
     difficulty: "쉬움",
@@ -56,6 +70,8 @@ const CASES: readonly PickleCase[] = [
     desc: "출석·입금·고정지출·추천기를 1탭으로 — 수첩·엑셀 없이 끝내는 고객관리.",
     href: "/lectures/miniapp-crm",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-04.jpg",
+    thumbAlt: "폰 속 매출 막대그래프와 체크 타일 일러스트",
   },
   {
     difficulty: "보통",
@@ -64,6 +80,8 @@ const CASES: readonly PickleCase[] = [
     desc: "에이전트로 첫 화면 1장부터 실제 주소(Vercel) 공개까지 — 코딩 없이 말로 시켜서.",
     href: "/lectures/agent-homepage",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-05.jpg",
+    thumbAlt: "브라우저 창 속 홈페이지 첫 화면과 커서 일러스트",
   },
   {
     difficulty: "보통",
@@ -72,6 +90,8 @@ const CASES: readonly PickleCase[] = [
     desc: "기획·영상·웹 코너를 한 번에 — 실제 계정 숫자로 고치는 6수 시리즈.",
     href: "/lectures/instagram-sonja",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-06.jpg",
+    thumbAlt: "릴스 카드 6장과 숫자 6 배지 일러스트",
   },
   {
     difficulty: "보통",
@@ -80,6 +100,8 @@ const CASES: readonly PickleCase[] = [
     desc: "무손실 대충영어의 근거가 된 논문 9편을 전편 영상으로 — 전문 용어 없이 쉽게.",
     href: "/lectures/sound-brain-papers",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-07.jpg",
+    thumbAlt: "논문 종이 위 소리 파형과 재생 버튼, 숫자 9 배지 일러스트",
   },
   {
     difficulty: "심화",
@@ -88,6 +110,8 @@ const CASES: readonly PickleCase[] = [
     desc: "피클은 실행·검수, 뮤즈는 기획·대본 — 역할을 나눠 팀처럼 굴리기.",
     href: "/lectures/pickle-ai-assistant",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-08.jpg",
+    thumbAlt: "가운데 별 허브와 4개 역할 노드가 이어진 일러스트",
   },
   {
     difficulty: "심화",
@@ -96,6 +120,8 @@ const CASES: readonly PickleCase[] = [
     desc: "5년치 카톡방 백업부터 웹 검색 포털까지 — 쌓아 둔 자료를 다시 꺼내 쓰기.",
     href: "/lectures/kakao-5years-story",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-09.jpg",
+    thumbAlt: "검색창과 대화 결과 목록, 보관 배지 일러스트",
   },
   {
     difficulty: "심화",
@@ -104,6 +130,8 @@ const CASES: readonly PickleCase[] = [
     desc: "DroidPod 예약 발송·중복 방지·결과 검증까지 — 단톡방 홍보를 자동으로 돌리기.",
     href: "/lectures/kakao-droidpod",
     cta: "강좌 보기 →",
+    thumb: "/share/pickle-case-10.jpg",
+    thumbAlt: "달력에서 단톡방 말풍선 3개로 보내는 화살표와 시계 일러스트",
   },
 ];
 
@@ -247,40 +275,57 @@ export function PickleCaseSlider() {
                   aria-label={`${i + 1} / ${CASES.length} · ${c.difficulty} · ${c.title}`}
                   data-pickle-case={i + 1}
                   data-difficulty={c.difficulty}
-                  className={`group relative flex h-full min-h-[15.5rem] flex-col rounded-2xl border border-t-4 border-line bg-card p-5 transition hover:shadow-lg sm:min-h-[14rem] sm:p-8 ${style.topBorder}`}
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-t-4 border-line bg-card transition hover:shadow-lg sm:flex-row ${style.topBorder}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-black leading-none ${style.badge}`}
-                      >
-                        <LevelMeter level={style.level} />
-                        {c.difficulty}
-                      </span>
-                      <span className="rounded-full border border-line px-3 py-1 text-xs font-bold leading-none text-muted">
-                        {c.topic}
-                      </span>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className={`shrink-0 font-mono text-4xl font-black leading-none tabular-nums sm:text-5xl ${style.number}`}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  {/* 썸네일 — 모바일: 위(전폭 16:9) / PC: 왼쪽(46% 16:9) */}
+                  <div
+                    data-pickle-case-thumb
+                    className="relative aspect-video w-full shrink-0 overflow-hidden border-b border-line bg-line/40 sm:w-[46%] sm:self-center sm:border-b-0 sm:border-r"
+                  >
+                    <Image
+                      src={c.thumb}
+                      alt={c.thumbAlt}
+                      fill
+                      sizes="(min-width: 1088px) 456px, (min-width: 640px) 46vw, 100vw"
+                      className="object-cover"
+                    />
                   </div>
 
-                  <h3 className="mt-5 text-xl font-black leading-snug tracking-tight break-keep sm:text-3xl">
-                    {c.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted sm:text-lg">{c.desc}</p>
+                  {/* 글 — 배지·번호·제목·설명·링크 */}
+                  <div className="flex min-w-0 flex-1 flex-col p-5 sm:px-7 sm:py-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-black leading-none ${style.badge}`}
+                        >
+                          <LevelMeter level={style.level} />
+                          {c.difficulty}
+                        </span>
+                        <span className="rounded-full border border-line px-3 py-1 text-xs font-bold leading-none text-muted">
+                          {c.topic}
+                        </span>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 font-mono text-3xl font-black leading-none tabular-nums sm:text-4xl ${style.number}`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
 
-                  <div className="mt-5 flex items-center">
-                    <Link
-                      href={c.href}
-                      className="text-sm font-black text-accent after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none sm:text-base"
-                    >
-                      {c.cta}
-                    </Link>
+                    <h3 className="mt-3 text-xl font-black leading-snug tracking-tight break-keep sm:text-2xl">
+                      {c.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">{c.desc}</p>
+
+                    <div className="mt-4 flex items-center">
+                      <Link
+                        href={c.href}
+                        className="text-sm font-black text-accent after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none sm:text-base"
+                      >
+                        {c.cta}
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </div>
