@@ -10,7 +10,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { LevelBadge } from "@/components/LevelBadge";
 import { CourseLabels } from "@/components/CourseLabels";
 
-export function CourseCard({ course, lessonCount }: { course: Course; lessonCount: number }) {
+export function CourseCard({ course, lessonCount, compact = false }: { course: Course; lessonCount: number; compact?: boolean }) {
   const isProgram = Boolean(course.programUrl);
   // 배지 중복 제거: "실제 영상 2편 포함 · 4강" + 별도 "4강"이 겹치지 않게 끝의 강 수 표기를 뗀다.
   const badge = course.badge?.replace(/\s*·\s*\d+강\s*$/, "");
@@ -67,10 +67,11 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
           ▶ 프로그램 바로 실행하기
         </Link>
       )}
-      {course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
+      {!compact && course.youtubeUrl && !isProgram && <YoutubeCopyButton url={course.youtubeUrl} />}
       <div className="flex flex-1 flex-col">
-        <div className="mt-3"><CourseLabels labels={course.labels} /></div>
-        <p className="mt-3 line-clamp-2 text-base font-medium leading-relaxed">{course.tagline}</p>
+        {!compact && <div className="mt-3"><CourseLabels labels={course.labels} /></div>}
+        <p className={`mt-3 text-base font-medium leading-relaxed ${compact ? "line-clamp-1" : "line-clamp-2"}`}>{course.tagline}</p>
+        {!compact && (<>
         <p className={`mt-2 text-[15px] leading-relaxed text-muted ${expanded ? "" : "line-clamp-2"}`}>
           {course.description}
         </p>
@@ -100,13 +101,14 @@ export function CourseCard({ course, lessonCount }: { course: Course; lessonCoun
             </div>
           </dl>
         )}
+        </>)}
         <Link
           href={`/lectures/${course.slug}`}
           className="mt-2 inline-flex min-h-[44px] items-center text-base font-bold text-accent transition hover:opacity-80"
         >
           {isProgram ? "강좌 설명 보기 →" : "강좌 보기 →"}
         </Link>
-        <ShareButtons compact title={course.title} description={course.tagline} path={`/lectures/${course.slug}`} />
+        {!compact && <ShareButtons compact title={course.title} description={course.tagline} path={`/lectures/${course.slug}`} />}
       </div>
     </article>
   );
